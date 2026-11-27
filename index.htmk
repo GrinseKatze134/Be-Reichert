@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Website im Aufbau</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #f8f3eb, #dce5d8);
+            color: #414d40;
+            text-align: center;
+            padding: 24px;
+        }
+
+        main {
+            max-width: 650px;
+            padding: 60px 30px;
+        }
+
+        .symbol {
+            font-size: 55px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: normal;
+            margin-bottom: 24px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 24px;
+            border: 1px solid #879780;
+            border-radius: 30px;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="symbol">✦</div>
+
+        <h1>Etwas Neues entsteht.</h1>
+
+        <p>
+            Hier wächst gerade ein neuer digitaler Raum.
+            <br>
+            Mit Liebe, Kreativität und neuen Möglichkeiten.
+        </p>
+
+        <div class="status">
+            WEBSITE IM AUFBAU
+        </div>
+    </main>
+</body>
+</html>
