@@ -24,6 +24,29 @@
     .footer{padding:35px 0;background:#263229;color:#e7e5dc}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer .brand{color:#f6f2eb}.footer-links{display:flex;gap:22px;font-size:.78rem;color:#d2d6cf}.footer-note{font-size:.72rem;color:#aeb8ad}
     @media(max-width:850px){.navlinks{display:none;position:absolute;top:82px;left:0;right:0;background:var(--paper);padding:24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu-toggle{display:block}.hero-grid,.intro-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero{padding:35px 0 70px}.hero-photo{min-height:400px}.hero-photo img{height:430px}.hero-photo:before{inset:18px -10px -12px 18px}.intro-image,.about-photo{height:420px}.quotes{grid-template-columns:1fr 1fr}.areas-grid{grid-template-columns:1fr 1fr}.steps-grid{gap:20px}.trust-inner{justify-content:center;text-align:center}.trust strong{width:100%}}
     @media(max-width:580px){.wrap{width:min(100% - 34px,1160px)}.nav{height:70px}.navlinks{top:70px}.brand{font-size:1.55rem}.hero{min-height:auto}.hero-copy{padding:18px 0}.hero-copy .lead{font-size:1rem}.hero-photo,.hero-photo img{height:360px;min-height:360px}.testimonials,.intro,.steps,.areas,.offers,.about,.contact{padding:76px 0}.quotes,.steps-grid,.areas-grid,.offer-grid{grid-template-columns:1fr}.quote{min-height:0}.checklist{grid-template-columns:1fr}.area{min-height:270px}.offer{padding:28px}.contact-form{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-inner{align-items:flex-start;flex-direction:column}.section-head{text-align:left;margin-bottom:35px}}
+  
+    /* Organischer Lebensfluss – dekorativ, hinter den Inhalten */
+    main{position:relative;isolation:isolate}
+    main .wrap{position:relative;z-index:3}
+    .life-flow{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:.72}
+    .life-flow .flow-wide{fill:none;stroke:url(#flowGradient);stroke-width:88;stroke-linecap:round;opacity:.12;filter:blur(15px)}
+    .life-flow .flow-mid{fill:none;stroke:url(#flowGradient);stroke-width:27;stroke-linecap:round;opacity:.18;filter:blur(5px)}
+    .life-flow .flow-thread{fill:none;stroke:url(#flowGradient);stroke-width:2.2;stroke-linecap:round;opacity:.42}
+    .life-flow .flow-thread-soft{fill:none;stroke:#8da58e;stroke-width:1;stroke-linecap:round;opacity:.3}
+    @supports (animation-timeline: scroll(root block)){
+      .life-flow{animation:flow-drift linear both;animation-timeline:scroll(root block);animation-range:0% 100%}
+      @keyframes flow-drift{from{transform:translate3d(0,-12px,0)}to{transform:translate3d(0,22px,0)}}
+    }
+    @media(max-width:850px){
+      .life-flow{opacity:.52}
+      .life-flow .flow-wide{stroke-width:110;opacity:.1}
+      .life-flow .flow-mid{stroke-width:34;opacity:.14}
+      .life-flow .flow-thread{opacity:.3}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .life-flow{animation:none!important;transform:none!important}
+    }
+
   </style>
 </head>
 <body>
@@ -35,6 +58,21 @@
   </nav>
 </div></header>
 <main id="start">
+
+<svg class="life-flow" viewBox="0 0 1440 5000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b9c9b4"/>
+      <stop offset="36%" stop-color="#829b82"/>
+      <stop offset="68%" stop-color="#a8bda2"/>
+      <stop offset="100%" stop-color="#526f58"/>
+    </linearGradient>
+  </defs>
+  <path class="flow-wide" d="M1160,-80 C1010,260 1240,420 970,690 C730,930 330,860 350,1190 C370,1510 1000,1480 1080,1800 C1160,2110 560,2220 420,2500 C270,2780 620,3020 940,3220 C1260,3420 1080,3730 790,3950 C520,4160 300,4400 470,4660 C570,4820 760,4900 920,5100"/>
+  <path class="flow-mid" d="M1160,-80 C1010,260 1240,420 970,690 C730,930 330,860 350,1190 C370,1510 1000,1480 1080,1800 C1160,2110 560,2220 420,2500 C270,2780 620,3020 940,3220 C1260,3420 1080,3730 790,3950 C520,4160 300,4400 470,4660 C570,4820 760,4900 920,5100"/>
+  <path class="flow-thread" d="M1160,-80 C1010,260 1240,420 970,690 C730,930 330,860 350,1190 C370,1510 1000,1480 1080,1800 C1160,2110 560,2220 420,2500 C270,2780 620,3020 940,3220 C1260,3420 1080,3730 790,3950 C520,4160 300,4400 470,4660 C570,4820 760,4900 920,5100"/>
+  <path class="flow-thread-soft" d="M1210,-70 C1060,270 1290,430 1020,700 C780,940 380,870 400,1200 C420,1520 1050,1490 1130,1810 C1210,2120 610,2230 470,2510 C320,2790 670,3030 990,3230 C1310,3430 1130,3740 840,3960 C570,4170 350,4410 520,4670 C620,4830 810,4910 970,5110"/>
+</svg>
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy"><div class="eyebrow">Hypnose · Coaching · Bewegung</div>
     <h1 class="serif">Lass das Alte los.<br><em>Lebendig</em> nach vorn.</h1>
