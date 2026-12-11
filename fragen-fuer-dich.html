@@ -36,12 +36,15 @@
     .brand{display:inline-flex;align-items:center;gap:10px}.brand .logo{height:50px;width:auto}@media(max-width:580px){.brand .logo{height:40px}}
     .brand-text,.brand-text span{color:var(--rust)}.footer .brand-text,.footer .brand-text span{color:#f6f2eb}
     .card-front{flex-direction:column}.card-mark{position:absolute;z-index:1;bottom:12%;left:0;right:0;text-align:center;font:400 clamp(.95rem,1.5vw,1.25rem)/1 var(--serif);color:var(--rust);letter-spacing:.02em}.card-mark span{color:var(--rust)}
+    .brand-wrap{display:flex;align-items:center;gap:10px}.logo-btn{border:0;background:none;padding:0;cursor:pointer;display:flex;transition:transform .35s}.logo-btn:hover,.logo-btn[aria-expanded=true]{transform:rotate(-8deg) scale(1.06)}.logo-btn:focus-visible{outline:2px solid var(--rust);outline-offset:4px;border-radius:6px}.logo-btn .logo{height:50px;width:auto}@media(max-width:580px){.logo-btn .logo{height:40px}}
+    .menu-toggle{display:none;border:0;background:none;color:var(--deep);font-size:1.7rem;cursor:pointer}@media(max-width:700px){.nav{position:relative}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:20px 24px;flex-direction:column;align-items:flex-start;gap:16px;font-size:.8rem;border-bottom:1px solid var(--line);z-index:20}.navlinks.open{display:flex}}
   </style>
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
-  <a class="brand" href="index.html"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"><span class="brand-text">be<span>·</span>reichert</span></a>
-  <nav class="navlinks" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="index.html#angebote">Angebote</a><a href="fragen-fuer-dich.html">Fragen für dich</a></nav>
+  <div class="brand-wrap"><button class="logo-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"></button><a class="brand" href="index.html"><span class="brand-text">be<span>·</span>reichert</span></a></div>
+  <button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">☰</button>
+  <nav class="navlinks" id="menu" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="index.html#angebote">Angebote</a><a href="fragen-fuer-dich.html">Fragen für dich</a></nav>
 </div></header>
 <main>
   <section class="intro wrap"><div class="eyebrow">Ein Moment für dich</div><h1>Fragen, die bereichern.</h1><p>Lass dich von einer Karte inspirieren und entdecke eine Frage, die neue Gedanken anstoßen und dir eine andere Perspektive eröffnen kann.</p></section>
@@ -113,6 +116,15 @@
         }
       });
     });
+  })();
+</script>
+<script>
+  (() => {
+    const toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('menu'),logoBtn=document.querySelector('.logo-btn');
+    const setMenu=open=>{nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));logoBtn.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';logoBtn.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')};
+    toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+    // Klick auf die Ginkgos: öffnet das Menü, wenn es eingeklappt ist – sonst zur Startseite
+    logoBtn.addEventListener('click',()=>{if(getComputedStyle(toggle).display!=='none'){setMenu(!nav.classList.contains('open'))}else{window.location.href='index.html'}});
   })();
 </script>
 </body>

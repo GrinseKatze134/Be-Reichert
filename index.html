@@ -59,13 +59,14 @@
     }
 
     .brand{display:inline-flex;align-items:center;gap:10px}.brand .logo{height:50px;width:auto}@media(max-width:580px){.brand .logo{height:40px}}
+    .brand-wrap{display:flex;align-items:center;gap:10px}.logo-btn{border:0;background:none;padding:0;cursor:pointer;display:flex;transition:transform .35s}.logo-btn:hover,.logo-btn[aria-expanded=true]{transform:rotate(-8deg) scale(1.06)}.logo-btn:focus-visible{outline:2px solid var(--rust);outline-offset:4px;border-radius:6px}.logo-btn .logo{height:50px;width:auto}@media(max-width:580px){.logo-btn .logo{height:40px}}
   </style>
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
-  <a class="brand" href="#start"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"><span class="brand-text">be<span>·</span>reichert</span></a>
+  <div class="brand-wrap"><button class="logo-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"></button><a class="brand" href="#start"><span class="brand-text">be<span>·</span>reichert</span></a></div>
   <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
-  <nav class="navlinks" aria-label="Hauptnavigation">
+  <nav class="navlinks" id="menu" aria-label="Hauptnavigation">
     <a href="#hypnose">Hypnose</a><a href="#angebote">Angebote</a><a href="fragen-fuer-dich.html">Fragen für dich</a><a href="#ueber-mich">Über mich</a><a href="#kontakt" class="btn">Kontakt aufnehmen</a>
   </nav>
 </div></header>
@@ -188,9 +189,12 @@
 </main>
 <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#start"><span class="brand-text">be<span>·</span>reichert</span></a><div class="footer-links"><a href="https://www.be-reichert.de/impressum">Impressum</a><a href="https://www.be-reichert.de/datenschutz">Datenschutz</a><a href="mailto:magdalena@be-reichert.de">Kontakt</a></div><div class="footer-note">© <span id="year"></span> Be-Reichert · Magdalena Reichert</div></div></footer>
 <script>
-  const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.navlinks');
-  toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'});
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
+  const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.navlinks'),logoBtn=document.querySelector('.logo-btn');
+  const setMenu=open=>{nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));logoBtn.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';logoBtn.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')};
+  toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+  // Klick auf die Ginkgos: öffnet das Menü, wenn es eingeklappt ist – sonst geht es nach oben
+  logoBtn.addEventListener('click',()=>{if(getComputedStyle(toggle).display!=='none'){setMenu(!nav.classList.contains('open'))}else{window.scrollTo({top:0,behavior:'smooth'})}});
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
   document.getElementById('year').textContent=new Date().getFullYear();
   document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent('Anfrage über be-reichert.de – '+f.get('topic'));const body=encodeURIComponent('Name: '+f.get('name')+'\nE-Mail: '+f.get('email')+'\nTelefon: '+f.get('phone')+'\nWohnort: '+f.get('city')+'\nThema: '+f.get('topic')+'\n\nNachricht:\n'+f.get('message'));window.location.href='mailto:magdalena@be-reichert.de?subject='+subject+'&body='+body;});
 </script>
