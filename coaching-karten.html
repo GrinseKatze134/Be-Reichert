@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2eb">
+  <meta name="description" content="Coaching-Karten – kleine Impulse und Fragen für neue Perspektiven.">
+  <title>Coaching-Karten – Be-Reichert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f6f2eb;--cream:#eee7dc;--sage:#788574;--deep:#354238;--ink:#29332c;--muted:#697168;--rust:#a56f55;--gold:#b99a60;--line:#d9d3c8;--white:#fffdf9;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}.site-header{position:sticky;top:0;z-index:5;background:rgba(246,242,235,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(217,211,200,.7)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:var(--serif);font-size:1.8rem;color:var(--deep)}.brand span{color:var(--rust)}.navlinks{display:flex;gap:28px;align-items:center;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}.navlinks a:hover{color:var(--rust)}.btn{display:inline-flex;padding:12px 18px;border:1px solid var(--deep);background:var(--deep);color:white;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}.intro{text-align:center;padding:90px 0 40px}.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);font-weight:700}.intro h1{font:400 clamp(2.8rem,6vw,5rem)/1.12 var(--serif);color:var(--deep);margin:14px 0 20px}.intro p{max-width:640px;margin:0 auto;color:var(--muted)}.deck{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:48px 0 110px}.card{border:0;background:none;padding:0;cursor:pointer;perspective:1000px;min-width:0;aspect-ratio:3/4;transition:transform .28s,filter .28s;filter:drop-shadow(0 10px 15px rgba(37,49,39,.12))}.card:hover,.card:focus-visible{transform:translateY(-9px) scale(1.045);filter:drop-shadow(0 16px 22px rgba(37,49,39,.23)) brightness(1.06);outline:none}.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.card-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;border-radius:8px;backface-visibility:hidden;border:1px solid rgba(201,176,124,.65)}.card-back{background:radial-gradient(ellipse at 50% 40%,#526655 0%,#35483a 55%,#26372d 100%);color:#f6f0e3}.card-back:before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,176,124,.45);border-radius:4px}.card-back:after{content:"✧";position:absolute;top:18px;color:#c6a66b;font-size:1.1rem}.card-back span{font:400 clamp(1.05rem,1.8vw,1.55rem)/1.35 var(--serif);letter-spacing:.02em;max-width:180px}.card-front{transform:rotateY(180deg);background:var(--white);color:var(--deep);border:1px solid var(--gold);font:400 1.15rem/1.5 var(--serif)}.overlay{position:fixed;inset:0;z-index:20;background:rgba(24,34,27,.78);display:none;align-items:center;justify-content:center;padding:24px}.overlay.open{display:flex}.modal-card{width:min(340px,78vw);aspect-ratio:3/4;perspective:1000px;animation:arrive .4s ease both}.modal-inner{height:100%;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.overlay.open .modal-inner{transform:rotateY(180deg)}.modal-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;border-radius:10px;backface-visibility:hidden;border:1px solid var(--gold)}.modal-back{background:radial-gradient(ellipse at 50% 40%,#526655,#26372d);color:#f6f0e3;font:400 1.8rem/1.35 var(--serif)}.modal-front{transform:rotateY(180deg);background:var(--white);color:var(--deep);font:400 1.45rem/1.5 var(--serif)}.close{position:absolute;top:20px;right:24px;border:1px solid rgba(255,255,255,.55);background:transparent;color:white;font-size:1.5rem;width:44px;height:44px;border-radius:50%;cursor:pointer}.hint{text-align:center;color:var(--muted);font-size:.85rem;margin-top:-72px;padding-bottom:80px}.footer{padding:30px 0;background:#263229;color:#e7e5dc}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.footer .brand{color:#f6f2eb}.footer-links{display:flex;gap:20px;font-size:.8rem}
+    @keyframes arrive{from{transform:translateY(25px) scale(.9);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+    @media(max-width:850px){.deck{grid-template-columns:repeat(3,1fr);gap:15px}.navlinks{gap:15px;font-size:.68rem}}
+    @media(max-width:580px){.wrap{width:calc(100% - 34px)}.nav{height:70px}.brand{font-size:1.5rem}.navlinks{gap:12px;font-size:.62rem}.intro{padding:65px 0 25px}.deck{grid-template-columns:repeat(2,1fr);gap:14px;padding:32px 0 95px}.hint{margin-top:-55px}.footer-inner{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav">
+  <a class="brand" href="index.html">be<span>·</span>reichert</a>
+  <nav class="navlinks" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="index.html#angebote">Angebote</a><a href="coaching-karten.html">Coaching-Karten</a></nav>
+</div></header>
+<main>
+  <section class="intro wrap"><div class="eyebrow">Ein Moment für dich</div><h1>Coaching, das bereichert.</h1><p>Lass dich von einer Karte inspirieren und entdecke eine Frage, die neue Gedanken anstoßen und dir eine andere Perspektive eröffnen kann.</p></section>
+  <section class="deck wrap" aria-label="Fünf Coaching-Karten">
+    <button class="card" type="button" aria-label="Coaching-Karte 1 aufdecken"><span class="card-inner"><span class="card-face card-back"><span>Coaching,<br>das bereichert</span></span></span></button>
+    <button class="card" type="button" aria-label="Coaching-Karte 2 aufdecken"><span class="card-inner"><span class="card-face card-back"><span>Coaching,<br>das bereichert</span></span></span></button>
+    <button class="card" type="button" aria-label="Coaching-Karte 3 aufdecken"><span class="card-inner"><span class="card-face card-back"><span>Coaching,<br>das bereichert</span></span></span></button>
+    <button class="card" type="button" aria-label="Coaching-Karte 4 aufdecken"><span class="card-inner"><span class="card-face card-back"><span>Coaching,<br>das bereichert</span></span></span></button>
+    <button class="card" type="button" aria-label="Coaching-Karte 5 aufdecken"><span class="card-inner"><span class="card-face card-back"><span>Coaching,<br>das bereichert</span></span></span></button>
+  </section>
+  <p class="hint">Wähle eine Karte und lass dich überraschen.</p>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html">be<span>·</span>reichert</a><div class="footer-links"><a href="index.html">Zur Startseite</a><a href="https://www.be-reichert.de/impressum">Impressum</a><a href="https://www.be-reichert.de/datenschutz">Datenschutz</a></div></div></footer>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Deine gezogene Coaching-Karte">
+  <button class="close" type="button" aria-label="Schließen">×</button>
+  <div class="modal-card"><div class="modal-inner"><div class="modal-face modal-back">Coaching,<br>das bereichert</div><div class="modal-face modal-front">Deine Coaching-Frage folgt hier.</div></div></div>
+</div>
+<script>
+  const overlay=document.getElementById('overlay');
+  const close=overlay.querySelector('.close');
+  document.querySelectorAll('.card').forEach(card=>card.addEventListener('click',()=>{overlay.classList.add('open');close.focus()}));
+  function closeCard(){overlay.classList.remove('open')}
+  close.addEventListener('click',closeCard);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeCard()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
+</script>
+</body>
+</html>
