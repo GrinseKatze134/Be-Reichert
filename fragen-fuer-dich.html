@@ -33,11 +33,12 @@
     @media(max-width:850px){.card{width:clamp(150px,27vw,210px);margin-left:-70px}.card:first-child{margin-left:0}.card-back .question{font-size:clamp(.9rem,2vw,1.05rem)}}
     @media(max-width:580px){.deck{padding:40px 0 100px;width:100%}.card{width:min(36vw,165px);margin-left:calc(12vw - min(36vw,165px))}.card:first-child{margin-left:0}.card-back{padding:16px 12px 52px}.card-back .question{font-size:clamp(.8rem,3.4vw,.92rem)}.card-front{font-size:1.05rem}.deck-status{margin:-60px auto 70px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+    .brand{display:inline-flex;align-items:center;gap:10px}.brand .logo{height:50px;width:auto}@media(max-width:580px){.brand .logo{height:40px}}
   </style>
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
-  <a class="brand" href="index.html">be<span>·</span>reichert</a>
+  <a class="brand" href="index.html"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"><span class="brand-text">be<span>·</span>reichert</span></a>
   <nav class="navlinks" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="index.html#angebote">Angebote</a><a href="fragen-fuer-dich.html">Fragen für dich</a></nav>
 </div></header>
 <main>
@@ -51,7 +52,7 @@
   </section>
   <p class="deck-status" id="deck-status" aria-live="polite">Wähle eine Karte und lass dich überraschen.</p>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html">be<span>·</span>reichert</a><div class="footer-links"><a href="index.html">Zur Startseite</a><a href="https://www.be-reichert.de/impressum">Impressum</a><a href="https://www.be-reichert.de/datenschutz">Datenschutz</a></div></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-text">be<span>·</span>reichert</span></a><div class="footer-links"><a href="index.html">Zur Startseite</a><a href="https://www.be-reichert.de/impressum">Impressum</a><a href="https://www.be-reichert.de/datenschutz">Datenschutz</a></div></div></footer>
 
 <script>
   (() => {
