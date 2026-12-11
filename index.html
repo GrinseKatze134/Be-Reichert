@@ -28,6 +28,10 @@
     /* Mehrspuriger Lebensfluss – sehr subtil, weich und langsam bewegt */
     main{position:relative;isolation:isolate}
     main .wrap{position:relative;z-index:3}
+    .hero-grid{grid-template-columns:minmax(0,760px)}.hero{min-height:560px}
+    .mind{background:var(--paper);padding:110px 0}.mind-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:7%;align-items:center}.mind-copy p{color:#59635a}.mind-copy .big{font-family:var(--serif);font-size:1.4rem;color:var(--deep);line-height:1.5}
+    @media(max-width:850px){.mind-grid{grid-template-columns:1fr}.mind{padding:80px 0}}
+    @media(max-width:580px){.mind{padding:70px 0}.hero{min-height:auto}}
     .life-flow{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:.56}
     .life-flow .flow-drift{transform-box:fill-box;transform-origin:center;animation:flow-breathe 48s ease-in-out infinite alternate}
     .life-flow .flow-wide{fill:none;stroke:url(#flowGradient);stroke-width:58;stroke-linecap:round;opacity:.055;filter:blur(13px)}
@@ -54,7 +58,7 @@
   <a class="brand" href="#start">be<span>·</span>reichert</a>
   <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
   <nav class="navlinks" aria-label="Hauptnavigation">
-    <a href="#hypnose">Hypnose</a><a href="#angebote">Angebote</a><a href="coaching-karten.html">Coaching-Karten</a><a href="#ueber-mich">Über mich</a><a href="#kontakt" class="btn">Kontakt aufnehmen</a>
+    <a href="#hypnose">Hypnose</a><a href="#angebote">Angebote</a><a href="fragen-fuer-dich.html">Fragen für dich</a><a href="#ueber-mich">Über mich</a><a href="#kontakt" class="btn">Kontakt aufnehmen</a>
   </nav>
 </div></header>
 <main id="start">
@@ -89,9 +93,16 @@
     <a class="btn" href="#kontakt">Kostenloses Erstgespräch anfragen <span>↗</span></a>
     <div class="hero-note">Grenzenlos – damit Freiheit wieder als belebendes Gefühl erlebt werden darf.</div>
   </div>
+</div></section>
+<div class="trust"><div class="wrap trust-inner"><strong>Persönlich. Individuell. Auf Augenhöhe.</strong><p>„Mehr Klarheit. Mehr Energie. Mehr du.“</p><strong>Für Menschen & Unternehmen</strong></div></div>
+<section class="mind" id="unterbewusstsein"><div class="wrap mind-grid">
+  <div class="mind-copy"><div class="eyebrow">Die Kraft des Unterbewusstseins</div><h2 class="serif">Was dich wirklich lenkt, liegt oft unter der Oberfläche.</h2>
+    <p class="big">Viele unserer Entscheidungen, Gefühle und Reaktionen entstehen nicht im bewussten Denken, sondern im Unterbewusstsein.</p>
+    <p>Dort sind Erfahrungen, Gewohnheiten und Überzeugungen gespeichert – oft seit vielen Jahren. Sie wirken leise im Hintergrund: wie wir auf Stress reagieren, wie wir über uns selbst denken und was wir uns zutrauen. Manche dieser Muster stärken uns, andere halten uns fest, obwohl wir längst etwas anderes wollen.</p>
+    <p>In der Hypnose wird das Unterbewusstsein gut erreichbar. So können hinderliche Muster erkannt und gelöst und neue, hilfreiche Ressourcen verankert werden – damit Veränderung nicht nur gedacht, sondern gefühlt und gelebt wird.</p>
+  </div>
   <div class="hero-photo"><img src="https://cdn.prod.website-files.com/6701040efd899e10bfbacc59/67f3d79d39e833ee08c98272_Screenshot%202025-04-07%20154734.png" alt="Einblick in die Arbeit von Be-Reichert"></div>
 </div></section>
-<div class="trust"><svg class="ginkgo ginkgo-trust" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 91 C46 76 31 68 20 56 C8 43 7 29 15 20 C22 12 33 14 40 23 C42 12 48 8 50 24 C52 8 58 12 60 23 C67 14 78 12 85 20 C93 29 92 43 80 56 C69 68 54 76 50 91Z"/><path d="M50 91 L50 24 M50 78 L19 37 M50 78 L81 37 M50 69 L29 23 M50 69 L71 23 M50 59 L13 29 M50 59 L87 29 M50 48 L40 23 M50 48 L60 23"/></svg><div class="wrap trust-inner"><strong>Persönlich. Individuell. Auf Augenhöhe.</strong><p>„Mehr Klarheit. Mehr Energie. Mehr du.“</p><strong>Für Menschen & Unternehmen</strong></div></div>
 <section class="testimonials"><div class="wrap">
   <div class="section-head"><div class="eyebrow">Stimmen, die berühren</div><h2 class="serif">Was sich verändern darf</h2><p>Echte Erfahrungen aus Einzelsitzungen, Selbsthypnose und gemeinsamer Arbeit.</p></div>
   <div class="quotes">
@@ -148,7 +159,7 @@
     <p>Schreib mir einfach deine Frage – ich freue mich, von dir zu hören.</p><a class="btn light" href="#kontakt">Lass uns sprechen ↗</a>
   </div>
 </div></section>
-<section class="contact" id="kontakt"><svg class="ginkgo ginkgo-contact" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 91 C46 76 31 68 20 56 C8 43 7 29 15 20 C22 12 33 14 40 23 C42 12 48 8 50 24 C52 8 58 12 60 23 C67 14 78 12 85 20 C93 29 92 43 80 56 C69 68 54 76 50 91Z"/><path d="M50 91 L50 24 M50 78 L19 37 M50 78 L81 37 M50 69 L29 23 M50 69 L71 23 M50 59 L13 29 M50 59 L87 29 M50 48 L40 23 M50 48 L60 23"/></svg><div class="wrap contact-grid">
+<section class="contact" id="kontakt"><div class="wrap contact-grid">
   <div><div class="eyebrow">Der erste Schritt</div><h2 class="serif">Lass uns deine Möglichkeiten entdecken.</h2><p>Buche dein kostenloses und unverbindliches Kennenlerngespräch. Gemeinsam finden wir heraus, wie Hypnose und Coaching dich in deinem Leben bereichern können.</p><p>Ich freue mich auf deine Nachricht!</p><p><strong>magdalena@be-reichert.de</strong></p><p class="contact-small">Das Formular öffnet dein E-Mail-Programm mit deiner Nachricht. Alternativ kannst du mir direkt schreiben.</p></div>
   <form class="contact-form" id="contactForm">
     <div class="field"><label for="name">Dein Name</label><input id="name" name="name" autocomplete="name" required></div>

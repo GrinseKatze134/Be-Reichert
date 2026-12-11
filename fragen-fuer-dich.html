@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f2eb">
-  <meta name="description" content="Coaching-Karten – kleine Impulse und Fragen für neue Perspektiven.">
-  <title>Coaching-Karten – Be-Reichert</title>
+  <meta name="description" content="Fragen für dich – kleine Impulse und Fragen für neue Perspektiven.">
+  <title>Fragen für dich – Be-Reichert</title>
   <link rel="stylesheet" href="assets/fonts.css">
   <!-- Vorübergehend: Playfair Display noch von Google, wird durch eine lokale Datei ersetzt -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,22 +15,39 @@
     @keyframes arrive{from{transform:translateY(25px) scale(.9);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
     @media(max-width:850px){.card{flex-basis:160px;width:clamp(100px,19vw,160px);margin-left:-32px}.card:first-child{margin-left:0}.navlinks{gap:15px;font-size:.68rem}}
     @media(max-width:580px){.wrap{width:calc(100% - 34px)}.nav{height:70px}.brand{font-size:1.5rem}.navlinks{gap:12px;font-size:.62rem}.intro{padding:65px 0 25px}.deck{padding:38px 0 92px;width:calc(100% - 26px)}.card{flex:0 1 112px;width:clamp(76px,22vw,112px);margin-left:-27px}.card:first-child{margin-left:0}.card:nth-child(1){transform:rotate(-7deg) translateY(9px)}.card:nth-child(2){transform:rotate(-3.5deg) translateY(3px)}.card:nth-child(3){transform:rotate(0deg)}.card:nth-child(4){transform:rotate(3.5deg) translateY(3px)}.card:nth-child(5){transform:rotate(7deg) translateY(9px)}.card:hover,.card:focus-visible{transform:translateY(-15px) rotate(0deg) scale(1.08)}.card-face{padding:10px}.card-back .question{font-size:clamp(.72rem,2.9vw,.92rem)}.footer-inner{align-items:flex-start;flex-direction:column}}
+
+    /* Größere Karten, die sich deutlich überlappen */
+    .deck{padding:80px 0 150px}
+    .card{flex:0 0 auto;display:block;width:clamp(180px,23vw,280px);margin-left:-88px}
+    .card-inner{display:block}
+    .card:first-child{margin-left:0}
+    .card.flipped{z-index:6}
+    .card.active{z-index:9}
+    .card.active,.card.active:hover{transform:translateY(-26px) rotate(0deg) scale(1.08)}
+    .card-front{font-size:clamp(1.15rem,1.9vw,1.6rem)}
+    .card-back{padding:30px 26px 78px}
+    .card-back .question{font-size:clamp(1rem,1.45vw,1.3rem)}
+    .card-brand{font-size:clamp(.62rem,.85vw,.78rem);align-items:center}
+    .card-brand span{text-align:center;text-align-last:center}
+    .deck-status{margin:-80px auto 90px;font-size:.95rem}
+    @media(max-width:850px){.card{width:clamp(150px,27vw,210px);margin-left:-70px}.card:first-child{margin-left:0}.card-back .question{font-size:clamp(.9rem,2vw,1.05rem)}}
+    @media(max-width:580px){.deck{padding:40px 0 100px;width:100%}.card{width:min(36vw,165px);margin-left:calc(12vw - min(36vw,165px))}.card:first-child{margin-left:0}.card-back{padding:16px 12px 52px}.card-back .question{font-size:clamp(.8rem,3.4vw,.92rem)}.card-front{font-size:1.05rem}.deck-status{margin:-60px auto 70px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
   <a class="brand" href="index.html">be<span>·</span>reichert</a>
-  <nav class="navlinks" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="index.html#angebote">Angebote</a><a href="coaching-karten.html">Coaching-Karten</a></nav>
+  <nav class="navlinks" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="index.html#angebote">Angebote</a><a href="fragen-fuer-dich.html">Fragen für dich</a></nav>
 </div></header>
 <main>
-  <section class="intro wrap"><div class="eyebrow">Ein Moment für dich</div><h1>Coaching, das bereichert.</h1><p>Lass dich von einer Karte inspirieren und entdecke eine Frage, die neue Gedanken anstoßen und dir eine andere Perspektive eröffnen kann.</p></section>
-  <section class="deck wrap" aria-label="Fünf Coaching-Karten">
-    <button class="card" type="button" aria-label="Coaching-Karte 1 aufdecken" aria-pressed="false"><span class="card-inner"><span class="card-face card-front" aria-hidden="false"><span class="card-title">Coaching,<br>das bereichert</span></span><span class="card-face card-back" aria-hidden="true"><span class="question"></span><span class="card-brand"><span>Coaching das</span><span>bereichert</span></span></span></span></button>
-    <button class="card" type="button" aria-label="Coaching-Karte 2 aufdecken" aria-pressed="false"><span class="card-inner"><span class="card-face card-front" aria-hidden="false"><span class="card-title">Coaching,<br>das bereichert</span></span><span class="card-face card-back" aria-hidden="true"><span class="question"></span><span class="card-brand"><span>Coaching das</span><span>bereichert</span></span></span></span></button>
-    <button class="card" type="button" aria-label="Coaching-Karte 3 aufdecken" aria-pressed="false"><span class="card-inner"><span class="card-face card-front" aria-hidden="false"><span class="card-title">Coaching,<br>das bereichert</span></span><span class="card-face card-back" aria-hidden="true"><span class="question"></span><span class="card-brand"><span>Coaching das</span><span>bereichert</span></span></span></span></button>
-    <button class="card" type="button" aria-label="Coaching-Karte 4 aufdecken" aria-pressed="false"><span class="card-inner"><span class="card-face card-front" aria-hidden="false"><span class="card-title">Coaching,<br>das bereichert</span></span><span class="card-face card-back" aria-hidden="true"><span class="question"></span><span class="card-brand"><span>Coaching das</span><span>bereichert</span></span></span></span></button>
-    <button class="card" type="button" aria-label="Coaching-Karte 5 aufdecken" aria-pressed="false"><span class="card-inner"><span class="card-face card-front" aria-hidden="false"><span class="card-title">Coaching,<br>das bereichert</span></span><span class="card-face card-back" aria-hidden="true"><span class="question"></span><span class="card-brand"><span>Coaching das</span><span>bereichert</span></span></span></span></button>
+  <section class="intro wrap"><div class="eyebrow">Ein Moment für dich</div><h1>Fragen, die bereichern.</h1><p>Lass dich von einer Karte inspirieren und entdecke eine Frage, die neue Gedanken anstoßen und dir eine andere Perspektive eröffnen kann.</p></section>
+  <section class="deck wrap" aria-label="Fünf Karten">
+    <button class="card" type="button" aria-label="Karte 1 aufdecken" aria-pressed="false"><span class="card-inner"><span class="card-face card-front" aria-hidden="false"><span class="card-title">Fragen,<br>die bereichern</span></span><span class="card-face card-back" aria-hidden="true"><span class="question"></span><span class="card-brand"><span>Fragen, die bereichern</span></span></span></span></button>
+    <button class="card" type="button" aria-label="Karte 2 aufdecken" aria-pressed="false"><span class="card-inner"><span class="card-face card-front" aria-hidden="false"><span class="card-title">Fragen,<br>die bereichern</span></span><span class="card-face card-back" aria-hidden="true"><span class="question"></span><span class="card-brand"><span>Fragen, die bereichern</span></span></span></span></button>
+    <button class="card" type="button" aria-label="Karte 3 aufdecken" aria-pressed="false"><span class="card-inner"><span class="card-face card-front" aria-hidden="false"><span class="card-title">Fragen,<br>die bereichern</span></span><span class="card-face card-back" aria-hidden="true"><span class="question"></span><span class="card-brand"><span>Fragen, die bereichern</span></span></span></span></button>
+    <button class="card" type="button" aria-label="Karte 4 aufdecken" aria-pressed="false"><span class="card-inner"><span class="card-face card-front" aria-hidden="false"><span class="card-title">Fragen,<br>die bereichern</span></span><span class="card-face card-back" aria-hidden="true"><span class="question"></span><span class="card-brand"><span>Fragen, die bereichern</span></span></span></span></button>
+    <button class="card" type="button" aria-label="Karte 5 aufdecken" aria-pressed="false"><span class="card-inner"><span class="card-face card-front" aria-hidden="false"><span class="card-title">Fragen,<br>die bereichern</span></span><span class="card-face card-back" aria-hidden="true"><span class="question"></span><span class="card-brand"><span>Fragen, die bereichern</span></span></span></span></button>
   </section>
   <p class="deck-status" id="deck-status" aria-live="polite">Wähle eine Karte und lass dich überraschen.</p>
 </main>
@@ -63,6 +80,8 @@
       let assignedQuestion = null;
 
       card.addEventListener("click", () => {
+        document.querySelectorAll(".card.active").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
         if (!assignedQuestion) {
           if (nextQuestion >= shuffledQuestions.length) {
             status.textContent = "Du hast bereits alle fünf Impulse entdeckt. Danke, dass du dir diesen Moment genommen hast.";
@@ -74,7 +93,7 @@
           questionNode.textContent = assignedQuestion;
           card.classList.add("flipped");
           card.setAttribute("aria-pressed", "true");
-          card.setAttribute("aria-label", `Coaching-Karte ${index + 1}: ${assignedQuestion}`);
+          card.setAttribute("aria-label", `Karte ${index + 1}: ${assignedQuestion}`);
           front.setAttribute("aria-hidden", "true");
           back.setAttribute("aria-hidden", "false");
 
