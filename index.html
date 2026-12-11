@@ -60,14 +60,14 @@
 
     .brand{display:inline-flex;align-items:center;gap:10px}.brand .logo{height:50px;width:auto}@media(max-width:580px){.brand .logo{height:40px}}
     .brand-wrap{display:flex;align-items:center;gap:10px}.logo-btn{border:0;background:none;padding:0;cursor:pointer;display:flex;transition:transform .35s}.logo-btn:hover,.logo-btn[aria-expanded=true]{transform:rotate(-8deg) scale(1.06)}.logo-btn:focus-visible{outline:2px solid var(--rust);outline-offset:4px;border-radius:6px}.logo-btn .logo{height:50px;width:auto}@media(max-width:580px){.logo-btn .logo{height:40px}}
+    header .nav{position:relative}.brand-wrap,.logo-btn{flex:none}.brand-wrap{flex-shrink:0}header .navlinks{display:flex;position:static;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 24px;background:none;padding:0;border:0;font-size:.74rem;text-align:right}header .navlinks a{white-space:nowrap}header .navlinks .nav-contact{color:var(--rust);font-weight:600}.brand-wrap{position:relative}.ginkgo-menu{display:none;position:absolute;top:100%;left:0;padding-top:12px;z-index:40;min-width:250px}.ginkgo-menu ul{list-style:none;margin:0;padding:14px 22px 16px 16px;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 40px rgba(37,49,39,.16)}.ginkgo-menu a{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}.ginkgo-menu a:hover{color:var(--rust)}.ginkgo-menu a::before{content:'';flex:none;width:30px;height:19px;background:url(assets/img/logo-ginkgos.png) center/contain no-repeat;transition:transform .3s}.ginkgo-menu a:hover::before{transform:rotate(-8deg) scale(1.1)}.brand-wrap.open .ginkgo-menu,.brand-wrap:focus-within .ginkgo-menu{display:block}@media(hover:hover){.brand-wrap:hover .ginkgo-menu{display:block}}@media(max-width:580px){header .navlinks{gap:4px 14px;font-size:.66rem;letter-spacing:.05em}header .nav{height:auto;min-height:70px;padding:10px 0;gap:12px}}
   </style>
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
-  <div class="brand-wrap"><button class="logo-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"></button><a class="brand" href="#start"><span class="brand-text">be<span>·</span>reichert</span></a></div>
-  <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+  <div class="brand-wrap"><button class="logo-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="gmenu"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"></button><a class="brand" href="#start"><span class="brand-text">be<span>·</span>reichert</span></a><nav class="ginkgo-menu" id="gmenu" aria-label="Ginkgo-Menü"><ul><li><a href="#hypnose">Hypnose</a></li><li><a href="#angebote">Angebote</a></li><li><a href="fragen-fuer-dich.html">Fragen für dich</a></li><li><a href="#ueber-mich">Über mich</a></li><li><a href="#kontakt">Kontakt aufnehmen</a></li></ul></nav></div>
   <nav class="navlinks" id="menu" aria-label="Hauptnavigation">
-    <a href="#hypnose">Hypnose</a><a href="#angebote">Angebote</a><a href="fragen-fuer-dich.html">Fragen für dich</a><a href="#ueber-mich">Über mich</a><a href="#kontakt" class="btn">Kontakt aufnehmen</a>
+    <a href="#hypnose">Hypnose</a><a href="#angebote">Angebote</a><a href="fragen-fuer-dich.html">Fragen für dich</a><a href="#ueber-mich">Über mich</a><a href="#kontakt" class="nav-contact">Kontakt aufnehmen</a>
   </nav>
 </div></header>
 <main id="start">
@@ -189,12 +189,13 @@
 </main>
 <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#start"><span class="brand-text">be<span>·</span>reichert</span></a><div class="footer-links"><a href="https://www.be-reichert.de/impressum">Impressum</a><a href="https://www.be-reichert.de/datenschutz">Datenschutz</a><a href="mailto:magdalena@be-reichert.de">Kontakt</a></div><div class="footer-note">© <span id="year"></span> Be-Reichert · Magdalena Reichert</div></div></footer>
 <script>
-  const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.navlinks'),logoBtn=document.querySelector('.logo-btn');
-  const setMenu=open=>{nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));logoBtn.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';logoBtn.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')};
-  toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
-  // Klick auf die Ginkgos: öffnet das Menü, wenn es eingeklappt ist – sonst geht es nach oben
-  logoBtn.addEventListener('click',()=>{if(getComputedStyle(toggle).display!=='none'){setMenu(!nav.classList.contains('open'))}else{window.scrollTo({top:0,behavior:'smooth'})}});
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  // Ginkgo-Menü: öffnet beim Darüberfahren (per CSS) und beim Antippen/Klicken
+  const wrap=document.querySelector('.brand-wrap'),logoBtn=wrap.querySelector('.logo-btn');
+  const setG=open=>{wrap.classList.toggle('open',open);logoBtn.setAttribute('aria-expanded',String(open));logoBtn.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')};
+  logoBtn.addEventListener('click',e=>{e.stopPropagation();setG(!wrap.classList.contains('open'))});
+  document.addEventListener('click',e=>{if(!wrap.contains(e.target))setG(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setG(false)});
+  wrap.querySelectorAll('.ginkgo-menu a').forEach(a=>a.addEventListener('click',()=>setG(false)));
   document.getElementById('year').textContent=new Date().getFullYear();
   document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent('Anfrage über be-reichert.de – '+f.get('topic'));const body=encodeURIComponent('Name: '+f.get('name')+'\nE-Mail: '+f.get('email')+'\nTelefon: '+f.get('phone')+'\nWohnort: '+f.get('city')+'\nThema: '+f.get('topic')+'\n\nNachricht:\n'+f.get('message'));window.location.href='mailto:magdalena@be-reichert.de?subject='+subject+'&body='+body;});
 </script>
