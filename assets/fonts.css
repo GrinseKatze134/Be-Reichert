@@ -1,0 +1,8 @@
+/* Schriften werden direkt von der eigenen Website geladen (keine Verbindung zu Google, DSGVO-freundlich). */
+@font-face{
+  font-family:'DM Sans';
+  src:url('fonts/dm-sans.woff') format('woff');
+  font-weight:100 1000;
+  font-style:normal;
+  font-display:swap;
+}
