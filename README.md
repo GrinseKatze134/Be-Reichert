@@ -2,9 +2,12 @@
 
 Website von Magdalena Reichert – Hypnose, Coaching und Bewegung.
 
-## Dateien
+## Seiten
 
 - `index.html` – Startseite
-- `coaching-karten.html` – interaktive Coaching-Karten
-- `assets/fonts/` – Schriften (lokal eingebunden, ohne Google-Server)
-- `assets/fonts.css` – Einbindung der Schriften
+- `fragen-fuer-dich.html` – Kartendeck „Fragen für dich“ (die fünf Sprüche stehen oben im Skript am Ende der Datei)
+
+## Design
+
+- `assets/site.css` – gemeinsame Farben, Schriften, Kopf- und Fußzeile
+- `assets/fonts/` – Schriften lokal eingebunden (keine Verbindung zu Google)
