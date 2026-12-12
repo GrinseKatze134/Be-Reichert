@@ -10,7 +10,7 @@ Website von Magdalena Reichert – Hypnose, Coaching und Bewegung.
 - `hypnose-fragen.html` – Fragen & Sorgen zur Hypnose plus wichtige Hinweise
 - `assets/audio/` – 5-Minuten-Entspannungsaudio (binaural)
 - `gruppen.html` – Gruppenhypnose & Gruppencoaching
-- `themen.html` – Wobei Hypnose dich unterstützt (Themen mit Bildern)
+- `themen.html` – leitet auf hypnose-fragen.html#themen weiter (Themen stehen jetzt bei den Fragen)
 - `gruppencoaching.html` – leitet auf gruppen.html weiter
 - `kompass.html` – Kompass (Platzhalter, im Aufbau)
 - `assets/img/` – alle Bilder und das Ginkgo-Logo (lokal gespeichert, nicht mehr von Webflow abhängig)
