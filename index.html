@@ -197,11 +197,6 @@
     .trust::after{content:"";position:absolute;inset:7px;border:1px solid rgba(230,211,168,.7);pointer-events:none}
 
     .trust .trust-text .trust-big{display:block;font-size:1.5rem;letter-spacing:.02em;color:#f3e2b8;margin-bottom:2px}
-    /* TEST: grüner Kopfbalken, rote Schrift mit beigem Licht dahinter (zum Zurücknehmen diesen Block löschen) */
-    .site-header{background:var(--deep);border-bottom-color:rgba(201,176,124,.45)}
-    .site-header .brand-wrap{position:relative;isolation:isolate}
-    .site-header .brand-wrap::before{content:"";position:absolute;z-index:-1;left:-45%;right:-45%;top:-90%;bottom:-90%;background:radial-gradient(closest-side,rgba(250,241,220,.95) 0%,rgba(247,236,212,.88) 22%,rgba(242,228,200,.68) 40%,rgba(236,220,188,.44) 57%,rgba(230,212,176,.24) 72%,rgba(224,205,166,.1) 86%,rgba(220,200,160,0) 100%);filter:blur(10px);pointer-events:none}
-    .site-header .brand-pre,.site-header .brand-text,.site-header .brand-text span{color:var(--deep)!important;text-shadow:0 0 12px rgba(255,248,232,.85);font-weight:600}
     .hero-badge[hidden]{display:none!important}
     /* Eingangsbild klar, nur hinter den Texten weich verschwommen (Milchglas) */
     .hero-duo::before{background:linear-gradient(180deg,rgba(24,36,27,.2) 0%,rgba(24,36,27,.06) 45%,rgba(24,36,27,.2) 100%)!important}
@@ -210,10 +205,6 @@
     .hero-duo .duo-lead,.hero-duo .duo-intro .duo-text{text-shadow:0 1px 12px rgba(0,0,0,.35)}
     .hero-duo .duo-hint,.hero-duo .duo-label{text-shadow:0 1px 8px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.4)}
     @media(max-width:760px){.hero-duo .duo-lead::before,.hero-duo .duo-intro::after{inset:-10px -14px}}
-    /* Kopfzeile: feiner beiger Rahmen um die grüne Zeile und um die Menüzeile */
-    .site-header .brand-wrap::after{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw + 12px);right:calc(50% - 50vw + 12px);top:6px;bottom:5px;border:1px solid rgba(230,211,168,.7);pointer-events:none}
-    header .navlinks{position:relative}
-    header .navlinks::after{content:"";position:absolute;left:calc(50% - 50vw + 12px);right:calc(50% - 50vw + 12px);top:4px;bottom:4px;border:1px solid rgba(201,169,106,.75);pointer-events:none}
     .trust{cursor:pointer}.trust-link{position:absolute;inset:0;z-index:1}.trust-link:focus-visible{outline:2px solid #d9c08a;outline-offset:-4px}
     .trust .trust-inner{position:relative;pointer-events:none}.trust .trust-badge{pointer-events:auto}
     .trust .trust-inner strong.trust-who{justify-self:start;text-align:left;max-width:200px}
@@ -252,8 +243,19 @@
     .gx2-who ul{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.gx2-who ul{grid-template-columns:1fr}}
     .gx2-who em.em-wide{display:inline-block;margin:5px 0 0;vertical-align:0;line-height:1.4}
     @media(prefers-reduced-motion:reduce){.ice-wave,.ice-ray,.bub{animation:none!important}}
-    .hero.hero-duo{background-image:url(assets/img/hero-weide.jpg)!important;background-position:center 34%!important}.hero.hero-duo::before{background:radial-gradient(ellipse 60% 45% at 40% 22%,rgba(255,236,170,.10),transparent 70%),linear-gradient(180deg,rgba(22,34,24,.58) 0%,rgba(22,34,24,.46) 45%,rgba(22,34,24,.52) 100%)!important}
+    .hero.hero-duo{background-image:url(assets/img/hero-weide.jpg)!important;background-position:center 34%!important}.hero.hero-duo::before{background:linear-gradient(180deg,rgba(22,34,24,.30) 0%,rgba(22,34,24,.12) 45%,rgba(22,34,24,.38) 100%)!important}
+      /* Eingangsbild scharf: Textflächen nur leicht getönt statt weichgezeichnet */
+    html body .hero.hero-duo .duo-lead::before,html body .hero.hero-duo .duo-intro::after{background:rgba(22,34,24,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+      /* Trennstrich zwischen bewusst/unbewusst: grün, im Bild selbst – Overlay-Linie aus */
+    .mind-photo .mp-line{display:none!important}
+      .mind-title .nowrap{white-space:nowrap}
+    @media(max-width:520px){.mind .mind-title{font-size:clamp(1.35rem,6.9vw,2rem)!important}}
+    /* Spruch unter den Bildern: grün, größer, Handschrift (Schriftdatei folgt, bis dahin elegante Kursive) */
+    @font-face{font-family:"BR Handschrift";src:url(assets/fonts/handschrift.woff2) format("woff2"),url(assets/fonts/handschrift.ttf) format("truetype");font-display:swap}
+    .mind-photo figcaption.mp-quote{font-family:"BR Handschrift",var(--serif)!important;font-style:italic;font-synthesis:none;font-size:clamp(1.55rem,2.5vw,2.1rem)!important;line-height:1.35!important;color:var(--deep)!important;letter-spacing:.005em}
+    .no-handschrift .mind-photo figcaption.mp-quote{font-style:italic}
   </style>
+<link rel="stylesheet" href="assets/kopf.css">
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
@@ -298,7 +300,7 @@
 </div></section>
 <div class="trust"><a class="trust-link" href="#kontakt" aria-label="grenzenlos be·reichert – zur Anfrage"></a><div class="wrap trust-inner"><strong class="trust-who">Für Menschen & Unternehmen</strong><p class="trust-text"><span class="trust-big">grenzenlos be·reichert</span>Damit Freiheit wieder als belebendes Gefühl erlebt werden darf.</p><a class="star-badge trust-badge" href="#erfahrungen" aria-label="5 Sterne – zu den Erfahrungsberichten"><span class="sb-faces" aria-hidden="true"><img src="assets/img/benjamin-welker.jpg" alt="" width="24" height="24"><img src="assets/img/uwe-hippmann.jpg" alt="" width="24" height="24"><img src="assets/img/nicolai-gruber.jpg" alt="" width="24" height="24"></span><span class="tb-txt"><span class="sb-stars" aria-hidden="true">★★★★★</span><span aria-hidden="true">Erfahrungs-<br>berichte</span></span></a></div></div>
 <section class="mind" id="hypnose"><div class="wrap mind-grid">
-  <div class="mind-copy"><div class="eyebrow">Die Kraft des Unterbewusstseins</div><h2 class="serif">Was dich wirklich lenkt, liegt oft unter der Oberfläche.</h2>
+  <div class="mind-copy"><div class="eyebrow">Die Kraft des Unterbewusstseins</div><h2 class="serif mind-title">Was dich wirklich lenkt,<br><span class="nowrap">liegt oft unter der Oberfläche.</span></h2>
     <p class="big">Viele unserer Entscheidungen, Gefühle und Reaktionen entstehen nicht im bewussten Denken, sondern im Unterbewusstsein.</p>
     <p>Dort sind Erfahrungen, Gewohnheiten und Überzeugungen gespeichert – oft seit vielen Jahren. Sie wirken leise im Hintergrund: wie wir auf Stress reagieren, wie wir über uns selbst denken und was wir uns zutrauen. Manche dieser Muster stärken uns, andere halten uns fest, obwohl wir längst etwas anderes wollen.</p>
     <p>In der Hypnose wird das Unterbewusstsein gut erreichbar. So können hinderliche Muster erkannt und gelöst und neue, hilfreiche Ressourcen verankert werden – damit Veränderung nicht nur gedacht, sondern gefühlt und gelebt wird.</p>
