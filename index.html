@@ -398,6 +398,10 @@
     /* Kästen und Ginkgo etwas höher */
     html body .hero.hero-duo .duo-stage{margin-top:12px!important}
     @media(max-width:760px){html body .hero.hero-duo .duo-stage{margin-top:8px!important}}
+      /* Zugschnur hängt von ganz oben herab */
+    html body .lo-pull{top:0;height:calc(min(260px,58vw)*.36 + min(190px,44vw))}
+    html body .lo-pull svg.lo-knobsvg{position:absolute;left:0;bottom:0;width:34px;height:35px}
+    .lo-cordline{position:absolute;left:50%;top:0;bottom:30px;width:1.2px;margin-left:-.6px;background:rgba(230,211,168,.6)}
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
@@ -428,7 +432,7 @@
       <path d="M94 128 q3 -5 6 0 q3 5 6 0" class="lo-filament"/>
     </svg>
     <button class="lo-pull" type="button" aria-label="Am Lichtschalter ziehen – Licht anmachen"><span class="lo-beacon" aria-hidden="true"></span>
-      <svg viewBox="0 0 30 220" aria-hidden="true"><line x1="15" y1="0" x2="15" y2="188" class="lo-cord"/><path d="M15 186 c-6 0 -8 6 -8 12 c0 8 4 14 8 14 s8 -6 8 -14 c0 -6 -2 -12 -8 -12z" class="lo-knob"/></svg>
+      <span class="lo-cordline" aria-hidden="true"></span><svg class="lo-knobsvg" viewBox="0 183 30 31" aria-hidden="true"><path d="M15 186 c-6 0 -8 6 -8 12 c0 8 4 14 8 14 s8 -6 8 -14 c0 -6 -2 -12 -8 -12z" class="lo-knob"/></svg>
     </button>
   </div><div class="wrap duo">
     <h1 class="duo-lead">Manchmal liegt das, was dich be·reichert, unter dem, was du als Erstes siehst.<span class="lead-3">Hypnose bringt <span class="licht">Licht</span> ins Dunkle.</span></h1>
