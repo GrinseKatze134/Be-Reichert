@@ -145,6 +145,16 @@
     /* Gruppenbild: Natur-Punkt hinten, Sessel-Punkt, Tisch-Punkt im Haus */
     @media(max-width:760px){.hs-r{left:88%!important;top:67%!important}.hs-n{left:63%!important;top:55%!important}.hs-s{left:43%!important;top:56%!important}}
     .hs-s .hs-card,.hs-n .hs-card{width:260px}
+
+    /* Eingang neu: Satz 1 groß & leicht in der Mitte, Satz 2 links, Satz 3 rechts */
+    .hero-duo .duo-lead{font:300 clamp(1.8rem,3.2vw,2.8rem)/1.22 var(--sans)!important;letter-spacing:-.01em;max-width:1180px;margin:18px auto 30px!important;color:#f8f0e0;text-wrap:balance}
+    .duo-intro{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:0 48px;width:100%;max-width:1060px;align-items:center}
+    .duo-intro .duo-dot{display:none}
+    .duo-intro .duo-text:not(.duo-text2){grid-column:1;grid-row:1;text-align:left;justify-self:start;max-width:440px}
+    .duo-intro::before{content:"";grid-column:2;grid-row:1;width:1px;height:70%;align-self:center;background:linear-gradient(transparent,rgba(230,211,168,.75),transparent)}
+    .duo-intro .duo-text.duo-text2{grid-column:3;grid-row:1;text-align:right;justify-self:end;max-width:440px;margin:0}
+    .duo-intro .duo-text{font-size:1rem;line-height:1.6}
+    @media(max-width:760px){.duo-intro{grid-template-columns:1fr;gap:14px}.duo-intro::before{display:none}.duo-intro .duo-text:not(.duo-text2),.duo-intro .duo-text.duo-text2{grid-column:1;grid-row:auto;text-align:center;justify-self:center}.hero-duo .duo-lead{margin:10px auto 20px!important}}
   </style>
 </head>
 <body>
@@ -159,10 +169,12 @@
 
 <section class="hero hero-duo"><div class="wrap duo">
     <h1 class="duo-lead">Manchmal liegt das, was dich be·reichert, unter dem, was du gelernt hast.<br>Hypnose bringt dich dorthin zurück.</h1>
+  <div class="duo-intro">
   <span class="duo-dot" aria-hidden="true"></span>
   <p class="duo-text">Sie ist ein natürlicher Zustand tiefer Entspannung und fokussierter Aufmerksamkeit, in dem sich alte Prägungen lösen und Neues verankern lässt.</p>
   <span class="duo-dot" aria-hidden="true"></span>
   <p class="duo-text duo-text2">Mit Hypnose, Coaching und Bewegung begleite ich Menschen und Unternehmen dabei, eingefahrene Muster zu durchbrechen und mentale Stärke zu gewinnen – für mehr Leichtigkeit und Lebensfreude.</p>
+  </div>
 
   <div class="duo-stage">
     <div class="duo-side duo-left">
