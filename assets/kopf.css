@@ -63,3 +63,16 @@ header .navlinks .nav-contact{color:var(--rust,#3d5a45);font-weight:600}
 .fd{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}
 .fd .gift{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-top:-.12em}
 header .navlinks a .fd{color:var(--deep,#354238)}
+
+/* Grüner Balken etwas höher, beiges Menüband dünner und graziler */
+.site-header .brand-wrap{padding:18px 0 16px}
+.site-header .brand-wrap::after{top:5px;bottom:5px}
+header .navlinks{padding:5px 0;font-size:.66rem;letter-spacing:.15em;font-weight:400}
+header .navlinks a{padding:1px 17px}
+header .navlinks a+a::before{width:3px;height:3px;margin-top:-1.5px}
+@media(max-width:760px){
+  .site-header .brand-wrap{padding:11px 0 10px}
+  .site-header .brand-wrap::after{top:4px;bottom:4px}
+  header .navlinks{padding:4px 6px;font-size:.56rem;letter-spacing:.09em}
+  header .navlinks a{padding:1px 10px}
+}
