@@ -413,6 +413,23 @@
     html body .hero.hero-duo{padding-top:20px!important}
     html body .hero.hero-duo .duo-stage{margin-top:4px!important}
     @media(max-width:760px){html body .hero.hero-duo{padding-top:16px!important}html body .hero.hero-duo .duo-stage{margin-top:4px!important}}
+      /* Licht an: Sonnenstrahlen brechen von der Glühbirne nach außen auf */
+    @property --lr{syntax:'<length>';inherits:false;initial-value:0px}
+    .lights-off.burst{-webkit-mask-image:radial-gradient(circle at var(--bx,50%) var(--by,25%),transparent var(--lr),#000 calc(var(--lr) + 140px));mask-image:radial-gradient(circle at var(--bx,50%) var(--by,25%),transparent var(--lr),#000 calc(var(--lr) + 140px));animation:loReveal .95s cubic-bezier(.55,.05,.35,1) forwards}
+    @keyframes loReveal{from{--lr:0px}to{--lr:160vmax}}
+    .lights-off.burst .lo-lamp,.lights-off.burst .lo-text,.lights-off.burst .lo-pull{opacity:0;transition:opacity .35s}
+    .lo-rays{position:absolute;z-index:24;left:50%;top:0;width:0;height:0;pointer-events:none}
+    .lo-rays::before,.lo-rays::after{content:"";position:absolute;left:-110vmax;top:-110vmax;width:220vmax;height:220vmax;border-radius:50%;opacity:0;transform:scale(.15) rotate(0deg)}
+    .lo-rays::before{background:repeating-conic-gradient(from 0deg,rgba(255,238,190,.5) 0deg 3deg,rgba(255,238,190,0) 3deg 11deg);-webkit-mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 25%,transparent 60%);mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 25%,transparent 60%)}
+    .lo-rays::after{background:radial-gradient(circle,rgba(255,246,214,.85) 0%,rgba(255,220,140,.45) 14%,rgba(255,200,120,.12) 34%,rgba(255,200,120,0) 55%)}
+    .lo-rays.go::before{animation:loRays 1.5s cubic-bezier(.2,.7,.3,1) forwards}
+    .lo-rays.go::after{animation:loFlash 1.5s ease-out forwards}
+    @keyframes loRays{0%{opacity:0;transform:scale(.15) rotate(0)}18%{opacity:1}60%{opacity:.7}100%{opacity:0;transform:scale(1.15) rotate(14deg)}}
+    @keyframes loFlash{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
+    .hero-duo.glow-in{animation:heroGlow 1.6s ease-out}
+    @keyframes heroGlow{0%{filter:brightness(1.55) saturate(1.6)}100%{filter:brightness(1) saturate(1)}}
+    @media(prefers-reduced-motion:reduce){.lights-off.burst{animation:none;-webkit-mask-image:none;mask-image:none;opacity:0}.lo-rays,.hero-duo.glow-in{animation:none;display:none}}
+      .lights-off.lit .lo-text{opacity:0;transition:opacity .2s}
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
@@ -771,7 +788,7 @@ tr.addEventListener('scroll',function(){requestAnimationFrame(upd)});window.addE
 function place(){if(base===null)base=parseFloat(getComputedStyle(b).bottom)||0;var over=innerHeight-f.getBoundingClientRect().top;b.style.bottom=(over>0?base+over:base)+'px'}
 addEventListener('scroll',place,{passive:true});addEventListener('resize',function(){base=null;b.style.bottom='';place()});place();})();</script>
 <script>(function(){var o=document.getElementById('lightsOff');if(!o)return;var b=o.querySelector('.lo-pull'),done=false;
-function on(){if(done)return;done=true;o.classList.add('pulled');setTimeout(function(){o.classList.add('lit')},420);setTimeout(function(){o.classList.add('gone')},1500);setTimeout(function(){o.setAttribute('aria-hidden','true');o.style.display='none'},2600)}
+function on(){if(done)return;done=true;var bu=o.querySelector('.lo-bulb'),orc=o.getBoundingClientRect(),br=bu?bu.getBoundingClientRect():orc;o.style.setProperty('--bx',Math.round(br.left+br.width/2-orc.left)+'px');o.style.setProperty('--by',Math.round(br.top+br.height/2-orc.top)+'px');var hero=o.parentElement,rays=document.createElement('div');rays.className='lo-rays';rays.style.left=Math.round(br.left+br.width/2-orc.left)+'px';rays.style.top=Math.round(br.top+br.height/2-orc.top)+'px';o.parentElement.appendChild(rays);o.classList.add('pulled');setTimeout(function(){o.classList.add('lit')},230);setTimeout(function(){o.classList.add('burst');rays.classList.add('go');hero.classList.add('glow-in')},330);setTimeout(function(){o.setAttribute('aria-hidden','true');o.style.display='none'},1350);setTimeout(function(){rays.remove();hero.classList.remove('glow-in')},2300)}
 b.addEventListener('click',on);b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)on()});
 o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')on()});})();</script>
 <script>(function(){var h=document.querySelector('.hero-duo'),w=h&&h.querySelector('.duo-lead .licht');if(!w)return;var IW=1920,IH=1280,SX=.369,SY=.329;
