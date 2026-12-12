@@ -378,6 +378,16 @@
     .lights-off.pulled .lo-beacon{display:none}
     @media(prefers-reduced-motion:reduce){.lo-beacon,.lo-beacon::before,.lo-beacon::after{animation:none}}
     @media(max-width:760px){.lo-sub{font-size:.95rem!important;letter-spacing:.2em!important}}
+      /* Sonne hinter „Licht“ sichtbar lassen, Text trotzdem lesbar */
+    html body .hero.hero-duo .duo-lead::before{background:radial-gradient(ellipse 22% 60% at var(--lx,50%) 82%,rgba(22,34,24,0),rgba(22,34,24,.2) 40%,rgba(22,34,24,.48) 75%)!important}
+    .hero-duo .duo-lead .licht{text-shadow:0 0 10px rgba(40,30,10,.55),0 0 24px rgba(255,230,160,.6);color:#fffaf0}
+      /* Inhalte im Eingangsbereich etwas höher */
+    html body .hero.hero-duo .duo-lead{margin-top:2px!important}
+    html body .hero.hero-duo{padding-top:4px!important}
+      /* Sonnenlicht hinter „Licht“ betonen */
+    .hero-duo .duo-lead .licht{position:relative;z-index:0}
+    .hero-duo .duo-lead .licht::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:5.5em;height:5.5em;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,246,214,.9) 0%,rgba(255,232,170,.55) 22%,rgba(243,213,142,.18) 48%,rgba(243,213,142,0) 70%);mix-blend-mode:screen;pointer-events:none}
+    .hero-duo .duo-lead .licht{color:#fff;text-shadow:0 0 3px rgba(60,40,10,.7),0 0 14px rgba(60,40,10,.45)}
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
@@ -411,7 +421,7 @@
       <svg viewBox="0 0 30 220" aria-hidden="true"><line x1="15" y1="0" x2="15" y2="188" class="lo-cord"/><path d="M15 186 c-6 0 -8 6 -8 12 c0 8 4 14 8 14 s8 -6 8 -14 c0 -6 -2 -12 -8 -12z" class="lo-knob"/></svg>
     </button>
   </div><div class="wrap duo">
-    <h1 class="duo-lead">Manchmal liegt das, was dich be·reichert, unter dem, was du als Erstes siehst.<br>Hypnose bringt Licht ins Dunkle.</h1>
+    <h1 class="duo-lead">Manchmal liegt das, was dich be·reichert, unter dem, was du als Erstes siehst.<br>Hypnose bringt <span class="licht">Licht</span> ins Dunkle.</h1>
   <div class="duo-intro">
   <span class="duo-dot" aria-hidden="true"></span>
   <p class="duo-text">Sie ist ein natürlicher Zustand tiefer Entspannung und fokussierter Aufmerksamkeit, in dem sich alte Prägungen lösen und Neues verankern lässt.</p>
@@ -739,5 +749,11 @@ addEventListener('scroll',place,{passive:true});addEventListener('resize',functi
 function on(){if(done)return;done=true;o.classList.add('pulled');setTimeout(function(){o.classList.add('lit')},420);setTimeout(function(){o.classList.add('gone')},1500);setTimeout(function(){o.setAttribute('aria-hidden','true');o.style.display='none'},2600)}
 b.addEventListener('click',on);b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)on()});
 o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')on()});})();</script>
+<script>(function(){var h=document.querySelector('.hero-duo'),w=h&&h.querySelector('.duo-lead .licht');if(!w)return;var IW=1920,IH=1280,SX=.369,SY=.329;
+function fit(){var hr=h.getBoundingClientRect(),wr=w.getBoundingClientRect();var hw=hr.width,hh=hr.height;if(!hw||!hh)return;var tx=wr.left-hr.left+wr.width/2,ty=wr.top-hr.top+wr.height/2;
+var s=Math.max(hw/IW,hh/IH)*1.2,px,py;for(var i=0;i<40;i++){var sw=IW*s,sh=IH*s;px=tx-SX*sw;py=ty-SY*sh;if(px<=0&&py<=0&&px>=hw-sw&&py>=hh-sh)break;s*=1.06}
+var sw=IW*s,sh=IH*s;px=Math.min(0,Math.max(hw-sw,px));py=Math.min(0,Math.max(hh-sh,py));
+h.style.setProperty('background-size',Math.round(sw)+'px '+Math.round(sh)+'px','important');var lr=h.querySelector('.duo-lead').getBoundingClientRect();h.querySelector('.duo-lead').style.setProperty('--lx',Math.round((wr.left+wr.width/2-lr.left)/lr.width*100)+'%');h.style.setProperty('background-position',Math.round(px)+'px '+Math.round(py)+'px','important')}
+fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);})();</script>
 </body>
 </html>
