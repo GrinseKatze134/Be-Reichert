@@ -133,3 +133,21 @@ header .navlinks{z-index:1}
 .legal-end{font-style:italic;color:#8a8a7e;margin-bottom:0}
 .legal-date{margin-top:14px;font-size:.82rem;color:#8a8a7e}
 .todo{background:#fde9a8;color:#5a4a10;padding:1px 5px;border-radius:3px;font-weight:600}
+
+/* =========================================================
+   Handy: fester Balken „Jetzt anfragen“
+   ========================================================= */
+.m-cta{display:none}
+@media(max-width:760px){
+  .m-cta{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:14px;padding:11px 18px 11px 14px;background:var(--deep,#354238);color:#fbf5ea;text-decoration:none;box-shadow:inset 0 0 0 4px var(--deep,#354238),inset 0 0 0 5px rgba(230,211,168,.7),0 10px 28px rgba(0,0,0,.3);transition:transform .35s,opacity .35s}
+  .m-cta strong{display:block;font:400 1.05rem/1.15 var(--serif,serif);color:#fbf5ea}
+  .m-cta small{display:block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#e6d3a8;margin-top:2px}
+  .m-cta i{margin-left:auto;font-style:normal;font-size:1.2rem;color:#e6d3a8}
+  .m-cta-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#e6c983;box-shadow:0 0 0 0 rgba(230,201,131,.6);animation:mctaPulse 2.4s ease-out infinite}
+  @keyframes mctaPulse{0%{box-shadow:0 0 0 0 rgba(230,201,131,.6)}100%{box-shadow:0 0 0 12px rgba(230,201,131,0)}}
+  .m-cta.m-cta-hide{transform:translateY(140%);opacity:0;pointer-events:none}
+  /* Erfahrungsberichte-Hinweis über dem Balken */
+  body.has-m-cta .float-badge{bottom:78px}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.m-cta-dot{animation:none}}
+@media(max-width:760px){body.m-end-zone .float-badge{opacity:0!important;pointer-events:none!important}}
