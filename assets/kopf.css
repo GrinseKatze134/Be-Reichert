@@ -81,3 +81,10 @@ header .navlinks a+a::before{width:3px;height:3px;margin-top:-1.5px}
 .site-header .brand-wrap{display:grid!important;grid-template-columns:1fr auto 1fr;width:min(100%,560px);justify-items:center}
 .site-header .brand-pre{justify-self:end}
 .site-header .brand{justify-self:start}
+/* Grüner Balken unten minimal höher */
+.site-header .brand-wrap{padding-bottom:22px}
+@media(max-width:760px){.site-header .brand-wrap{padding-bottom:13px}}
+/* Ginkgo-Menü nur über Logo/Wörtern öffnen, nicht über der leeren Fläche */
+.site-header .brand-wrap{pointer-events:none}
+.site-header .brand-wrap > *{pointer-events:auto}
+.site-header .brand-pre,.site-header .brand{width:max-content}
