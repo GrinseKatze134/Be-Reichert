@@ -338,12 +338,40 @@
     html body a.btn{box-shadow:inset 0 0 0 4px #354238,inset 0 0 0 5px rgba(230,211,168,.7)!important}
     html body .group-btn{box-shadow:inset 0 0 0 4px #3d5a45,inset 0 0 0 5px rgba(230,211,168,.7)}
     @media(max-width:760px){html body .contact,html body .testimonials,html body article.offer{outline-offset:-6px}}
+      /* VERSION 1 „Lichtschalter“: dunkler Vorhang über dem Eingangsbereich */
+    .hero-duo{position:relative}
+    .lights-off{position:absolute;inset:0;z-index:50;background:radial-gradient(ellipse 70% 60% at 50% 30%,rgba(10,12,10,.982),rgba(3,4,3,.995) 70%);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;transition:opacity 1.1s ease;overflow:hidden}
+    .lo-lamp{position:absolute;top:0;left:50%;width:min(260px,58vw);transform:translateX(-50%);overflow:visible}
+    .lo-cable,.lo-line{stroke:rgba(230,211,168,.38);stroke-width:1.2;fill:none}
+    .lo-line[fill]{stroke:rgba(230,211,168,.38)}
+    .lo-bulb{fill:#2b2a22;stroke:rgba(230,211,168,.35);stroke-width:1;transition:fill .5s}
+    .lo-filament{fill:none;stroke:rgba(230,211,168,.35);stroke-width:1;transition:stroke .5s}
+    .lo-glow{opacity:0;transition:opacity .6s}
+    .lo-text{position:absolute;top:calc(min(260px,58vw)*1.02 + 70px);left:50%;transform:translateX(-50%);width:min(92%,720px);text-align:center}
+    .lo-title{margin:0;font:italic 400 clamp(1.7rem,3.6vw,2.9rem)/1.15 var(--serif);color:rgba(240,228,200,.78);letter-spacing:.01em}
+    .lo-sub{margin:14px 0 0;font:500 .72rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:rgba(230,211,168,.55);animation:loBlink 2.8s ease-in-out infinite}
+    @keyframes loBlink{0%,100%{opacity:.45}50%{opacity:1}}
+    .lo-pull{position:absolute;top:calc(min(260px,58vw)*.36);left:calc(50% + min(260px,58vw)*.24);width:34px;height:min(190px,44vw);padding:0;border:0;background:none;cursor:pointer;transform-origin:top center;animation:loSwing 4s ease-in-out infinite}
+    .lo-pull svg{width:100%;height:100%;overflow:visible}
+    .lo-cord{stroke:rgba(230,211,168,.6);stroke-width:1.2}
+    .lo-knob{fill:#c9a96a;stroke:rgba(255,236,190,.5);stroke-width:.8;filter:drop-shadow(0 0 6px rgba(201,169,106,.55))}
+    .lo-pull:focus-visible{outline:2px solid #c9a96a;outline-offset:4px}
+    @keyframes loSwing{0%,100%{transform:rotate(2.2deg)}50%{transform:rotate(-2.2deg)}}
+    .lights-off.pulled .lo-pull{animation:loPull .55s cubic-bezier(.3,.6,.3,1) forwards}
+    @keyframes loPull{0%{transform:translateY(0)}45%{transform:translateY(34px)}100%{transform:translateY(0)}}
+    .lights-off.lit{background:radial-gradient(ellipse 70% 60% at 50% 30%,rgba(255,240,200,.25),rgba(4,5,4,.45) 70%)}
+    .lights-off.lit .lo-glow{opacity:1}
+    .lights-off.lit .lo-bulb{fill:#fff6d6}
+    .lights-off.lit .lo-filament{stroke:#e0a83a}
+    .lights-off.lit .lo-title{color:#fff6e0}
+    .lights-off.gone{opacity:0;pointer-events:none}
+    @media(prefers-reduced-motion:reduce){.lo-pull,.lo-sub{animation:none}.lights-off{transition:opacity .2s}}
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
-  <div class="brand-wrap"><a class="brand-pre" href="#start" aria-label="Zur Startseite">Hypnose</a><button class="logo-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="gmenu"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"></button><a class="brand" href="#start"><span class="brand-text">be<span>·</span>reichert</span></a><nav class="ginkgo-menu" id="gmenu" aria-label="Ginkgo-Menü"><ul><li><a href="#hypnose">Hypnose</a></li><li><a href="#angebote">Angebote</a></li><li><a href="#gruppenhypnose">Gruppen</a></li><li><a href="goodies.html" aria-label="Für dich – kostenlose Goodies"><span class="fd">Für dich<svg class="gift" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11.5" rx="1"/><rect x="2.5" y="6.5" width="19" height="3.5" rx="1"/><path d="M12 6.5v14"/><path d="M12 6.5c-1.6-3.6-6.2-3.9-6.2-1.3 0 1.6 3.1 1.3 6.2 1.3zM12 6.5c1.6-3.6 6.2-3.9 6.2-1.3 0 1.6-3.1 1.3-6.2 1.3z"/></svg></span></a></li><li><a href="hypnose-fragen.html">Fragen zur Hypnose</a></li><li><a href="#veranstaltungen" class="nav-events" style="display:none">Veranstaltungen</a></li><li><a href="#ueber-mich">Über mich</a></li><li><a href="#kontakt">Kontakt aufnehmen</a></li></ul></nav></div>
+  <div class="brand-wrap"><a class="brand-pre" href="#start" aria-label="Zur Startseite">Hypnose</a><button class="logo-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="gmenu"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"></button><a class="brand" href="#kontakt" aria-label="be·reichert – Kontakt aufnehmen"><span class="brand-text">be<span>·</span>reichert</span></a><nav class="ginkgo-menu" id="gmenu" aria-label="Ginkgo-Menü"><ul><li><a href="#hypnose">Hypnose</a></li><li><a href="#angebote">Angebote</a></li><li><a href="#gruppenhypnose">Gruppen</a></li><li><a href="goodies.html" aria-label="Für dich – kostenlose Goodies"><span class="fd">Für dich<svg class="gift" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11.5" rx="1"/><rect x="2.5" y="6.5" width="19" height="3.5" rx="1"/><path d="M12 6.5v14"/><path d="M12 6.5c-1.6-3.6-6.2-3.9-6.2-1.3 0 1.6 3.1 1.3 6.2 1.3zM12 6.5c1.6-3.6 6.2-3.9 6.2-1.3 0 1.6-3.1 1.3-6.2 1.3z"/></svg></span></a></li><li><a href="hypnose-fragen.html">Fragen zur Hypnose</a></li><li><a href="#veranstaltungen" class="nav-events" style="display:none">Veranstaltungen</a></li><li><a href="#ueber-mich">Über mich</a></li><li><a href="#kontakt">Kontakt aufnehmen</a></li></ul></nav></div>
   <nav class="navlinks" id="menu" aria-label="Hauptnavigation">
     <a href="#hypnose">Hypnose</a><a href="#angebote">Angebote</a><a href="#gruppenhypnose">Gruppen</a><a href="goodies.html" aria-label="Für dich – kostenlose Goodies"><span class="fd">Für dich<svg class="gift" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11.5" rx="1"/><rect x="2.5" y="6.5" width="19" height="3.5" rx="1"/><path d="M12 6.5v14"/><path d="M12 6.5c-1.6-3.6-6.2-3.9-6.2-1.3 0 1.6 3.1 1.3 6.2 1.3zM12 6.5c1.6-3.6 6.2-3.9 6.2-1.3 0 1.6-3.1 1.3-6.2 1.3z"/></svg></span></a><a href="hypnose-fragen.html">Fragen zur Hypnose</a><a href="#veranstaltungen" class="nav-events" style="display:none">Veranstaltungen</a><a href="#ueber-mich">Über mich</a><a href="#kontakt" class="nav-contact">Kontakt aufnehmen</a>
   </nav>
@@ -351,7 +379,26 @@
 <main id="start">
 
 
-<section class="hero hero-duo"><div class="wrap duo">
+<section class="hero hero-duo">
+  <div class="lights-off" id="lightsOff" aria-hidden="false">
+    <div class="lo-text"><p class="lo-title">Hypnose bringt Licht ins Dunkle.</p><p class="lo-sub">Ziehe am Lichtschalter</p></div>
+    <svg class="lo-lamp" viewBox="0 0 200 330" aria-hidden="true">
+      <defs>
+        <radialGradient id="loGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset=".35" stop-color="#f3d58e" stop-opacity=".55"/><stop offset="1" stop-color="#f3d58e" stop-opacity="0"/></radialGradient>
+        <linearGradient id="loShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a24"/><stop offset="1" stop-color="#14140f"/></linearGradient>
+      </defs>
+      <circle class="lo-glow" cx="100" cy="132" r="90" fill="url(#loGlow)"/>
+      <line x1="100" y1="0" x2="100" y2="72" class="lo-cable"/>
+      <rect x="93" y="70" width="14" height="14" rx="2" class="lo-line"/>
+      <path d="M100 84 C 70 86, 52 104, 44 122 L 156 122 C 148 104, 130 86, 100 84 Z" fill="url(#loShade)" class="lo-line"/>
+      <path d="M44 122 L156 122" class="lo-line"/>
+      <ellipse class="lo-bulb" cx="100" cy="130" rx="13" ry="11"/>
+      <path d="M94 128 q3 -5 6 0 q3 5 6 0" class="lo-filament"/>
+    </svg>
+    <button class="lo-pull" type="button" aria-label="Am Lichtschalter ziehen – Licht anmachen">
+      <svg viewBox="0 0 30 220" aria-hidden="true"><line x1="15" y1="0" x2="15" y2="188" class="lo-cord"/><path d="M15 186 c-6 0 -8 6 -8 12 c0 8 4 14 8 14 s8 -6 8 -14 c0 -6 -2 -12 -8 -12z" class="lo-knob"/></svg>
+    </button>
+  </div><div class="wrap duo">
     <h1 class="duo-lead">Manchmal liegt das, was dich be·reichert, unter dem, was du gelernt hast.<br>Hypnose bringt dich dorthin zurück.</h1>
   <div class="duo-intro">
   <span class="duo-dot" aria-hidden="true"></span>
@@ -676,5 +723,9 @@ tr.addEventListener('scroll',function(){requestAnimationFrame(upd)});window.addE
 <script>(function(){var b=document.getElementById('floatBadge'),f=document.querySelector('footer.footer');if(!b||!f)return;var base=null;
 function place(){if(base===null)base=parseFloat(getComputedStyle(b).bottom)||0;var over=innerHeight-f.getBoundingClientRect().top;b.style.bottom=(over>0?base+over:base)+'px'}
 addEventListener('scroll',place,{passive:true});addEventListener('resize',function(){base=null;b.style.bottom='';place()});place();})();</script>
+<script>(function(){var o=document.getElementById('lightsOff');if(!o)return;var b=o.querySelector('.lo-pull'),done=false;
+function on(){if(done)return;done=true;o.classList.add('pulled');setTimeout(function(){o.classList.add('lit')},420);setTimeout(function(){o.classList.add('gone')},1500);setTimeout(function(){o.setAttribute('aria-hidden','true');o.style.display='none'},2600)}
+b.addEventListener('click',on);b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)on()});
+o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')on()});})();</script>
 </body>
 </html>
