@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f2eb">
   <meta name="description" content="Be-Reichert – Hypnose, Coaching und Bewegung mit Magdalena Reichert. Für mehr Klarheit, Lebenskraft und Leichtigkeit.">
-  <title>Be-Reichert – Hypnose & Coaching mit Magdalena Reichert</title>
+  <title>Be-Reichert – Hypnose &amp; Coaching mit Magdalena Reichert</title>
   <meta name="claude:search" content="Website-Vorschau für Hypnose und Coaching mit grünem Naturbild, zwei goldenen Ginkgo-Blättern und Kästen für Einzel- und Gruppencoaching. Besucher lesen über Hypnose, Angebote und Erfahrungsberichte, entdecken kostenlose Goodies und stellen eine Anfrage. Ähnlich einer Coaching-Landingpage.">
   <link rel="stylesheet" href="assets/fonts.css">
   <!-- Vorübergehend: Playfair Display noch von Google, wird durch eine lokale Datei ersetzt -->
@@ -188,6 +188,70 @@
     .forwho li{position:relative;padding-left:38px;color:#3f4a42;line-height:1.5}
     .forwho li::before{content:"";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#3d5a45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6 7.4-8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
     @media(max-width:700px){.forwho{grid-template-columns:1fr}}
+
+    /* 12.12.: beige Rahmen um beide Eingangs-Kästen, Kästen tiefer, feiner Rahmen um den grünen Balken */
+    .duo-side .hero-cta,.duo-side .hero-cta.alt,.duo-side .hero-cta:hover,.duo-side .hero-cta:focus-visible{border:1.5px solid #e6d3a8}
+    .duo-stage{margin-top:64px}.duo-side{padding-top:22px}
+    .hero-duo{padding-bottom:38px}.duo-logo{margin-bottom:46px}.duo-note{margin-top:18px!important}
+    @media(max-width:760px){.duo-stage{margin-top:48px}.duo-side{padding-top:0}.hero-duo{padding-bottom:32px}}
+    .trust::after{content:"";position:absolute;inset:7px;border:1px solid rgba(230,211,168,.7);pointer-events:none}
+
+    .trust .trust-text .trust-big{display:block;font-size:1.5rem;letter-spacing:.02em;color:#f3e2b8;margin-bottom:2px}
+    /* TEST: grüner Kopfbalken, rote Schrift mit beigem Licht dahinter (zum Zurücknehmen diesen Block löschen) */
+    .site-header{background:var(--deep);border-bottom-color:rgba(201,176,124,.45)}
+    .site-header .brand-wrap{position:relative;isolation:isolate}
+    .site-header .brand-wrap::before{content:"";position:absolute;z-index:-1;left:-45%;right:-45%;top:-90%;bottom:-90%;background:radial-gradient(closest-side,rgba(250,241,220,.95) 0%,rgba(247,236,212,.88) 22%,rgba(242,228,200,.68) 40%,rgba(236,220,188,.44) 57%,rgba(230,212,176,.24) 72%,rgba(224,205,166,.1) 86%,rgba(220,200,160,0) 100%);filter:blur(10px);pointer-events:none}
+    .site-header .brand-pre,.site-header .brand-text,.site-header .brand-text span{color:var(--deep)!important;text-shadow:0 0 12px rgba(255,248,232,.85);font-weight:600}
+    .hero-badge[hidden]{display:none!important}
+    /* Eingangsbild klar, nur hinter den Texten weich verschwommen (Milchglas) */
+    .hero-duo::before{background:linear-gradient(180deg,rgba(24,36,27,.2) 0%,rgba(24,36,27,.06) 45%,rgba(24,36,27,.2) 100%)!important}
+    .hero-duo .duo-lead,.hero-duo .duo-intro{position:relative}
+    .hero-duo .duo-lead::before,.hero-duo .duo-intro::after{content:"";position:absolute;z-index:-1;inset:-16px -44px;background:rgba(24,36,27,.36);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent),linear-gradient(180deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent),linear-gradient(180deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-composite:intersect}
+    .hero-duo .duo-lead,.hero-duo .duo-intro .duo-text{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+    .hero-duo .duo-hint,.hero-duo .duo-label{text-shadow:0 1px 8px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.4)}
+    @media(max-width:760px){.hero-duo .duo-lead::before,.hero-duo .duo-intro::after{inset:-10px -14px}}
+    /* Kopfzeile: feiner beiger Rahmen um die grüne Zeile und um die Menüzeile */
+    .site-header .brand-wrap::after{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw + 12px);right:calc(50% - 50vw + 12px);top:6px;bottom:5px;border:1px solid rgba(230,211,168,.7);pointer-events:none}
+    header .navlinks{position:relative}
+    header .navlinks::after{content:"";position:absolute;left:calc(50% - 50vw + 12px);right:calc(50% - 50vw + 12px);top:4px;bottom:4px;border:1px solid rgba(201,169,106,.75);pointer-events:none}
+    .trust{cursor:pointer}.trust-link{position:absolute;inset:0;z-index:1}.trust-link:focus-visible{outline:2px solid #d9c08a;outline-offset:-4px}
+    .trust .trust-inner{position:relative;pointer-events:none}.trust .trust-badge{pointer-events:auto}
+    .trust .trust-inner strong.trust-who{justify-self:start;text-align:left;max-width:200px}
+    .trust-badge{position:relative;z-index:2;justify-self:end;gap:10px;padding:8px 14px;font-size:.68rem}
+    .trust-badge{flex-direction:column;gap:5px;padding:10px 14px;text-align:center;margin:4px 0}
+    .tb-txt{display:flex;flex-direction:column;align-items:center;line-height:1.3}.trust-badge .sb-stars{font-size:.8rem;letter-spacing:1.5px}
+    @media(max-width:900px){.trust .trust-inner strong.trust-who{justify-self:center;text-align:center;max-width:none}.trust-badge{justify-self:center}}
+    .sb-faces{display:inline-flex;align-items:center;flex:none}
+    .sb-faces img{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid #f6f2eb;box-shadow:0 0 0 1px rgba(201,176,124,.7);margin-left:-8px}
+    .sb-faces img:first-child{margin-left:0}
+    .hero-badge .sb-faces{margin-bottom:3px}.hero-badge .sb-faces img{width:22px;height:22px}
+    .testimonials .quote-person img{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fffdf9,0 0 0 3px rgba(201,176,124,.7)}
+    .mind-photo::before{display:none}
+    .mp-frame::before{content:"";position:absolute;left:-18px;top:-18px;right:18px;bottom:18px;border:1px solid rgba(201,176,124,.85);z-index:-1}
+    .mp-frame .mp-top{top:calc(50% - 26px)}.mp-frame .mp-bottom{top:calc(50% + 12px)}
+    .mind-photo figcaption.mp-quote{margin-top:44px;font:italic 400 clamp(1.25rem,1.9vw,1.6rem)/1.4 var(--serif);color:var(--deep);text-align:center;text-wrap:balance}
+    .mind-photo figcaption.mp-quote::before{content:"";display:block;width:34px;height:22px;margin:0 auto 12px;background:url(assets/img/logo-ginkgos.png) center/contain no-repeat;opacity:.8}
+
+    /* Eisberg-Prinzip: kleines rundes Medaillon im Text */
+    .ice-mini{display:flex;align-items:center;gap:24px;margin:28px 0 0}
+    .ice-mini svg{flex:none;width:150px;height:150px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(201,176,124,.9),0 0 0 6px var(--paper),0 0 0 7px rgba(201,176,124,.45),0 16px 34px rgba(30,40,32,.18)}
+    .ice-mini figcaption{font:italic 400 1.08rem/1.45 var(--serif);color:var(--deep);max-width:300px}
+    .ice-mini:hover .ice-deep{opacity:1;filter:brightness(1.08)}
+    .ice-mini:hover .ice-glow{opacity:1}
+    @media(max-width:580px){.ice-mini{gap:18px}.ice-mini svg{width:112px;height:112px}.ice-mini figcaption{font-size:.98rem}}
+    .ice-wave{animation:icewave 9s linear infinite}
+    @keyframes icewave{to{transform:translateX(120px)}}
+    .ice-deep{opacity:.62;transition:opacity .9s,filter .9s}
+    .ice-glow{opacity:.25;transition:opacity .9s}
+    .ice-ray{animation:iceray 7s ease-in-out infinite alternate}
+    .ice-ray:nth-child(2){animation-delay:-2.5s}.ice-ray:nth-child(3){animation-delay:-4.5s}
+    @keyframes iceray{from{opacity:.4}to{opacity:1}}
+    .bub{animation:icebub 8s ease-in infinite;opacity:0}
+    @keyframes icebub{0%{transform:translateY(0);opacity:0}15%{opacity:.75}90%{opacity:.4}100%{transform:translateY(-230px);opacity:0}}
+    .ice-mini .bub{stroke-width:3}
+    .gx2-who ul{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.gx2-who ul{grid-template-columns:1fr}}
+    .gx2-who em.em-wide{display:inline-block;margin:5px 0 0;vertical-align:0;line-height:1.4}
+    @media(prefers-reduced-motion:reduce){.ice-wave,.ice-ray,.bub{animation:none!important}}
     .hero.hero-duo{background-image:url(assets/img/hero-weide.jpg)!important;background-position:center 34%!important}.hero.hero-duo::before{background:radial-gradient(ellipse 60% 45% at 40% 22%,rgba(255,236,170,.10),transparent 70%),linear-gradient(180deg,rgba(22,34,24,.58) 0%,rgba(22,34,24,.46) 45%,rgba(22,34,24,.52) 100%)!important}
   </style>
 </head>
@@ -230,17 +294,98 @@
     </div>
   </div>
 
-  <a class="star-badge hero-badge" href="#erfahrungen" aria-label="5 Sterne – zu den Erfahrungsberichten"><span class="sb-stars" aria-hidden="true">★★★★★</span><span aria-hidden="true">Erfahrungs-<br>berichte</span></a>
-  <div class="hero-note duo-note">Grenzenlos – damit Freiheit wieder als belebendes Gefühl erlebt werden darf.</div>
+  <a class="star-badge hero-badge" hidden href="#erfahrungen" aria-label="5 Sterne – zu den Erfahrungsberichten"><span class="sb-stars" aria-hidden="true">★★★★★</span><span aria-hidden="true">Erfahrungs-<br>berichte</span></a>
 </div></section>
-<a class="trust" href="#kontakt" aria-label="Lass los, was dich festhält – zur Anfrage"><div class="wrap trust-inner"><span class="trust-spacer" aria-hidden="true"></span><p class="trust-text">„Lass los, was dich festhält, und entdecke, was dich be·reichert.“</p><strong>Für Menschen & Unternehmen</strong></div></a>
+<div class="trust"><a class="trust-link" href="#kontakt" aria-label="grenzenlos be·reichert – zur Anfrage"></a><div class="wrap trust-inner"><strong class="trust-who">Für Menschen & Unternehmen</strong><p class="trust-text"><span class="trust-big">grenzenlos be·reichert</span>Damit Freiheit wieder als belebendes Gefühl erlebt werden darf.</p><a class="star-badge trust-badge" href="#erfahrungen" aria-label="5 Sterne – zu den Erfahrungsberichten"><span class="sb-faces" aria-hidden="true"><img src="assets/img/benjamin-welker.jpg" alt="" width="24" height="24"><img src="assets/img/uwe-hippmann.jpg" alt="" width="24" height="24"><img src="assets/img/nicolai-gruber.jpg" alt="" width="24" height="24"></span><span class="tb-txt"><span class="sb-stars" aria-hidden="true">★★★★★</span><span aria-hidden="true">Erfahrungs-<br>berichte</span></span></a></div></div>
 <section class="mind" id="hypnose"><div class="wrap mind-grid">
   <div class="mind-copy"><div class="eyebrow">Die Kraft des Unterbewusstseins</div><h2 class="serif">Was dich wirklich lenkt, liegt oft unter der Oberfläche.</h2>
     <p class="big">Viele unserer Entscheidungen, Gefühle und Reaktionen entstehen nicht im bewussten Denken, sondern im Unterbewusstsein.</p>
     <p>Dort sind Erfahrungen, Gewohnheiten und Überzeugungen gespeichert – oft seit vielen Jahren. Sie wirken leise im Hintergrund: wie wir auf Stress reagieren, wie wir über uns selbst denken und was wir uns zutrauen. Manche dieser Muster stärken uns, andere halten uns fest, obwohl wir längst etwas anderes wollen.</p>
     <p>In der Hypnose wird das Unterbewusstsein gut erreichbar. So können hinderliche Muster erkannt und gelöst und neue, hilfreiche Ressourcen verankert werden – damit Veränderung nicht nur gedacht, sondern gefühlt und gelebt wird.</p>
+    <figure class="ice-mini">
+      <svg viewBox="330 10 530 530" role="img" aria-label="Gezeichneter Eisberg: kleine Spitze über dem Wasser, großer Teil darunter">
+        <defs>
+          <linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f2"/><stop offset="1" stop-color="#ebe2d2"/></linearGradient>
+          <radialGradient id="isun" cx=".7" cy=".05" r=".5"><stop offset="0" stop-color="#e9cf93" stop-opacity=".6"/><stop offset="1" stop-color="#e9cf93" stop-opacity="0"/></radialGradient>
+          <linearGradient id="iwater" x1="0" y1="175" x2="0" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#93a99b"/><stop offset=".14" stop-color="#6c8374"/><stop offset=".55" stop-color="#41564a"/><stop offset="1" stop-color="#1f2c24"/></linearGradient>
+          <linearGradient id="ideep" x1="0" y1="178" x2="0" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#eef3ee" stop-opacity=".95"/><stop offset="1" stop-color="#9fb4a7" stop-opacity=".45"/></linearGradient>
+          <radialGradient id="iglow"><stop offset="0" stop-color="#f3dfa6" stop-opacity=".6"/><stop offset="1" stop-color="#f3dfa6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect x="300" width="600" height="560" fill="url(#isky)"/>
+        <rect x="300" width="600" height="560" fill="url(#isun)"/>
+        <g class="ice-wave"><path fill="url(#iwater)" d="M-240 175 q30 -7 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V560 H-240 Z"/></g>
+        <ellipse class="ice-glow" cx="605" cy="345" rx="300" ry="200" fill="url(#iglow)"/>
+        <g class="ice-deep">
+          <polygon fill="url(#ideep)" points="512,178 470,190 420,232 380,292 352,360 366,424 420,470 500,500 600,512 705,498 790,460 846,400 858,330 828,262 776,212 712,180"/>
+          <polygon fill="#fff" opacity=".16" points="600,178 512,178 470,190 420,232 560,300"/>
+          <polygon fill="#fff" opacity=".09" points="600,178 712,180 776,212 650,290"/>
+          <polygon fill="#fff" opacity=".07" points="420,232 380,292 352,360 470,380 560,300"/>
+          <polygon fill="#1f2c24" opacity=".10" points="560,300 650,290 700,420 600,512 500,500 470,380"/>
+          <polygon fill="#1f2c24" opacity=".15" points="650,290 776,212 828,262 858,330 846,400 760,380"/>
+          <polygon fill="#1f2c24" opacity=".08" points="470,380 352,360 366,424 420,470 500,500"/>
+          <polygon fill="#1f2c24" opacity=".12" points="700,420 760,380 846,400 790,460 705,498"/>
+        </g>
+        <g>
+          <polygon fill="#fbf8f2" points="512,180 530,150 552,118 572,100 596,48 618,84 640,72 668,122 690,150 712,180"/>
+          <polygon fill="#fff" points="552,118 572,100 596,48 600,180 512,180 530,150"/>
+          <polygon fill="#e7e1d4" points="596,48 618,84 600,180"/>
+          <polygon fill="#d6ddd3" points="618,84 640,72 668,122 690,150 712,180 600,180"/>
+          <polygon fill="#c9d2c7" opacity=".7" points="640,72 668,122 690,150 712,180 660,180"/>
+        </g>
+        <g class="ice-wave"><path fill="none" stroke="#fbf8f2" stroke-opacity=".8" stroke-width="3" d="M-240 175 q30 -7 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/></g>
+        <g fill="none" stroke="#fff"><circle class="bub" cx="560" cy="470" r="6"/><circle class="bub" cx="660" cy="450" r="4.5" style="animation-delay:-3s"/><circle class="bub" cx="720" cy="490" r="5" style="animation-delay:-5.5s"/></g>
+      </svg>
+      <figcaption>Wie bei einem Eisberg: Nur die Spitze ist sichtbar – das meiste liegt darunter.</figcaption>
+    </figure>
   </div>
-  <figure class="mind-photo"><div class="mp-frame"><img src="assets/img/einblick.jpg" alt="Magdalena Reichert – oben lächelnd, darunter gespiegelt in Grau als Sinnbild für das Unterbewusstsein" width="852" height="880"><span class="mp-line" aria-hidden="true"></span><span class="mp-deep" aria-hidden="true"></span></div><span class="mp-label mp-top" aria-hidden="true">bewusst</span><span class="mp-label mp-bottom" aria-hidden="true">unbewusst</span><figcaption>Die Oberfläche – und was darunter liegt.</figcaption></figure>
+  <figure class="mind-photo"><div class="mp-frame"><img src="assets/img/einblick.jpg" alt="Magdalena Reichert – oben lächelnd, darunter gespiegelt in Grau als Sinnbild für das Unterbewusstsein" width="852" height="880"><span class="mp-line" aria-hidden="true"></span><span class="mp-deep" aria-hidden="true"></span><span class="mp-label mp-top" aria-hidden="true">bewusst</span><span class="mp-label mp-bottom" aria-hidden="true">unbewusst</span></div><figcaption class="mp-quote">„Lass los, was dich festhält, und entdecke, was dich be·reichert.“</figcaption></figure>
+</div>
+<div class="wrap ice" hidden>
+  <div class="ice-head"><div class="eyebrow">Das Eisberg-Prinzip</div><h3>Nur die Spitze ist sichtbar.</h3><p>Was wir denken und tun, ist nur der kleine Teil über der Wasseroberfläche. Der weitaus größere Teil liegt darunter – und trägt alles.</p></div>
+  <div class="ice-stage">
+    <svg viewBox="0 0 1200 520" role="img" aria-label="Gezeichneter Eisberg: Eine kleine Spitze ragt aus dem Wasser, darunter liegt ein viel größerer Teil im Meer">
+      <defs>
+        <linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f2"/><stop offset="1" stop-color="#ebe2d2"/></linearGradient>
+        <radialGradient id="isun" cx=".82" cy=".08" r=".35"><stop offset="0" stop-color="#e9cf93" stop-opacity=".55"/><stop offset="1" stop-color="#e9cf93" stop-opacity="0"/></radialGradient>
+        <linearGradient id="iwater" x1="0" y1="175" x2="0" y2="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#93a99b"/><stop offset=".14" stop-color="#6c8374"/><stop offset=".55" stop-color="#41564a"/><stop offset="1" stop-color="#1f2c24"/></linearGradient>
+        <linearGradient id="ideep" x1="0" y1="178" x2="0" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#eef3ee" stop-opacity=".95"/><stop offset="1" stop-color="#9fb4a7" stop-opacity=".45"/></linearGradient>
+        <radialGradient id="iglow"><stop offset="0" stop-color="#f3dfa6" stop-opacity=".6"/><stop offset="1" stop-color="#f3dfa6" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1200" height="520" fill="url(#isky)"/>
+      <rect width="1200" height="520" fill="url(#isun)"/>
+      <g class="ice-wave"><path fill="url(#iwater)" d="M-240 175 q30 -7 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V520 H-240 Z"/></g>
+      <g fill="#fff"><polygon class="ice-ray" points="170,180 250,180 140,520 30,520" opacity=".06"/><polygon class="ice-ray" points="930,180 990,180 1110,520 1010,520" opacity=".05"/><polygon class="ice-ray" points="1060,180 1100,180 1200,450 1200,520 1150,520" opacity=".04"/></g>
+      <ellipse class="ice-glow" cx="605" cy="345" rx="380" ry="210" fill="url(#iglow)"/>
+      <g class="ice-deep">
+        <polygon fill="url(#ideep)" points="512,178 470,190 420,232 380,292 352,360 366,424 420,470 500,500 600,512 705,498 790,460 846,400 858,330 828,262 776,212 712,180"/>
+        <polygon fill="#fff" opacity=".16" points="600,178 512,178 470,190 420,232 560,300"/>
+        <polygon fill="#fff" opacity=".09" points="600,178 712,180 776,212 650,290"/>
+        <polygon fill="#fff" opacity=".07" points="420,232 380,292 352,360 470,380 560,300"/>
+        <polygon fill="#1f2c24" opacity=".10" points="560,300 650,290 700,420 600,512 500,500 470,380"/>
+        <polygon fill="#1f2c24" opacity=".15" points="650,290 776,212 828,262 858,330 846,400 760,380"/>
+        <polygon fill="#1f2c24" opacity=".08" points="470,380 352,360 366,424 420,470 500,500"/>
+        <polygon fill="#1f2c24" opacity=".12" points="700,420 760,380 846,400 790,460 705,498"/>
+        <polygon fill="none" stroke="#f4efe4" stroke-opacity=".4" stroke-width="1.2" points="512,178 470,190 420,232 380,292 352,360 366,424 420,470 500,500 600,512 705,498 790,460 846,400 858,330 828,262 776,212 712,180"/>
+      </g>
+      <g>
+        <polygon fill="#fbf8f2" points="512,180 530,150 552,118 572,100 596,48 618,84 640,72 668,122 690,150 712,180"/>
+        <polygon fill="#fff" points="552,118 572,100 596,48 600,180 512,180 530,150"/>
+        <polygon fill="#e7e1d4" points="596,48 618,84 600,180"/>
+        <polygon fill="#d6ddd3" points="618,84 640,72 668,122 690,150 712,180 600,180"/>
+        <polygon fill="#c9d2c7" opacity=".7" points="640,72 668,122 690,150 712,180 660,180"/>
+      </g>
+      <ellipse cx="612" cy="186" rx="115" ry="5" fill="#fff" opacity=".22"/>
+      <g class="ice-wave"><path fill="none" stroke="#fbf8f2" stroke-opacity=".75" stroke-width="1.6" d="M-240 175 q30 -7 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/></g>
+      <g fill="none" stroke="#fff" stroke-width="1.2"><circle class="bub" cx="560" cy="470" r="3"/><circle class="bub" cx="648" cy="440" r="2.2" style="animation-delay:-2s"/><circle class="bub" cx="708" cy="485" r="2.6" style="animation-delay:-4.5s"/><circle class="bub" cx="515" cy="430" r="1.8" style="animation-delay:-6s"/><circle class="bub" cx="930" cy="500" r="2" style="animation-delay:-3s"/><circle class="bub" cx="260" cy="505" r="2.4" style="animation-delay:-5.2s"/></g>
+      <g class="ice-lines" stroke="#c9a96a" stroke-width="1.3" fill="none"><path d="M345 68 H460 L570 104"/><path d="M866 268 H836 L800 300"/><path d="M345 368 H390 L440 400"/><g fill="#c9a96a" stroke="none"><circle cx="570" cy="104" r="4"/><circle cx="800" cy="300" r="4"/><circle cx="440" cy="400" r="4"/></g></g>
+    </svg>
+    <div class="ice-labels">
+      <p class="ice-lab l-top"><b>bewusst</b><span>Gedanken, Entscheidungen, Verhalten</span></p>
+      <p class="ice-lab l-deep"><b>unbewusst</b><span>Gewohnheiten, Gefühle, Überzeugungen, Erfahrungen, Prägungen</span></p>
+      <p class="ice-lab l-hyp"><b>Hier wirkt Hypnose</b><span>Genau diesen Bereich erreicht sie – dort, wo Veränderung wirklich verankert wird.</span></p>
+    </div>
+    <span class="ice-hint" aria-hidden="true">Fahr mit der Maus darüber</span>
+  </div>
 </div>
 <div class="wrap hyp-block" id="was-ist-hypnose"><div class="hyp-inner"><p>Du bestimmst selbst, wie tief du gehst, und kannst die Sitzung jederzeit beenden. Hypnose ist eine wissenschaftlich fundierte Methode zur mentalen und emotionalen Unterstützung – du behältst dabei immer die volle Kontrolle.</p>
     <h3 class="forwho-title">Für wen ist Hypnose bei mir?</h3><ul class="forwho"><li>Du spürst, dass dich etwas zurückhält – und willst endlich verstehen, was es ist.</li><li>Du willst alte Muster loslassen, die du mit dem Kopf längst durchschaut hast, die sich aber trotzdem immer wieder zeigen.</li><li>Du willst mehr innere Ruhe in deinen Alltag bringen und besser abschalten können.</li><li>Du willst selbstbewusster auftreten – im Job, auf der Bühne oder im Gespräch.</li><li>Du willst nicht nur über Veränderung reden, sondern sie fühlen.</li><li>Du willst ein Werkzeug wie die Selbsthypnose lernen, mit dem du dir auch allein Ruhe und Kraft holen kannst.</li></ul>
@@ -261,7 +406,7 @@
       <button type="button" class="hs hs-r" style="left:88.5%;top:67%" aria-label="Eure Schulungen &amp; Themen"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Eure Schulungen &amp; Themen</strong><span>Hier könnten eure Schulungen oder Besprechungen stattfinden – mit euren eigenen Themen, oder ihr lernt, wie Hypnose wirkt.</span></span></button>
     </div>
     <div class="gx2-sky">
-      <div class="eyebrow">Eure Auszeit</div>
+      <div class="eyebrow">Eure Auszeit <span aria-hidden="true" style="margin:0 .5em">·</span> Eure Weiterentwicklung</div>
       <h2>Hypnotisiere uns.</h2>
       <p>Gemeinsam zur Ruhe kommen – und gestärkt zurück in den Alltag.</p>
       <span class="gx2-day">So könnte euer gemeinsamer Tag aussehen</span>
@@ -276,10 +421,9 @@
     <div class="gx2-who">
       <span class="who-label">Für wen?</span>
       <ul>
-        <li><strong>Festivals &amp; Events</strong><span>Innerer Sicherheitsanker und Energie für die ganze Gruppe – mitten im Trubel.</span></li>
-        <li><strong>Teams &amp; Unternehmen</strong><span>Selbsthypnose lernen und verankern, Stress abbauen, Fokus stärken.</span></li>
-        <li><strong>Gruppencoaching <em>neu</em></strong><span>Begleitung über mehrere Termine – gemeinsam wachsen.</span></li>
-        <li><strong>Private Gruppen</strong><span>Für Freundeskreise, Vereine und Retreat-Gruppen.</span></li>
+        <li><strong>Teams &amp; Unternehmen <em class="em-wide">besonders beliebt bei Startups</em></strong><span>Selbsthypnose lernen und verankern, Stress abbauen, Fokus stärken.</span></li>
+        <li><strong>Events &amp; Festivals</strong><span>Innerer Sicherheitsanker und Energie für die ganze Gruppe – mitten im Trubel.</span></li>
+        <li><strong>Private Gruppen &amp; Retreat-Gruppen</strong><span>Für Freundeskreise, Vereine und gemeinsame Auszeiten.</span></li>
       </ul>
     </div>
   </div>
@@ -373,8 +517,8 @@
   </form>
 </div></section>
 </main>
-<a class="star-badge float-badge" id="floatBadge" href="#erfahrungen" aria-label="5 Sterne – hier geht es zu den Erfahrungsberichten"><span class="sb-stars" aria-hidden="true">★★★★★</span><span>Hier geht’s zu den Erfahrungsberichten</span></a>
-<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#start"><img class="footer-logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162" aria-hidden="true"><span class="brand-text">be<span>·</span>reichert</span></a><div class="footer-links"><a href="https://www.be-reichert.de/impressum">Impressum</a><a href="https://www.be-reichert.de/datenschutz">Datenschutz</a><a href="assets/docs/agb-be-reichert.pdf" download>AGB (PDF)</a><a href="hypnose-fragen.html">Fragen zur Hypnose</a><a href="mailto:magdalena@be-reichert.de">Kontakt</a></div><div class="footer-note">© <span id="year"></span> Be-Reichert · Magdalena Reichert</div></div></footer>
+<a class="star-badge float-badge" id="floatBadge" href="#erfahrungen" aria-label="5 Sterne – hier geht es zu den Erfahrungsberichten"><span class="sb-faces" aria-hidden="true"><img src="assets/img/benjamin-welker.jpg" alt="" width="24" height="24"><img src="assets/img/uwe-hippmann.jpg" alt="" width="24" height="24"><img src="assets/img/nicolai-gruber.jpg" alt="" width="24" height="24"></span><span class="sb-stars" aria-hidden="true">★★★★★</span><span>Hier geht’s zu den Erfahrungsberichten</span></a>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#start"><img class="footer-logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162" aria-hidden="true"><span class="brand-text">be<span>·</span>reichert</span></a><div class="footer-links"><a href="impressum.html">Impressum</a><a href="https://www.be-reichert.de/datenschutz">Datenschutz</a><a href="assets/docs/agb-be-reichert.pdf" download>AGB (PDF)</a><a href="hypnose-fragen.html">Fragen zur Hypnose</a><a href="mailto:magdalena@be-reichert.de">Kontakt</a></div><div class="footer-note">© <span id="year"></span> Be-Reichert · Magdalena Reichert</div></div></footer>
 <script>
   // Ginkgo-Menü: öffnet beim Darüberfahren (per CSS) und beim Antippen/Klicken
   const wrap=document.querySelector('.brand-wrap'),logoBtn=wrap.querySelector('.logo-btn');
