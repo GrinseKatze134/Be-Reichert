@@ -36,3 +36,25 @@ header .navlinks .nav-contact{color:var(--rust,#3d5a45);font-weight:600}
   header .navlinks::-webkit-scrollbar{display:none}
   header .navlinks a{padding:2px 11px;flex:none}
 }
+
+/* =========================================================
+   Gemeinsame Fußzeile für ALLE Seiten
+   ========================================================= */
+.footer .footer-inner{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px 40px}
+.footer .footer-links{display:flex;flex-direction:column;align-items:center;gap:10px}
+.footer .fl-main,.footer .fl-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0}
+.footer .footer-links a{position:relative;padding:2px 14px;white-space:nowrap}
+.footer .fl-main a{font-size:.88rem;color:#f1ead9}
+.footer .fl-legal a{font-size:.76rem;opacity:.75}
+.footer .footer-links a+a::before{content:"";position:absolute;left:-2px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#c9b48a}
+.footer .footer-note{font-size:.76rem;opacity:.7;white-space:nowrap}
+@media(max-width:760px){
+  .footer .footer-inner{grid-template-columns:1fr;justify-items:center;text-align:center;gap:22px}
+  .footer .brand{justify-content:center}
+  .footer .fl-main{flex-direction:column;align-items:center;gap:12px}
+  .footer .fl-main a{font-size:.95rem;padding:2px 0}
+  .footer .fl-main a+a::before{display:none}
+  .footer .fl-legal{padding-top:16px;border-top:1px solid rgba(201,180,138,.3);width:min(100%,320px)}
+  .footer .fl-legal a{padding:2px 12px}
+  .footer .footer-note{white-space:normal}
+}
