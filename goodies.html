@@ -79,6 +79,29 @@
 
     a.brand-pre{text-decoration:none;cursor:pointer}a.brand-pre:hover{opacity:.8}
     .page-intro{padding:40px 0 10px}.page-intro h1{font-size:clamp(2.1rem,4.4vw,3.4rem);margin:10px 0 12px}.choose{max-width:860px;margin-left:auto;margin-right:auto;gap:20px;padding:22px 0 60px}.choice{padding:26px 26px 24px}.choice h2{font-size:clamp(1.4rem,2.1vw,1.8rem);margin:14px 0 8px}.choice p{margin-bottom:14px;font-size:.95rem}.choice p strong{color:var(--deep);font-weight:600}.choice-dark p strong{color:#f8efdc}.mini-deck,.wave{height:96px}.mini{width:58px;margin-left:-28px}@media(max-width:760px){.page-intro{padding:30px 0 6px}.choose{padding:16px 0 46px;gap:16px}.choice{padding:22px 20px 20px}.mini-deck,.wave{height:80px}.mini{width:50px;margin-left:-24px}}
+
+    /* Auswahl breiter und flacher: Bild links, Text rechts – alles auf einen Blick */
+    .choose{max-width:1120px!important}
+    @media(min-width:760px){
+      .choose{grid-template-columns:1fr 1fr!important;gap:22px!important}
+      .choice{display:grid!important;grid-template-columns:170px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:24px;align-items:start;text-align:left;padding:26px 28px!important}
+      .choice>.mini-deck,.choice>.wave{grid-row:1/-1;grid-column:1;align-self:center;height:130px!important;margin:0}
+      .choice h2,.choice p,.choice .go,.choice .badge-hp{grid-column:2;justify-self:start}
+      .choice h2{margin:2px 0 8px!important}.choice p{margin:0 0 12px!important;max-width:none}.choice .badge-hp{margin:0 0 10px!important}
+      .choice .go{margin-top:4px}
+      .mini{width:50px;margin-left:-28px}.choice>.mini-deck{justify-self:center}
+      .wave span{width:4px}
+    }
+    @media(max-height:780px){.page-intro{padding:18px 0 0!important}.page-intro h1{margin:6px 0 8px!important;font-size:clamp(2rem,4.4vw,3.2rem)!important}.choose{padding:14px 0 36px!important}}
+
+    @media(max-width:759px){
+      .choice{display:grid!important;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;align-content:center;column-gap:14px;align-items:start;text-align:left;padding:18px 16px!important}
+      .choice>.mini-deck,.choice>.wave{grid-row:1/-1;grid-column:1;align-self:center;justify-self:center;height:90px!important;margin:0}
+      .choice h2,.choice p,.choice .go,.choice .badge-hp{grid-column:2;justify-self:start}
+      .choice h2{font-size:1.35rem!important;margin:0 0 6px!important}.choice p{font-size:.88rem;margin:0 0 8px!important}.choice .badge-hp{margin:0 0 8px!important;font-size:.62rem}
+      .mini{width:30px;margin-left:-16px}.wave{gap:3px}.wave span{width:3px}
+      .page-intro h1{font-size:2rem!important}.page-intro p{font-size:.92rem}
+    }
   </style>
 </head>
 <body>
