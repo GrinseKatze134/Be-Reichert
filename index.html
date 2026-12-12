@@ -127,7 +127,8 @@
     .duo-note{margin-top:26px!important}
     @media(max-width:760px){.duo-label{display:block;opacity:.85;transform:none;top:calc(100% + 12px);font-size:.9rem;white-space:normal;line-height:1.2}.lab-l{left:-70%;right:52%}.lab-r{left:52%;right:-70%}.duo-logo{margin-bottom:40px}.duo-note{margin-top:28px!important}}
     .care-note{font-size:.88rem;color:#5d675f!important;background:rgba(201,176,124,.12);border-left:3px solid #c9a96a;padding:12px 16px;margin:22px 0 26px;max-width:none}.care-note a{color:var(--deep);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-    .form-note{margin:0;font-size:.8rem;color:#c9d1c6;line-height:1.5}.form-note a{text-decoration:underline;text-underline-offset:3px}
+    .contact-grid{align-items:start}.contact-form{align-content:start}
+    .form-note.field{display:block}.form-note{margin:0;font-size:.8rem;color:#c9d1c6;line-height:1.5}.form-note a{text-decoration:underline;text-underline-offset:3px}
 
     /* Beim Darüberfahren erscheint ein Bild anstelle des grünen Kastens */
     .duo-side .hero-cta{isolation:isolate;overflow:hidden}
@@ -156,6 +157,26 @@
     .duo-intro .duo-text{font-size:1rem;line-height:1.6}
     @media(max-width:760px){.duo-intro{grid-template-columns:1fr;gap:14px}.duo-intro::before{display:none}.duo-intro .duo-text:not(.duo-text2),.duo-intro .duo-text.duo-text2{grid-column:1;grid-row:auto;text-align:center;justify-self:center}.hero-duo .duo-lead{margin:10px auto 20px!important}}
     a.brand-pre{text-decoration:none;cursor:pointer}a.brand-pre:hover{opacity:.8}
+
+    /* Newsletter als leuchtender Knopf im Kontaktbereich */
+    .events.no-events{display:none}
+    .nl{margin-top:26px;max-width:440px}
+    .nl-btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;background:rgba(246,237,220,.08);border:1px solid rgba(243,223,166,.55);color:#f6eddc;font:inherit;text-align:left;cursor:pointer;transition:background .3s,box-shadow .3s}
+    .nl-btn:hover,.nl-btn:focus-visible,.nl-btn[aria-expanded=true]{background:rgba(246,237,220,.14);box-shadow:0 0 26px rgba(243,223,166,.25);outline:none}
+    .nl-icon{position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:#c9a96a;display:grid;place-items:center}
+    .nl-icon::before,.nl-icon::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(243,223,166,.85);animation:nlpulse 2.6s ease-out infinite}
+    .nl-icon::after{animation-delay:1.3s}
+    @keyframes nlpulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+    .nl-icon svg{width:22px;height:22px;fill:none;stroke:#1f2a22;stroke-width:1.7;stroke-linejoin:round}
+    .nl-txt{display:flex;flex-direction:column;line-height:1.3}.nl-txt strong{font:400 1.15rem/1.25 var(--serif);color:#fbf3e2}.nl-txt span{font-size:.8rem;color:#d8ded5}
+    .nl-btn i{margin-left:auto;font:300 1.6rem/1 var(--sans);font-style:normal;color:#f3dfa6;transition:transform .35s}.nl-btn[aria-expanded=true] i{transform:rotate(45deg)}
+    .nl-btn[aria-expanded=true] .nl-icon::before,.nl-btn[aria-expanded=true] .nl-icon::after{animation:none;opacity:0}
+    .nl-panel{border:1px solid rgba(243,223,166,.35);border-top:0;padding:16px 18px 18px;background:rgba(0,0,0,.12)}
+    .nl-panel p{font-size:.88rem;margin:0}
+    .nl-panel .ev-form input{background:rgba(255,255,255,.95);color:#222}
+    .nl-panel .ev-check{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;color:#d8ded5}.nl-panel .ev-check input{width:auto;margin-top:3px}
+    .nl-panel .group-btn{background:#c9a96a;color:#1f2a22}.nl-panel .group-btn:hover{background:#f3dfa6}
+    @media(prefers-reduced-motion:reduce){.nl-icon::before,.nl-icon::after{animation:none;opacity:.5}}
   </style>
 </head>
 <body>
@@ -302,15 +323,6 @@
 <section class="events no-events" id="veranstaltungen"><div class="wrap">
   <div class="ev-head"><div class="eyebrow">Termine &amp; Begegnungen</div><h2>Kommende Veranstaltungen</h2><p>Gemeinsam erleben, wie leicht Veränderung sein darf – online, vor Ort und auf Festivals.</p></div>
   <div class="ev-list" id="evList"></div>
-  <div class="ev-grid" id="newsletter">
-    <div class="ev-news">
-      <img class="ev-news-ginkgo" src="assets/img/logo-ginkgos-gold.png" alt="" aria-hidden="true">
-      <div class="eyebrow">Kostenloser Newsletter</div>
-      <h3>Nichts verpassen.</h3>
-      <p>In meinem kostenlosen Newsletter teile ich neue Termine – und manchmal auch kostenlose Veranstaltungen und Online-Treffen, die es nur dort gibt.</p>
-      <form class="ev-form" id="newsForm"><input name="name" placeholder="Vorname" aria-label="Vorname"><input name="email" type="email" placeholder="E-Mail-Adresse" required aria-label="E-Mail-Adresse"><label class="ev-check"><input type="checkbox" required> Ja, ich möchte den kostenlosen Newsletter erhalten. Abmelden ist jederzeit möglich.</label><button class="group-btn" type="submit">Kostenlos anmelden <i aria-hidden="true">→</i></button></form>
-    </div>
-  </div>
 </div></section>
 <section class="quote-band"><div class="wrap"><h2 class="serif">Ein Mensch ist das Produkt seiner Gedanken. Was er denkt, das wird er.</h2><p>Mahatma Gandhi</p></div></section>
 <section class="about" id="ueber-mich"><div class="wrap about-grid">
@@ -323,7 +335,8 @@
   </div>
 </div></section>
 <section class="contact" id="kontakt"><div class="wrap contact-grid">
-  <div class="contact-head"><img class="contact-ginkgo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162" aria-hidden="true"><h2 class="serif">Lass uns einfach sprechen</h2><p>Buche dein kostenloses 30-minütiges Gespräch. Gemeinsam finden wir heraus, wie Hypnose und Coaching dich in deinem Leben bereichern können.</p><p>Ich freue mich auf deine Nachricht!</p><p><strong>magdalena@be-reichert.de</strong></p><p class="contact-small">Das Formular öffnet dein E-Mail-Programm mit deiner Nachricht. Alternativ kannst du mir direkt schreiben.</p></div>
+  <div class="contact-head"><img class="contact-ginkgo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162" aria-hidden="true"><h2 class="serif">Lass uns einfach sprechen</h2><p>Buche dein kostenloses 30-minütiges Gespräch. Gemeinsam finden wir heraus, wie Hypnose und Coaching dich in deinem Leben bereichern können.</p><p>Ich freue mich auf deine Nachricht!</p><p><strong>magdalena@be-reichert.de</strong></p><p class="contact-small">Das Formular öffnet dein E-Mail-Programm mit deiner Nachricht. Alternativ kannst du mir direkt schreiben.</p><div class="nl" id="newsletter"><button class="nl-btn" type="button" aria-expanded="false" aria-controls="nlPanel"><span class="nl-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><span class="nl-txt"><strong>Kostenloser Newsletter</strong><span>Termine, Impulse &amp; Online-Treffen</span></span><i aria-hidden="true">+</i></button>
+    <div class="nl-panel" id="nlPanel" hidden><p>In meinem kostenlosen Newsletter teile ich neue Termine – und manchmal auch kostenlose Veranstaltungen und Online-Treffen, die es nur dort gibt.</p><form class="ev-form" id="newsForm"><input name="name" placeholder="Vorname" aria-label="Vorname"><input name="email" type="email" placeholder="E-Mail-Adresse" required aria-label="E-Mail-Adresse"><label class="ev-check"><input type="checkbox" required> Ja, ich möchte den kostenlosen Newsletter erhalten. Abmelden ist jederzeit möglich.</label><button class="group-btn" type="submit">Kostenlos anmelden <i aria-hidden="true">→</i></button></form></div></div></div>
   <form class="contact-form" id="contactForm">
     <div class="field"><label for="name">Dein Name</label><input id="name" name="name" autocomplete="name" required></div>
     <div class="field"><label for="email">Deine Emailadresse</label><input id="email" name="email" type="email" autocomplete="email" required></div>
@@ -378,5 +391,6 @@
 })();
 </script>
 <script>document.getElementById('retreatForm').addEventListener('submit',function(ev){ev.preventDefault();var d=new FormData(ev.target);location.href='mailto:magdalena@be-reichert.de?subject='+encodeURIComponent('Interesse: Retreat in Thailand')+'&body='+encodeURIComponent('Ich habe Interesse am Retreat in Thailand.\n\nName: '+d.get('name')+'\nE-Mail: '+d.get('email')+'\nWunschzeitraum: '+d.get('zeit')+'\n\nÜber mich:\n'+d.get('ueber'));});</script>
+<script>{const b=document.querySelector('.nl-btn'),pn=document.getElementById('nlPanel');b.addEventListener('click',()=>{const o=pn.hidden;pn.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o)pn.querySelector('input').focus()});if(location.hash==='#newsletter'){pn.hidden=false;b.setAttribute('aria-expanded','true')}}</script>
 </body>
 </html>
