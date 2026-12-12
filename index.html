@@ -802,5 +802,7 @@ var s=Math.max(hw/IW,hh/IH)*1.2,px,py;for(var i=0;i<40;i++){var sw=IW*s,sh=IH*s;
 var sw=IW*s,sh=IH*s;px=Math.min(0,Math.max(hw-sw,px));py=Math.min(0,Math.max(hh-sh,py));
 h.style.setProperty('background-size',Math.round(sw)+'px '+Math.round(sh)+'px','important');var lr=h.querySelector('.duo-lead').getBoundingClientRect();h.querySelector('.duo-lead').style.setProperty('--lx',Math.round((wr.left+wr.width/2-lr.left)/lr.width*100)+'%');h.style.setProperty('background-position',Math.round(px)+'px '+Math.round(py)+'px','important')}
 fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);})();</script>
+<script src="assets/suche.js"></script>
+<script src="assets/suche-ui.js"></script>
 </body>
 </html>
