@@ -161,3 +161,15 @@ header .navlinks{z-index:1}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){.m-cta-dot{animation:none}}
 @media(max-width:760px){body.m-end-zone .float-badge{opacity:0!important;pointer-events:none!important}}
+
+/* Handy: grüner Balken etwas größer und besser lesbar, „Jetzt anfragen“ größer */
+@media(max-width:760px){
+  .site-header .brand-wrap{gap:10px;padding:12px 0 13px}
+  .site-header .brand-pre,.site-header .brand-text,.site-header .brand-text span{font-size:min(1.22rem,4.9vw)!important;letter-spacing:.04em}
+  .site-header .logo-btn .logo{height:36px}
+  .m-cta{padding:13px 20px 13px 16px}
+  .m-cta strong{font-size:1.32rem}
+  .m-cta small{font-size:.7rem;letter-spacing:.14em}
+  .m-cta i{font-size:1.4rem}
+  .m-cta-dot{width:12px;height:12px}
+}
