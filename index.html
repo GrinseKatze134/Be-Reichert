@@ -120,8 +120,6 @@
     .gx2-day{display:inline-block;margin-top:16px;padding:6px 16px;border:1px solid rgba(243,223,166,.7);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#f3e2b8;background:rgba(24,34,27,.18);backdrop-filter:blur(2px)}.retreat{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;margin-top:56px;background:#fff;border:1px solid var(--line);padding:46px;position:relative;box-shadow:0 14px 40px rgba(37,49,39,.08)}.retreat::before{content:"";position:absolute;inset:10px;border:1px solid rgba(201,169,106,.45);pointer-events:none}.rt-badge{display:inline-block;background:#c9a96a;color:#fff;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 11px;margin-bottom:16px}.retreat h3{font:400 clamp(1.7rem,2.8vw,2.3rem)/1.15 var(--serif);color:var(--deep);margin:8px 0 14px}.rt-info>p{color:var(--muted)}.rt-facts{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}.rt-facts li{padding-left:32px;position:relative;display:flex;flex-direction:column}.rt-facts li::before{content:"";position:absolute;left:0;top:4px;width:22px;height:14px;background:url(assets/img/logo-ginkgos.png) center/contain no-repeat}.rt-facts strong{color:var(--deep);font-weight:600}.rt-facts span{font-size:.85rem;color:var(--muted)}.rt-form{margin:0;align-content:start;position:relative}.rt-form h4{font:400 1.45rem/1.2 var(--serif);color:var(--deep);margin:0}.rt-note{margin:0 0 6px;color:var(--muted);font-size:.88rem}@media(max-width:760px){.retreat{grid-template-columns:1fr;padding:32px 22px;gap:28px;margin-top:40px}.rt-facts{grid-template-columns:1fr}.hs-m{left:55%!important;top:74%!important}.hs-r{left:90%!important;top:52%!important}.gx2-day{font-size:.62rem}}
 
     /* 12.12.: Ginkgo-Blätter zarter, Wort erscheint groß darunter; Grenzenlos-Satz weiter unten; Hinweise */
-    .leaf img{opacity:.5;transition:opacity .5s,filter .5s}.duo-glow{opacity:.22}
-    .duo-stage:has(.leaf-l:hover,.leaf-l:focus-visible) .leaf-l img,.duo-stage:has(.leaf-r:hover,.leaf-r:focus-visible) .leaf-r img{opacity:1}
     .duo-label{bottom:auto;top:calc(100% + 30px);font:italic 400 clamp(1.25rem,2vw,1.7rem)/1.15 var(--serif);color:#f8ecd2;text-shadow:0 2px 14px rgba(0,0,0,.35);transform:translateY(-6px);transition:opacity .45s,transform .45s}
     .lab-l{left:-120%;right:50%;text-align:center}.lab-r{left:50%;right:-120%;text-align:center}
     .duo-stage:has(.leaf-l:hover,.leaf-l:focus-visible) .lab-l,.duo-stage:has(.leaf-r:hover,.leaf-r:focus-visible) .lab-r{opacity:1;transform:none}
@@ -143,6 +141,10 @@
     .duo-side .hero-cta:hover,.duo-side .hero-cta:focus-visible{background:var(--deep);color:#fff}
     .duo-side .hero-cta:hover strong,.duo-side .hero-cta:hover span,.duo-side .hero-cta:hover i,.duo-side .hero-cta:focus-visible strong,.duo-side .hero-cta:focus-visible span{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
     @media(prefers-reduced-motion:reduce){.duo-side .hero-cta::before{transform:none;transition:opacity .3s}}
+
+    /* Gruppenbild: Natur-Punkt hinten, Sessel-Punkt, Tisch-Punkt im Haus */
+    @media(max-width:760px){.hs-r{left:88%!important;top:67%!important}.hs-n{left:63%!important;top:55%!important}.hs-s{left:43%!important;top:56%!important}}
+    .hs-s .hs-card,.hs-n .hs-card{width:260px}
   </style>
 </head>
 <body>
@@ -207,7 +209,9 @@
     <div class="gx2-img"><picture class="gx2-bg"><source srcset="assets/img/gruppe-pool-weit.webp" type="image/webp"><img src="assets/img/gruppe-pool-weit.jpg" alt="Retreat-Ort in Thailand: Lounge, langer Pool und Haus mit großen Glasfronten vor grünen Bergen" width="1920" height="1080" loading="lazy"></picture>
       <button type="button" class="hs hs-l" style="left:15%;top:66%" aria-label="Entspannung &amp; Networking"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Entspannung &amp; Networking</strong><span>Auf der Lounge ankommen, durchatmen und ganz entspannt miteinander ins Gespräch kommen.</span></span></button>
       <button type="button" class="hs hs-m" style="left:54.6%;top:74%" aria-label="Planschen erlaubt"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Planschen erlaubt</strong><span>Die Quietscheente ist schon da – fehlt nur noch ihr. Gemeinsam spielen, planschen, lachen: Entspannung für den Körper über mehrere Sinne.</span></span></button>
-      <button type="button" class="hs hs-r" style="left:90%;top:52%" aria-label="Eure Schulungen &amp; Themen"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Eure Schulungen &amp; Themen</strong><span>Hier könnten eure Schulungen oder Besprechungen stattfinden – mit euren eigenen Themen, oder ihr lernt, wie Hypnose wirkt.</span></span></button>
+      <button type="button" class="hs hs-n" style="left:63%;top:55%" aria-label="Raus in die Natur"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Raus in die Natur</strong><span>Gemeinsame Ausflüge in die Natur – durchatmen, den Blick in die Weite schweifen lassen und die Seele baumeln lassen.</span></span></button>
+      <button type="button" class="hs hs-s" style="left:43.6%;top:57%" aria-label="Zeit für dich: Reflexion &amp; Learnings"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Zeit für dich: Reflexion &amp; Learnings</strong><span>Im Sessel ganz bei dir ankommen: deine eigenen Themenfelder erarbeiten, in Ruhe reflektieren und deine Learnings festhalten, die du mit nach Hause nimmst.</span></span></button>
+      <button type="button" class="hs hs-r" style="left:88.5%;top:67%" aria-label="Eure Schulungen &amp; Themen"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Eure Schulungen &amp; Themen</strong><span>Hier könnten eure Schulungen oder Besprechungen stattfinden – mit euren eigenen Themen, oder ihr lernt, wie Hypnose wirkt.</span></span></button>
     </div>
     <div class="gx2-sky">
       <div class="eyebrow">Eure Auszeit</div>
