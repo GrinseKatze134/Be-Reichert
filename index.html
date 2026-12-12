@@ -673,5 +673,8 @@ function upd(){var i=Math.round(tr.scrollLeft/step());[...dots.children].forEach
 pv.addEventListener('click',function(){tr.scrollBy({left:-step(),behavior:'smooth'})});nx.addEventListener('click',function(){tr.scrollBy({left:step(),behavior:'smooth'})});
 tr.addEventListener('scroll',function(){requestAnimationFrame(upd)});window.addEventListener('resize',upd);upd();})();</script>
 <script>(function(){document.querySelectorAll('#erfahrungen .quote > p').forEach(function(p){p.classList.add('q-text');if(p.scrollHeight>p.clientHeight+4){var b=document.createElement('button');b.type='button';b.className='q-more';b.textContent='Weiterlesen';b.setAttribute('aria-expanded','false');p.after(b);b.addEventListener('click',function(){var o=p.classList.toggle('open');b.textContent=o?'Weniger anzeigen':'Weiterlesen';b.setAttribute('aria-expanded',o)})}})})();</script>
+<script>(function(){var b=document.getElementById('floatBadge'),f=document.querySelector('footer.footer');if(!b||!f)return;var base=null;
+function place(){if(base===null)base=parseFloat(getComputedStyle(b).bottom)||0;var over=innerHeight-f.getBoundingClientRect().top;b.style.bottom=(over>0?base+over:base)+'px'}
+addEventListener('scroll',place,{passive:true});addEventListener('resize',function(){base=null;b.style.bottom='';place()});place();})();</script>
 </body>
 </html>
