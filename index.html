@@ -333,6 +333,11 @@
     /* „Jetzt Schritt 1 machen“: feine beige Innenlinie */
     .journey .group-btn{box-shadow:inset 0 0 0 4px var(--deep,#354238),inset 0 0 0 5px rgba(230,211,168,.7)}
     .journey .group-btn:hover{box-shadow:inset 0 0 0 4px var(--deep,#354238),inset 0 0 0 5px rgba(243,223,166,.95),0 12px 26px rgba(37,49,39,.18)}
+      /* Feine beige Innenlinie für alle übrigen grünen Blöcke */
+    html body .contact,html body .testimonials,html body article.offer{outline:1px solid rgba(230,211,168,.6);outline-offset:-8px}
+    html body a.btn{box-shadow:inset 0 0 0 4px #354238,inset 0 0 0 5px rgba(230,211,168,.7)!important}
+    html body .group-btn{box-shadow:inset 0 0 0 4px #3d5a45,inset 0 0 0 5px rgba(230,211,168,.7)}
+    @media(max-width:760px){html body .contact,html body .testimonials,html body article.offer{outline-offset:-6px}}
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
@@ -598,7 +603,7 @@
   </div>
 </div></section>
 <section class="contact" id="kontakt"><div class="wrap contact-grid">
-  <div class="contact-head"><img class="contact-ginkgo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162" aria-hidden="true"><h2 class="serif">Lass uns einfach sprechen</h2><p>Buche dein kostenloses 30-minütiges Gespräch. Gemeinsam finden wir heraus, wie Hypnose und Coaching dich in deinem Leben bereichern können.</p><p>Ich freue mich auf deine Nachricht!</p><p><strong>magdalena@be-reichert.de</strong></p><p class="contact-small">Das Formular öffnet dein E-Mail-Programm mit deiner Nachricht. Alternativ kannst du mir direkt schreiben.</p><div class="nl" id="newsletter"><button class="nl-btn" type="button" aria-expanded="false" aria-controls="nlPanel"><span class="nl-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><span class="nl-txt"><strong>Kostenloser Newsletter</strong><span>Termine, Impulse &amp; Online-Treffen</span></span><i aria-hidden="true">+</i></button>
+  <div class="contact-head"><img class="contact-ginkgo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162" aria-hidden="true"><h2 class="serif">Schreib mich an</h2><p>Buche dein kostenloses 30-minütiges Gespräch. Gemeinsam finden wir heraus, wie Hypnose und Coaching dich in deinem Leben bereichern können.</p><p>Ich freue mich auf deine Nachricht!</p><p><strong>magdalena@be-reichert.de</strong></p><p class="contact-small">Das Formular öffnet dein E-Mail-Programm mit deiner Nachricht. Alternativ kannst du mir direkt schreiben.</p><div class="nl" id="newsletter"><button class="nl-btn" type="button" aria-expanded="false" aria-controls="nlPanel"><span class="nl-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><span class="nl-txt"><strong>Kostenloser Newsletter</strong><span>Termine, Impulse &amp; Online-Treffen</span></span><i aria-hidden="true">+</i></button>
     <div class="nl-panel" id="nlPanel" hidden><p>In meinem kostenlosen Newsletter teile ich neue Termine – und manchmal auch kostenlose Veranstaltungen und Online-Treffen, die es nur dort gibt.</p><form class="ev-form" id="newsForm"><input name="name" placeholder="Vorname" aria-label="Vorname"><input name="email" type="email" placeholder="E-Mail-Adresse" required aria-label="E-Mail-Adresse"><label class="ev-check"><input type="checkbox" required> Ja, ich möchte den kostenlosen Newsletter erhalten. Abmelden ist jederzeit möglich.</label><button class="group-btn" type="submit">Kostenlos anmelden <i aria-hidden="true">→</i></button></form></div></div></div>
   <form class="contact-form" id="contactForm">
     <div class="field"><label for="name">Dein Name</label><input id="name" name="name" autocomplete="name" required></div>
