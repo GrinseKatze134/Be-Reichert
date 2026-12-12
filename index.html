@@ -198,6 +198,40 @@
 
     .trust .trust-text .trust-big{display:block;font-size:1.5rem;letter-spacing:.02em;color:#f3e2b8;margin-bottom:2px}
     .hero-badge[hidden]{display:none!important}
+    /* Nur Handy: zwei halb so große Kästen zwischen den Absätzen, Unterpunkte öffnen per Antippen */
+    .m-go-li{display:none!important}
+    /* Die beiden Eingangs-Kästen wie die Kopfzeile: Grün mit weichem beigem Licht, dunkelgrüne Schrift */
+    .hero-duo .duo-side .hero-cta,.hero-duo .duo-side .hero-cta.alt{background:radial-gradient(ellipse 42% 70% at 50% 50%,rgba(246,234,210,.26) 0%,rgba(238,222,190,.14) 45%,rgba(226,206,168,.05) 75%,rgba(53,66,56,0) 100%),var(--deep)}
+    .hero-duo .duo-side .hero-cta strong,.hero-duo .duo-side .hero-cta i{color:#f8f0e0;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+    .hero-duo .duo-side .hero-cta>span{color:#e6d9bd;opacity:1;font-weight:500}
+    .hero-duo .duo-side .hero-cta .od{color:#f8f0e0}
+    @media(hover:hover){.hero-duo .duo-side .hero-cta:hover strong,.hero-duo .duo-side .hero-cta:hover>span,.hero-duo .duo-side .hero-cta:hover i,.hero-duo .duo-side .hero-cta:focus-visible strong,.hero-duo .duo-side .hero-cta:focus-visible>span{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}}
+    @media(hover:none){.hero-duo .duo-side .hero-cta::before,.hero-duo .duo-side .hero-cta::after{opacity:0!important}}
+    @media(max-width:760px){
+      .m-ctas{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin:4px 0 6px}
+      .hero-duo .m-ctas .duo-side{padding-top:0;margin:0;align-items:stretch;text-align:left;gap:0}
+      .hero-duo .m-ctas .cta-wrap{margin-top:22px!important;max-width:none}
+      .hero-duo .m-ctas .hero-cta{padding:10px 26px 10px 12px!important;gap:2px}
+      .hero-duo .m-ctas .hero-cta strong{font-size:1rem!important;white-space:normal;line-height:1.15}
+      .hero-duo .m-ctas .hero-cta span{font-size:.56rem!important;letter-spacing:.1em}
+      .hero-duo .m-ctas .hero-cta i{right:9px!important;font-size:1rem!important}
+      .hero-duo .m-ctas .sticks{top:auto;bottom:100%;height:20px;transform:none}
+      .hero-duo .m-ctas .stick{top:1px;width:11px;height:18px;transform:none;animation:none!important}
+      .hero-duo .m-ctas .hero-cta{min-height:66px;justify-content:center}
+      .hero-duo .m-ctas .hero-cta strong.day1{gap:9px;align-items:center}
+      .hero-duo .m-ctas .od,.hero-duo .m-ctas .d1{white-space:nowrap}
+      .hero-duo .m-ctas .d1{font-size:1.15em}
+      .hero-duo .m-ctas .od-strike{left:-8%;width:116%;top:-10%;height:120%;transform:rotate(-14deg);transform-origin:center}
+      .hero-duo .duo-lead{font-size:min(6.4vw,1.8rem)!important}
+      .hero-duo .duo-lead .lead-3{font-size:1.8rem}
+      .hero-duo .m-ctas .duo-side .duo-list{max-height:0;opacity:0;overflow:hidden;transform:none;margin-top:0;font-size:.8rem;gap:6px;transition:max-height .45s ease,opacity .35s ease,margin .35s ease}
+      .hero-duo .m-ctas .duo-side.m-open .duo-list{max-height:340px;opacity:1;margin-top:10px}
+      .hero-duo .m-ctas .duo-list li{flex-direction:row;align-items:flex-start;line-height:1.3}
+      .hero-duo .m-ctas .duo-list li::before{width:15px;height:10px;margin-top:3px}
+      .hero-duo .m-ctas .duo-side.m-open .m-go-li{display:block!important}
+      .m-go-li::before{display:none!important}
+      .m-go{display:inline-block;margin-top:2px;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#f3e2b8;border-bottom:1px solid rgba(243,226,184,.6);padding-bottom:2px}
+    }
     /* Eingangsbild klar, nur hinter den Texten weich verschwommen (Milchglas) */
     .hero-duo::before{background:linear-gradient(180deg,rgba(24,36,27,.2) 0%,rgba(24,36,27,.06) 45%,rgba(24,36,27,.2) 100%)!important}
     .hero-duo .duo-lead,.hero-duo .duo-intro{position:relative}
@@ -435,6 +469,48 @@
     .lo-rays::after{background:radial-gradient(circle,rgba(255,246,214,.7) 0%,rgba(255,220,140,.32) 14%,rgba(255,200,120,.08) 34%,rgba(255,200,120,0) 52%)!important}
     @keyframes loRays{0%{opacity:0;transform:scale(.15) rotate(0)}20%{opacity:.85}60%{opacity:.45}100%{opacity:0;transform:scale(1.05) rotate(6deg)}}
     @keyframes heroGlow{0%{filter:brightness(1.3) saturate(1.3)}100%{filter:brightness(1) saturate(1)}}
+    /* Handy: aufgeklappte Unterpunkte liegen im dunkelgrünen Kasten, der Balken fährt nach unten auf */
+    @media(max-width:760px){
+      html body .hero-duo .m-ctas .duo-side .duo-list{background:var(--deep);border:1.5px solid #e6d3a8;border-top:0;padding:0 12px;margin-top:0!important;color:#f8f0e0;box-shadow:0 12px 26px rgba(10,18,12,.35);transition:max-height .45s ease,opacity .35s ease,padding .35s ease}
+      html body .hero-duo .m-ctas .duo-side:not(.m-open) .duo-list{border-width:0;box-shadow:none}
+      html body .hero-duo .m-ctas .duo-side.m-open .duo-list{max-height:460px;padding:10px 12px 14px;margin-top:0!important}
+      html body .hero-duo .m-ctas .duo-side.m-open .hero-cta{border-bottom-color:rgba(230,211,168,.35)!important}
+      html body .hero-duo .m-ctas .duo-list li{color:#f8f0e0;opacity:1;text-shadow:none}
+      html body .hero-duo .m-ctas .m-go{color:#f3e2b8}
+    }
+    /* Handy: beide Eingangs-Kästen gleich breit und gleich hoch */
+    /* Ginkgos in der Mitte: beim Darüberfahren nicht größer, nur das Licht dahinter erscheint */
+    html body .hero-duo .duo-stage .leaf{transform:none!important}
+    /* Erfahrungsberichte-Hinweis nur mit 3 Gesichtern und 5 Sternen, ohne Text */
+    html body .trust-badge .tb-txt > span:not(.sb-stars),html body .float-badge > span:not(.sb-stars):not(.sb-faces){display:none}
+    html body .trust-badge,html body .float-badge{flex-direction:row;align-items:center;gap:10px;padding:8px 14px}
+    html body .trust-badge .sb-stars,html body .float-badge .sb-stars{font-size:.95rem;letter-spacing:2px}
+    /* Desktop: hochkant – Bilder oben, Sterne darunter, rechtsbündig */
+    @media(min-width:761px){
+      html body .trust-badge,html body .float-badge{flex-direction:column;align-items:flex-end;justify-content:center;gap:7px;padding:10px 14px}
+      html body .trust-badge .tb-txt{align-items:flex-end}
+    }
+    /* Handy: Männchen hüpfen, sobald ein Kasten angetippt (geöffnet) wird */
+    @media(max-width:760px){
+      html body .hero-duo .m-ctas .duo-side.m-open .stick{animation:inJump 1.7s cubic-bezier(.3,.7,.3,1) var(--d) both!important}
+      html body .hero-duo .m-ctas .duo-side.m-open .stick.hf-a{animation:inJumpA 1.7s cubic-bezier(.3,.7,.3,1) var(--d) both!important}
+      html body .hero-duo .m-ctas .duo-side.m-open .stick.hf-b{animation:inJumpB 1.7s cubic-bezier(.3,.7,.3,1) var(--d) both!important}
+      html body .hero-duo .m-ctas .duo-side.m-open .stick:not(.hf) .arm-l{animation:cheerL 1.7s ease-in-out var(--d) both}
+      html body .hero-duo .m-ctas .duo-side.m-open .stick:not(.hf) .arm-r{animation:cheerR 1.7s ease-in-out var(--d) both}
+      html body .hero-duo .m-ctas .duo-side.m-open .hf-a .arm-r{animation:fiveA 1.7s ease-in-out var(--d) both}
+      html body .hero-duo .m-ctas .duo-side.m-open .hf-b .arm-l{animation:fiveB 1.7s ease-in-out var(--d) both}
+      html body .hero-duo .m-ctas .duo-side.m-open .spark{animation:spark 1.7s ease-out .16s both}
+    }
+    @media(max-width:760px){
+      html body .m-ctas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+      html body .hero-duo .m-ctas .hero-cta{min-height:80px;width:100%}
+    }
+    /* Handy: Erfahrungs-Hinweis nur als 5 Sterne rechts über „Jetzt anfragen“ */
+    @media(max-width:760px){
+      html body.has-m-cta .float-badge,html body .float-badge{left:auto;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));padding:6px 10px;gap:0;justify-content:center}
+      html body .float-badge .sb-faces,html body .float-badge > span:not(.sb-stars){display:none}
+      html body .float-badge .sb-stars{font-size:1rem;letter-spacing:2px}
+    }
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
@@ -479,7 +555,7 @@
   <div class="duo-stage">
     <div class="duo-side duo-left">
       <div class="cta-wrap"><span class="sticks" aria-hidden="true"><svg class="stick solo" style="left:12%;--d:0s" viewBox="0 0 20 32" aria-hidden="true"><circle cx="10" cy="5" r="3.6"/><path d="M10 9v11M10 20l-4.5 9M10 20l4.5 9"/><path class="arm arm-l" d="M10 12l-6 5"/><path class="arm arm-r" d="M10 12l6 5"/></svg></span><a class="hero-cta" href="#kontakt" data-topic="Individuelle Sitzung"><strong class="day1" aria-label="Day 1"><del class="od" aria-hidden="true">One Day<svg class="od-strike" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 13 C 18 10, 34 12, 50 9 S 82 7, 98 5"/><path d="M6 15 C 26 13, 48 13, 70 10 S 90 9, 96 8"/></svg></del><ins class="d1" aria-hidden="true">Day 1</ins></strong><span>Einzelcoaching</span><i aria-hidden="true">→</i></a></div>
-      <ul class="duo-list" aria-label="Einzelhypnose"><li>Gewohnheiten verändern</li><li>Gefühle ordnen</li><li>Blockaden lösen</li><li>Belastendes verarbeiten</li></ul>
+      <ul class="duo-list" aria-label="Einzelhypnose"><li>Gewohnheiten verändern</li><li>Gefühle ordnen</li><li>Blockaden lösen</li><li>Belastendes verarbeiten</li><li class="m-go-li"><a class="m-go" href="#kontakt" data-topic="Individuelle Sitzung">Jetzt anfragen →</a></li></ul>
     </div>
 
     <div class="duo-logo">
@@ -492,7 +568,7 @@
 
     <div class="duo-side duo-right">
       <div class="cta-wrap"><span class="sticks" aria-hidden="true"><svg class="stick " style="left:6%;--d:0s" viewBox="0 0 20 32" aria-hidden="true"><circle cx="10" cy="5" r="3.6"/><path d="M10 9v11M10 20l-4.5 9M10 20l4.5 9"/><path class="arm arm-l" d="M10 12l-6 5"/><path class="arm arm-r" d="M10 12l6 5"/></svg><svg class="stick " style="left:19%;--d:0.08s" viewBox="0 0 20 32" aria-hidden="true"><circle cx="10" cy="5" r="3.6"/><path d="M10 9v11M10 20l-4.5 9M10 20l4.5 9"/><path class="arm arm-l" d="M10 12l-6 5"/><path class="arm arm-r" d="M10 12l6 5"/></svg><svg class="stick hf hf-a" style="left:34%;--d:0.16s" viewBox="0 0 20 32" aria-hidden="true"><circle cx="10" cy="5" r="3.6"/><path d="M10 9v11M10 20l-4.5 9M10 20l4.5 9"/><path class="arm arm-l" d="M10 12l-6 5"/><path class="arm arm-r" d="M10 12l6 5"/></svg><svg class="stick hf hf-b" style="left:41%;--d:0.16s" viewBox="0 0 20 32" aria-hidden="true"><circle cx="10" cy="5" r="3.6"/><path d="M10 9v11M10 20l-4.5 9M10 20l4.5 9"/><path class="arm arm-l" d="M10 12l-6 5"/><path class="arm arm-r" d="M10 12l6 5"/></svg><svg class="stick " style="left:58%;--d:0.05s" viewBox="0 0 20 32" aria-hidden="true"><circle cx="10" cy="5" r="3.6"/><path d="M10 9v11M10 20l-4.5 9M10 20l4.5 9"/><path class="arm arm-l" d="M10 12l-6 5"/><path class="arm arm-r" d="M10 12l6 5"/></svg><svg class="stick " style="left:71%;--d:0.12s" viewBox="0 0 20 32" aria-hidden="true"><circle cx="10" cy="5" r="3.6"/><path d="M10 9v11M10 20l-4.5 9M10 20l4.5 9"/><path class="arm arm-l" d="M10 12l-6 5"/><path class="arm arm-r" d="M10 12l6 5"/></svg><svg class="stick " style="left:84%;--d:0.2s" viewBox="0 0 20 32" aria-hidden="true"><circle cx="10" cy="5" r="3.6"/><path d="M10 9v11M10 20l-4.5 9M10 20l4.5 9"/><path class="arm arm-l" d="M10 12l-6 5"/><path class="arm arm-r" d="M10 12l6 5"/></svg><span class="spark" aria-hidden="true">✦</span></span><a class="hero-cta" href="#gruppenhypnose"><strong>Hypnotisiere uns</strong><span>Gruppencoaching</span><i aria-hidden="true">→</i></a></div>
-      <ul class="duo-list" aria-label="Gruppenhypnose"><li>Team-Events für Resilienz &amp; Verankerung der Selbsthypnose</li><li>Family &amp; Friends</li><li>Festivals</li></ul>
+      <ul class="duo-list" aria-label="Gruppenhypnose"><li>Team-Events für Resilienz &amp; Verankerung der Selbsthypnose</li><li>Family &amp; Friends</li><li>Festivals</li><li class="m-go-li"><a class="m-go" href="#gruppenhypnose">Mehr erfahren →</a></li></ul>
     </div>
   </div>
 
@@ -540,7 +616,7 @@
       <figcaption>Wie bei einem Eisberg: Nur die Spitze ist sichtbar – das meiste liegt darunter.</figcaption>
     </figure>
   </div>
-  <figure class="mind-photo"><div class="mp-frame"><img src="assets/img/einblick.jpg" alt="Magdalena Reichert – oben lächelnd, darunter gespiegelt in Grau als Sinnbild für das Unterbewusstsein" width="852" height="880"><span class="mp-line" aria-hidden="true"></span><span class="mp-deep" aria-hidden="true"></span><span class="mp-label mp-top" aria-hidden="true">bewusst</span><span class="mp-label mp-bottom" aria-hidden="true">unbewusst</span></div><figcaption class="mp-quote"><span>Lass los, was dich festhält,</span> <span>und entdecke, was dich be·reichert.</span></figcaption></figure>
+  <figure class="mind-photo"><div class="mp-frame"><img src="assets/img/einblick.jpg" alt="Magdalena Reichert – oben lächelnd, darunter gespiegelt in Grau als Sinnbild für das Unterbewusstsein" width="852" height="880"><span class="mp-line" aria-hidden="true"></span><span class="mp-deep" aria-hidden="true"></span><span class="mp-label mp-top" aria-hidden="true">bewusst</span><span class="mp-label mp-bottom" aria-hidden="true">unbewusst</span></div></figure>
 </div>
 <div class="wrap ice" hidden>
   <div class="ice-head"><div class="eyebrow">Das Eisberg-Prinzip</div><h3>Nur die Spitze ist sichtbar.</h3><p>Was wir denken und tun, ist nur der kleine Teil über der Wasseroberfläche. Der weitaus größere Teil liegt darunter – und trägt alles.</p></div>
@@ -589,11 +665,11 @@
     <span class="ice-hint" aria-hidden="true">Fahr mit der Maus darüber</span>
   </div>
 </div>
-<div class="wrap hyp-block" id="was-ist-hypnose"><div class="hyp-inner"><p>Du bestimmst selbst, wie tief du gehst, und kannst die Sitzung jederzeit beenden. Hypnose ist eine wissenschaftlich fundierte Methode zur mentalen und emotionalen Unterstützung – du behältst dabei immer die volle Kontrolle.</p>
+<div class="wrap hyp-block" id="was-ist-hypnose"><div class="hyp-inner">
     <h3 class="forwho-title">Für wen ist Hypnose bei mir?</h3><ul class="forwho"><li>Du spürst, dass dich etwas zurückhält – und willst endlich verstehen, was es ist.</li><li>Du willst alte Muster loslassen, die du mit dem Kopf längst durchschaut hast, die sich aber trotzdem immer wieder zeigen.</li><li>Du willst mehr innere Ruhe in deinen Alltag bringen und besser abschalten können.</li><li>Du willst selbstbewusster auftreten – im Job, auf der Bühne oder im Gespräch.</li><li>Du willst nicht nur über Veränderung reden, sondern sie fühlen.</li><li>Du willst ein Werkzeug wie die Selbsthypnose lernen, mit dem du dir auch allein Ruhe und Kraft holen kannst.</li></ul>
     <p class="care-note"><strong>Wichtig:</strong> Hypnose und Coaching bei mir sind Begleitung zu Entspannung, mentaler Stärke und persönlicher Entwicklung. Sie ersetzen keine ärztliche, psychotherapeutische oder heilpraktische Untersuchung, Diagnose oder Behandlung. Wenn du gesundheitliche oder seelische Beschwerden hast, wende dich bitte an eine Ärztin, einen Arzt oder eine psychotherapeutische Praxis. <a href="hypnose-fragen.html#hinweise">Mehr dazu →</a></p>
     <p><strong>Buche jetzt dein kostenloses 15-minütiges Einführungsgespräch!</strong></p>
-    <a class="btn" href="#kontakt">Kostenloses Erstgespräch buchen ↗</a> <a class="themes-link" href="hypnose-fragen.html#themen">Alle Themen ansehen <i aria-hidden="true">→</i></a>
+    <a class="btn" href="#kontakt">Kostenloses Erstgespräch buchen ↗</a>
   </div></div>
 </section>
 <div id="gruppenhypnose" class="g-anchor"></div>
@@ -802,8 +878,14 @@ var s=Math.max(hw/IW,hh/IH)*1.2,px,py;for(var i=0;i<40;i++){var sw=IW*s,sh=IH*s;
 var sw=IW*s,sh=IH*s;px=Math.min(0,Math.max(hw-sw,px));py=Math.min(0,Math.max(hh-sh,py));
 h.style.setProperty('background-size',Math.round(sw)+'px '+Math.round(sh)+'px','important');var lr=h.querySelector('.duo-lead').getBoundingClientRect();h.querySelector('.duo-lead').style.setProperty('--lx',Math.round((wr.left+wr.width/2-lr.left)/lr.width*100)+'%');h.style.setProperty('background-position',Math.round(px)+'px '+Math.round(py)+'px','important')}
 fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);})();</script>
+<script>(function(){var o=document.getElementById('lightsOff');if(!o)return;var K='br-licht-an';try{if(sessionStorage.getItem(K)==='1'){o.style.display='none';o.setAttribute('aria-hidden','true');return}}catch(e){}var b=o.querySelector('.lo-pull');if(!b)return;function mark(){try{sessionStorage.setItem(K,'1')}catch(e){}}function fire(){mark();if(!o.classList.contains('pulled'))b.click()}b.addEventListener('pointerdown',fire);b.addEventListener('touchstart',fire,{passive:true});b.addEventListener('click',mark);})();</script>
 <script src="assets/suche.js"></script>
 <script src="assets/suche-ui.js"></script>
 <script src="assets/mobil.js"></script>
+<script>(function(){var mq=matchMedia('(max-width:760px)');var intro=document.querySelector('.hero-duo .duo-intro'),t1=intro&&intro.querySelector('.duo-text:not(.duo-text2)');var L=document.querySelector('.hero-duo .duo-left'),R=document.querySelector('.hero-duo .duo-right'),logo=document.querySelector('.hero-duo .duo-logo');if(!intro||!t1||!L||!R||!logo)return;var box=document.createElement('div');box.className='m-ctas';
+function place(){if(mq.matches){t1.parentNode.insertBefore(box,t1.nextSibling);box.appendChild(L);box.appendChild(R);}else{logo.parentNode.insertBefore(L,logo);logo.parentNode.insertBefore(R,logo.nextSibling);if(box.parentNode)box.parentNode.removeChild(box);L.classList.remove('m-open');R.classList.remove('m-open');}}
+place();mq.addEventListener('change',place);
+[L,R].forEach(function(s){var a=s.querySelector('.hero-cta');if(!a)return;a.addEventListener('click',function(e){if(!mq.matches)return;if(!s.classList.contains('m-open')){e.preventDefault();[L,R].forEach(function(x){x.classList.toggle('m-open',x===s)});}});});
+document.addEventListener('click',function(e){if(!mq.matches)return;[L,R].forEach(function(x){if(!x.contains(e.target))x.classList.remove('m-open')});});document.querySelectorAll('.m-go[data-topic]').forEach(function(a){a.addEventListener('click',function(){var t=document.getElementById('topic');if(t)t.value=a.dataset.topic;});});})();</script>
 </body>
 </html>
