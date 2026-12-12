@@ -58,3 +58,8 @@ header .navlinks .nav-contact{color:var(--rust,#3d5a45);font-weight:600}
   .footer .fl-legal a{padding:2px 12px}
   .footer .footer-note{white-space:normal}
 }
+
+/* „Für dich“ mit kleinem Geschenk in Schriftfarbe und -größe */
+.fd{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}
+.fd .gift{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-top:-.12em}
+header .navlinks a .fd{color:var(--deep,#354238)}

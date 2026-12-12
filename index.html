@@ -321,14 +321,17 @@
     #erfahrungen .quote footer{margin-top:auto}
     .q-more{align-self:flex-start;background:none;border:0;border-bottom:1px solid currentColor;padding:2px 0;margin:0 0 18px;font:600 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rust);cursor:pointer}
     .q-more:hover{color:#a8894f}
+      /* Ginkgo-Beschriftungen etwas tiefer, kurz über dem nächsten grünen Block */
+    html body .duo-logo .duo-label{top:calc(100% + 40px)}
+    @media(max-width:760px){html body .duo-logo .duo-label{top:calc(100% + 30px)}}
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
-  <div class="brand-wrap"><a class="brand-pre" href="#start" aria-label="Zur Startseite">Hypnose</a><button class="logo-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="gmenu"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"></button><a class="brand" href="#start"><span class="brand-text">be<span>·</span>reichert</span></a><nav class="ginkgo-menu" id="gmenu" aria-label="Ginkgo-Menü"><ul><li><a href="#hypnose">Hypnose</a></li><li><a href="#angebote">Angebote</a></li><li><a href="#gruppenhypnose">Gruppen</a></li><li><a href="goodies.html">Kostenlose Goodies für dich</a></li><li><a href="hypnose-fragen.html">Fragen zur Hypnose</a></li><li><a href="#veranstaltungen" class="nav-events" style="display:none">Veranstaltungen</a></li><li><a href="#ueber-mich">Über mich</a></li><li><a href="#kontakt">Kontakt aufnehmen</a></li></ul></nav></div>
+  <div class="brand-wrap"><a class="brand-pre" href="#start" aria-label="Zur Startseite">Hypnose</a><button class="logo-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="gmenu"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"></button><a class="brand" href="#start"><span class="brand-text">be<span>·</span>reichert</span></a><nav class="ginkgo-menu" id="gmenu" aria-label="Ginkgo-Menü"><ul><li><a href="#hypnose">Hypnose</a></li><li><a href="#angebote">Angebote</a></li><li><a href="#gruppenhypnose">Gruppen</a></li><li><a href="goodies.html" aria-label="Für dich – kostenlose Goodies"><span class="fd">Für dich<svg class="gift" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11.5" rx="1"/><rect x="2.5" y="6.5" width="19" height="3.5" rx="1"/><path d="M12 6.5v14"/><path d="M12 6.5c-1.6-3.6-6.2-3.9-6.2-1.3 0 1.6 3.1 1.3 6.2 1.3zM12 6.5c1.6-3.6 6.2-3.9 6.2-1.3 0 1.6-3.1 1.3-6.2 1.3z"/></svg></span></a></li><li><a href="hypnose-fragen.html">Fragen zur Hypnose</a></li><li><a href="#veranstaltungen" class="nav-events" style="display:none">Veranstaltungen</a></li><li><a href="#ueber-mich">Über mich</a></li><li><a href="#kontakt">Kontakt aufnehmen</a></li></ul></nav></div>
   <nav class="navlinks" id="menu" aria-label="Hauptnavigation">
-    <a href="#hypnose">Hypnose</a><a href="#angebote">Angebote</a><a href="#gruppenhypnose">Gruppen</a><a href="goodies.html">Kostenlose Goodies für dich</a><a href="hypnose-fragen.html">Fragen zur Hypnose</a><a href="#veranstaltungen" class="nav-events" style="display:none">Veranstaltungen</a><a href="#ueber-mich">Über mich</a><a href="#kontakt" class="nav-contact">Kontakt aufnehmen</a>
+    <a href="#hypnose">Hypnose</a><a href="#angebote">Angebote</a><a href="#gruppenhypnose">Gruppen</a><a href="goodies.html" aria-label="Für dich – kostenlose Goodies"><span class="fd">Für dich<svg class="gift" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11.5" rx="1"/><rect x="2.5" y="6.5" width="19" height="3.5" rx="1"/><path d="M12 6.5v14"/><path d="M12 6.5c-1.6-3.6-6.2-3.9-6.2-1.3 0 1.6 3.1 1.3 6.2 1.3zM12 6.5c1.6-3.6 6.2-3.9 6.2-1.3 0 1.6-3.1 1.3-6.2 1.3z"/></svg></span></a><a href="hypnose-fragen.html">Fragen zur Hypnose</a><a href="#veranstaltungen" class="nav-events" style="display:none">Veranstaltungen</a><a href="#ueber-mich">Über mich</a><a href="#kontakt" class="nav-contact">Kontakt aufnehmen</a>
   </nav>
 </div></header>
 <main id="start">
@@ -352,9 +355,9 @@
     <div class="duo-logo">
       <span class="duo-glow glow-l" aria-hidden="true"></span><span class="duo-glow glow-r" aria-hidden="true"></span>
       <span class="duo-hint">Lass dich bereichern</span>
-      <a class="leaf leaf-l" href="goodies.html" aria-label="Linkes Ginkgo-Blatt: Kostenlose Goodies für dich"><img src="assets/img/logo-ginkgos-gold.png" alt="" width="718" height="455"></a>
+      <a class="leaf leaf-l" href="goodies.html" aria-label="Linkes Ginkgo-Blatt: Für dich – kostenlose Goodies"><img src="assets/img/logo-ginkgos-gold.png" alt="" width="718" height="455"></a>
       <a class="leaf leaf-r" href="hypnose-fragen.html" aria-label="Rechtes Ginkgo-Blatt: Ich habe noch Fragen zur Hypnose"><img src="assets/img/logo-ginkgos-gold.png" alt="" width="718" height="455"></a>
-      <span class="duo-label lab-l">Kostenlose Goodies für dich</span><span class="duo-label lab-r">Ich habe noch Fragen</span>
+      <span class="duo-label lab-l"><span class="fd">Für dich<svg class="gift" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11.5" rx="1"/><rect x="2.5" y="6.5" width="19" height="3.5" rx="1"/><path d="M12 6.5v14"/><path d="M12 6.5c-1.6-3.6-6.2-3.9-6.2-1.3 0 1.6 3.1 1.3 6.2 1.3zM12 6.5c1.6-3.6 6.2-3.9 6.2-1.3 0 1.6-3.1 1.3-6.2 1.3z"/></svg></span></span><span class="duo-label lab-r">Ich habe noch Fragen</span>
     </div>
 
     <div class="duo-side duo-right">
