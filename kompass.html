@@ -50,7 +50,7 @@
 </head>
 <body>
 <header class="site-header"><div class="wrap nav">
-  <div class="brand-wrap"><span class="brand-pre">Hypnose</span><button class="logo-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="gmenu"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"></button><a class="brand" href="index.html"><span class="brand-text">be<span>·</span>reichert</span></a><nav class="ginkgo-menu" id="gmenu" aria-label="Ginkgo-Menü"><ul><li><a href="index.html">Startseite</a></li><li><a href="themen.html">Themen</a></li><li><a href="index.html#angebote">Angebote</a></li><li><a href="gruppen.html">Gruppen</a></li><li><a href="index.html#veranstaltungen">Veranstaltungen</a><a href="fragen-fuer-dich.html">Fragen für dich</a></li></ul></nav></div>
+  <div class="brand-wrap"><span class="brand-pre">Hypnose</span><button class="logo-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="gmenu"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"></button><a class="brand" href="index.html"><span class="brand-text">be<span>·</span>reichert</span></a><nav class="ginkgo-menu" id="gmenu" aria-label="Ginkgo-Menü"><ul><li><a href="index.html">Startseite</a></li><li><a href="themen.html">Themen</a></li><li><a href="index.html#angebote">Angebote</a></li><li><a href="gruppen.html">Gruppen</a></li><li><a href="index.html#veranstaltungen" class="nav-events" style="display:none">Veranstaltungen</a><a href="fragen-fuer-dich.html">Fragen für dich</a></li></ul></nav></div>
   <nav class="navlinks" id="menu" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="themen.html">Themen</a><a href="index.html#angebote">Angebote</a><a href="gruppen.html">Gruppen</a><a href="fragen-fuer-dich.html">Fragen für dich</a></nav>
 </div></header>
 <main>
@@ -74,5 +74,7 @@
     wrap.querySelectorAll('.ginkgo-menu a').forEach(a=>a.addEventListener('click',()=>setG(false)));
   })();
 </script>
+<script src="veranstaltungen.js"></script>
+<script>(function(){var t=new Date();t.setHours(0,0,0,0);var l=typeof VERANSTALTUNGEN!=='undefined'?VERANSTALTUNGEN:[];if(l.some(function(e){return e&&e.datum&&new Date(e.datum+'T23:59')>=t}))document.querySelectorAll('.nav-events').forEach(function(a){a.style.display=''});})();</script>
 </body>
 </html>
