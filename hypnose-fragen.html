@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2eb">
+  <meta name="description" content="Fragen und Sorgen rund um Hypnose ehrlich beantwortet – plus wichtige Hinweise.">
+  <title>Fragen zur Hypnose – Be-Reichert</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f6f2eb;--cream:#eee7dc;--sage:#788574;--deep:#354238;--ink:#29332c;--muted:#697168;--rust:#3d5a45;--brand:#4d0827;--gold:#b99a60;--line:#d9d3c8;--white:#fffdf9;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}.site-header{position:sticky;top:0;z-index:5;background:rgba(246,242,235,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(217,211,200,.7)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:var(--serif);font-size:1.8rem;color:var(--deep)}.brand span{color:var(--rust)}.navlinks{display:flex;gap:28px;align-items:center;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}.navlinks a:hover{color:var(--rust)}.btn{display:inline-flex;padding:12px 18px;border:1px solid var(--deep);background:var(--deep);color:white;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}.intro{text-align:center;padding:90px 0 40px}.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);font-weight:700}.intro h1{font:400 clamp(2.8rem,6vw,5rem)/1.12 var(--serif);color:var(--deep);margin:14px 0 20px}.intro p{max-width:640px;margin:0 auto;color:var(--muted)}.deck{display:flex;align-items:center;justify-content:center;perspective:1400px;padding:66px 0 124px;isolation:isolate}.card{position:relative;flex:0 1 190px;width:clamp(112px,15vw,190px);min-width:0;aspect-ratio:3/4;margin-left:-38px;border:0;background:none;padding:0;cursor:pointer;perspective:1000px;transform-origin:50% 88%;transition:transform .48s cubic-bezier(.2,.75,.2,1),filter .48s;filter:drop-shadow(0 10px 15px rgba(37,49,39,.12))}.card:first-child{margin-left:0}.card:nth-child(1){transform:rotate(-8deg) translateY(13px)}.card:nth-child(2){transform:rotate(-4deg) translateY(4px)}.card:nth-child(3){transform:rotate(0deg) translateY(0)}.card:nth-child(4){transform:rotate(4deg) translateY(4px)}.card:nth-child(5){transform:rotate(8deg) translateY(13px)}.card:hover,.card:focus-visible{z-index:10;transform:translateY(-22px) rotate(0deg) scale(1.105);filter:drop-shadow(0 18px 24px rgba(37,49,39,.25)) drop-shadow(0 0 9px rgba(188,163,111,.18)) brightness(1.07);outline:none}.card:focus-visible .card-face{outline:2px solid #b99a60;outline-offset:4px}.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.card-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;border-radius:8px;backface-visibility:hidden;border:1px solid rgba(201,176,124,.65);overflow:hidden}.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .78s cubic-bezier(.2,.72,.18,1)}.card.flipped .card-inner{transform:rotateY(180deg)}.card-front{background:linear-gradient(145deg,#fffdf9,#eee7dc);color:var(--deep);font:400 1.15rem/1.5 var(--serif)}.card-front:before{content:"";position:absolute;inset:9px;border:1px solid rgba(185,154,96,.55);border-radius:4px}.card-front .card-title{position:relative;z-index:1}.card-back{transform:rotateY(180deg);background:radial-gradient(ellipse at 50% 40%,#526655 0%,#35483a 55%,#26372d 100%);color:#f6f0e3;display:flex;flex-direction:column;justify-content:center;padding:24px 22px 72px}.card-back:before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,176,124,.45);border-radius:4px;pointer-events:none}.card-back:after{content:"✧";position:absolute;top:17px;color:#c6a66b;font-size:1.05rem}.card-back .question{position:relative;z-index:1;font:400 clamp(.9rem,1.35vw,1.18rem)/1.48 var(--serif);letter-spacing:.005em;max-width:100%;text-wrap:pretty}.card-brand{position:absolute;z-index:1;bottom:19px;left:15%;width:70%;display:flex;flex-direction:column;align-items:stretch;color:#d9c49b;font:500 clamp(.53rem,.8vw,.7rem)/1.3 var(--sans);letter-spacing:.055em;text-transform:none}.card-brand span{display:block;width:100%;text-align:justify;text-align-last:justify;white-space:nowrap}.deck-status{min-height:1.5em;text-align:center;color:var(--sage);font-size:.82rem;letter-spacing:.025em;margin:-65px auto 80px;padding:0 20px}.hint{display:none}.footer{padding:30px 0;background:#263229;color:#e7e5dc}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.footer .brand{color:#f6f2eb}.footer-links{display:flex;gap:20px;font-size:.8rem}
+    @keyframes arrive{from{transform:translateY(25px) scale(.9);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+    @media(max-width:850px){.card{flex-basis:160px;width:clamp(100px,19vw,160px);margin-left:-32px}.card:first-child{margin-left:0}.navlinks{gap:15px;font-size:.68rem}}
+    @media(max-width:580px){.wrap{width:calc(100% - 34px)}.nav{height:70px}.brand{font-size:1.5rem}.navlinks{gap:12px;font-size:.62rem}.intro{padding:65px 0 25px}.deck{padding:38px 0 92px;width:calc(100% - 26px)}.card{flex:0 1 112px;width:clamp(76px,22vw,112px);margin-left:-27px}.card:first-child{margin-left:0}.card:nth-child(1){transform:rotate(-7deg) translateY(9px)}.card:nth-child(2){transform:rotate(-3.5deg) translateY(3px)}.card:nth-child(3){transform:rotate(0deg)}.card:nth-child(4){transform:rotate(3.5deg) translateY(3px)}.card:nth-child(5){transform:rotate(7deg) translateY(9px)}.card:hover,.card:focus-visible{transform:translateY(-15px) rotate(0deg) scale(1.08)}.card-face{padding:10px}.card-back .question{font-size:clamp(.72rem,2.9vw,.92rem)}.footer-inner{align-items:flex-start;flex-direction:column}}
+
+    /* Größere Karten, die sich deutlich überlappen */
+    .deck{padding:80px 0 150px}
+    .card{flex:0 0 auto;display:block;width:clamp(180px,23vw,280px);margin-left:-88px}
+    .card-inner{display:block}
+    .card:first-child{margin-left:0}
+    .card.flipped{z-index:6}
+    .card.active{z-index:9}
+    .card.active,.card.active:hover{transform:translateY(-26px) rotate(0deg) scale(1.08)}
+    .card-front{font-size:clamp(1.15rem,1.9vw,1.6rem)}
+    .card-back{padding:30px 26px 78px}
+    .card-back .question{font-size:clamp(1rem,1.45vw,1.3rem)}
+    .card-brand{font-size:clamp(.62rem,.85vw,.78rem);align-items:center}
+    .card-brand span{text-align:center;text-align-last:center}
+    .deck-status{margin:-80px auto 90px;font-size:.95rem}
+    @media(max-width:850px){.card{width:clamp(150px,27vw,210px);margin-left:-70px}.card:first-child{margin-left:0}.card-back .question{font-size:clamp(.9rem,2vw,1.05rem)}}
+    @media(max-width:580px){.deck{padding:40px 0 100px;width:100%}.card{width:min(36vw,165px);margin-left:calc(12vw - min(36vw,165px))}.card:first-child{margin-left:0}.card-back{padding:16px 12px 52px}.card-back .question{font-size:clamp(.8rem,3.4vw,.92rem)}.card-front{font-size:1.05rem}.deck-status{margin:-60px auto 70px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+    .brand{display:inline-flex;align-items:center;gap:10px}.brand .logo{height:50px;width:auto}@media(max-width:580px){.brand .logo{height:40px}}
+    .brand-text,.brand-text span{color:var(--rust)}.footer .brand-text,.footer .brand-text span{color:#f6f2eb}
+    .card-front{flex-direction:column}.card-mark{position:absolute;z-index:1;bottom:12%;left:0;right:0;text-align:center;font:400 clamp(.95rem,1.5vw,1.25rem)/1 var(--serif);color:var(--rust);letter-spacing:.02em}.card-mark span{color:var(--rust)}
+    .brand-wrap{display:flex;align-items:center;gap:10px}.logo-btn{border:0;background:none;padding:0;cursor:pointer;display:flex;transition:transform .35s}.logo-btn:hover,.logo-btn[aria-expanded=true]{transform:rotate(-8deg) scale(1.06)}.logo-btn:focus-visible{outline:2px solid var(--rust);outline-offset:4px;border-radius:6px}.logo-btn .logo{height:50px;width:auto}@media(max-width:580px){.logo-btn .logo{height:40px}}
+    .menu-toggle{display:none;border:0;background:none;color:var(--deep);font-size:1.7rem;cursor:pointer}@media(max-width:700px){.nav{position:relative}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:20px 24px;flex-direction:column;align-items:flex-start;gap:16px;font-size:.8rem;border-bottom:1px solid var(--line);z-index:20}.navlinks.open{display:flex}}
+    header .nav{position:relative}.brand-wrap,.logo-btn{flex:none}.brand-wrap{flex-shrink:0}header .navlinks{display:flex;position:static;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 24px;background:none;padding:0;border:0;font-size:.74rem;text-align:right}header .navlinks a{white-space:nowrap}header .navlinks .nav-contact{color:var(--rust);font-weight:600}.brand-wrap{position:relative}.ginkgo-menu{display:none;position:absolute;top:100%;left:0;padding-top:12px;z-index:40;min-width:250px}.ginkgo-menu ul{list-style:none;margin:0;padding:14px 22px 16px 16px;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 40px rgba(37,49,39,.16)}.ginkgo-menu a{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}.ginkgo-menu a:hover{color:var(--rust)}.ginkgo-menu a::before{content:'';flex:none;width:30px;height:19px;background:url(assets/img/logo-ginkgos.png) center/contain no-repeat;transition:transform .3s}.ginkgo-menu a:hover::before{transform:rotate(-8deg) scale(1.1)}.brand-wrap.open .ginkgo-menu,.brand-wrap:focus-within .ginkgo-menu{display:block}@media(hover:hover){.brand-wrap:hover .ginkgo-menu{display:block}}@media(max-width:580px){header .navlinks{gap:4px 14px;font-size:.66rem;letter-spacing:.05em}header .nav{height:auto;min-height:70px;padding:10px 0;gap:12px}}
+    .card-front{background:radial-gradient(ellipse at 50% 40%,#526655 0%,#35483a 55%,#26372d 100%);border-color:rgba(201,176,124,.65)}.card-front:before{border-color:rgba(201,176,124,.45)}.card-logo{position:relative;z-index:1;width:56%;aspect-ratio:1;height:auto;object-fit:contain;padding:9%;margin-top:-12%;background:#f6f2eb;border-radius:50%;box-shadow:0 0 0 1px rgba(201,176,124,.7),0 8px 18px rgba(0,0,0,.25)}.card-front .card-mark,.card-front .card-mark span{color:#e6d3a8}.card-back .card-brand span{font-family:var(--serif);font-size:clamp(.85rem,1.2vw,1.05rem);letter-spacing:.03em;color:#e6d3a8}
+    /* Kopfzeile: Marke mittig, Menü als eigene beige Zeile darunter */.site-header .nav{height:auto;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0}.site-header .brand-wrap{gap:12px;padding:12px 0 10px}.brand-pre{font-family:var(--serif);font-size:1.8rem;color:var(--rust);letter-spacing:.02em;line-height:1}header .navlinks{width:100%;justify-content:center;gap:0;padding:9px 0;font-size:.72rem;letter-spacing:.12em;background:#ebe2d2;box-shadow:0 0 0 100vmax #ebe2d2;clip-path:inset(0 -100vmax);border-top:1px solid rgba(201,176,124,.45)}header .navlinks a{padding:2px 18px;position:relative}header .navlinks a+a::before{content:"";position:absolute;left:0;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#c9b48a}.ginkgo-menu{left:50%;transform:translateX(-50%)}section[id]{scroll-margin-top:118px}.g-anchor{top:-118px}html{scroll-padding-top:118px}@media(max-width:580px){.brand-pre{font-size:1.45rem}.site-header .brand-wrap{gap:8px;padding:10px 0 8px}header .navlinks{font-size:.6rem;letter-spacing:.06em;padding:7px 0;row-gap:4px}header .navlinks a{padding:2px 9px}header .nav{min-height:0}}
+    .site-header .brand-pre,.site-header .brand-text{text-transform:uppercase;letter-spacing:.05em}
+    @media(max-width:580px){.site-header .brand-pre,.site-header .brand-text,.site-header .brand{font-size:1.12rem!important;letter-spacing:.03em}.site-header .logo-btn .logo{height:34px}}
+    .footer .brand{display:inline-flex;align-items:center;gap:10px}.footer-logo{height:34px;width:auto;filter:invert(1) sepia(.35) brightness(1.05);opacity:.9}
+    .site-header .brand-pre,.site-header .brand-text,.site-header .brand-text span{color:var(--brand)}
+  
+
+    .page-intro{text-align:center;padding:80px 0 30px}.page-intro h1{font:400 clamp(2.6rem,5.6vw,4.6rem)/1.1 var(--serif);color:var(--deep);margin:14px 0 18px}.page-intro p{max-width:660px;margin:0 auto;color:var(--muted);font-size:1.05rem}
+    .note-box{background:#fffdf9;border:1px solid var(--line);border-left:4px solid #c9a96a;padding:26px 30px;margin:0 auto 70px;max-width:860px}.note-box h2{font:400 1.7rem/1.2 var(--serif);color:var(--deep);margin:0 0 12px}.note-box p,.note-box li{color:#4f5951;font-size:.95rem}.note-box ul{padding-left:20px;margin:10px 0}.note-box li{margin-bottom:6px}
+    .gold-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;background:var(--deep);color:#fff;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--deep);transition:.3s}.gold-btn:hover{background:transparent;color:var(--deep)}
+
+    .faq{max-width:860px;margin:30px auto 70px}
+    .qa{border-bottom:1px solid var(--line)}.qa:first-child{border-top:1px solid var(--line)}
+    .qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:22px 4px;font:400 clamp(1.15rem,1.8vw,1.4rem)/1.35 var(--serif);color:var(--deep)}
+    .qa summary::-webkit-details-marker{display:none}
+    .qa summary::before{content:"";flex:none;width:30px;height:19px;background:url(assets/img/logo-ginkgos.png) center/contain no-repeat;transition:transform .35s}
+    .qa summary::after{content:"+";margin-left:auto;font:300 1.6rem/1 var(--sans);color:#b99a60;transition:transform .35s}
+    .qa[open] summary::after{transform:rotate(45deg)}.qa[open] summary::before{transform:rotate(-12deg) scale(1.08)}
+    .qa summary:hover{color:#4d0827}
+    .qa-a{padding:0 4px 22px 46px}.qa-a p{margin:0;color:#4f5951}
+    .note-box{scroll-margin-top:130px}.note-box h3{font:400 1.2rem/1.3 var(--serif);color:var(--deep);margin:22px 0 6px}
+    .help{background:#f1ebe0;padding:14px 18px;margin-top:18px;font-size:.9rem}
+    .faq-cta{text-align:center;margin:0 0 90px}.faq-cta p{color:var(--muted);margin-bottom:18px}
+    @media(max-width:580px){.qa-a{padding-left:4px}.note-box{padding:22px 18px}}
+
+  </style>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav">
+  <div class="brand-wrap"><span class="brand-pre">Hypnose</span><button class="logo-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="gmenu"><img class="logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162"></button><a class="brand" href="index.html"><span class="brand-text">be<span>·</span>reichert</span></a><nav class="ginkgo-menu" id="gmenu" aria-label="Ginkgo-Menü"><ul><li><a href="index.html">Startseite</a></li><li><a href="themen.html">Themen</a></li><li><a href="index.html#angebote">Angebote</a></li><li><a href="gruppen.html">Gruppen</a></li><li><a href="index.html#veranstaltungen" class="nav-events" style="display:none">Veranstaltungen</a><a href="goodies.html">Kostenlose Goodies</a></li><li><a href="hypnose-fragen.html">Fragen zur Hypnose</a></li></ul></nav></div>
+  <nav class="navlinks" id="menu" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="themen.html">Themen</a><a href="index.html#angebote">Angebote</a><a href="gruppen.html">Gruppen</a><a href="goodies.html">Kostenlose Goodies</a><a href="hypnose-fragen.html">Fragen zur Hypnose</a></nav>
+</div></header>
+<main>
+  <section class="page-intro wrap"><div class="eyebrow">Ehrlich &amp; verständlich</div><h1>Fragen zur Hypnose</h1><p>Viele Menschen sind neugierig auf Hypnose – und haben gleichzeitig Fragen oder auch ein bisschen Respekt davor. Das ist völlig normal. Hier findest du Antworten auf die häufigsten Fragen und Sorgen.</p></section>
+  <section class="wrap">
+    <div class="faq">
+      <details class="qa"><summary>Verliere ich in Hypnose die Kontrolle?</summary><div class="qa-a"><p>Nein. Hypnose ist ein Zustand tiefer Entspannung und fokussierter Aufmerksamkeit. Du hörst, was gesagt wird, bleibst ansprechbar und kannst die Sitzung jederzeit beenden – einfach, indem du die Augen öffnest oder etwas sagst. Du bestimmst selbst, wie tief du dich darauf einlässt.</p></div></details>
+      <details class="qa"><summary>Kann ich in Hypnose zu etwas gebracht werden, das ich nicht will?</summary><div class="qa-a"><p>Nein. Deine Werte und deine innere Haltung bleiben in Hypnose erhalten. Vorschläge, die nicht zu dir passen, nimmst du nicht an. Wir besprechen vorher gemeinsam, woran wir arbeiten – es passiert nichts gegen deinen Willen.</p></div></details>
+      <details class="qa"><summary>Ist das so wie Showhypnose im Fernsehen?</summary><div class="qa-a"><p>Nein. Bei Showhypnose geht es um Unterhaltung und Effekte auf der Bühne. In meiner Arbeit geht es um dich: um Entspannung, Klarheit und darum, hilfreiche Ressourcen zu stärken. Ruhig, respektvoll und auf Augenhöhe.</p></div></details>
+      <details class="qa"><summary>Was ist, wenn ich nicht mehr „aufwache“?</summary><div class="qa-a"><p>Das kann nicht passieren. Eine Trance endet von selbst. Im ungünstigsten Fall schläfst du kurz ein und wachst ganz normal wieder auf. Am Ende jeder Sitzung begleite ich dich bewusst und in Ruhe zurück ins Hier und Jetzt.</p></div></details>
+      <details class="qa"><summary>Bin ich überhaupt hypnotisierbar?</summary><div class="qa-a"><p>Die meisten Menschen können eine Trance erleben – du kennst sie wahrscheinlich schon aus dem Alltag, etwa wenn du ganz in ein Buch oder in Gedanken versunken bist. Wie tief die Trance wird, ist unterschiedlich und hängt auch von Vertrauen und Übung ab. Das Wichtigste ist deine Offenheit.</p></div></details>
+      <details class="qa"><summary>Erinnere ich mich danach an alles?</summary><div class="qa-a"><p>In der Regel ja. Die meisten Menschen erinnern sich an die Sitzung, manchmal an manche Teile deutlicher als an andere – ähnlich wie nach einem Traum oder einer tiefen Entspannung.</p></div></details>
+      <details class="qa"><summary>Wie fühlt sich Hypnose an?</summary><div class="qa-a"><p>Viele beschreiben es als angenehm ruhig, schwer oder leicht, manchmal wie kurz vor dem Einschlafen. Manche sehen innere Bilder, andere spüren eher etwas oder hören einfach zu. Es gibt kein Richtig oder Falsch.</p></div></details>
+      <details class="qa"><summary>Funktioniert Hypnose auch online?</summary><div class="qa-a"><p>Ja. Viele meiner Sitzungen finden online statt. Du brauchst einen ruhigen Ort, an dem du ungestört bist, eine stabile Internetverbindung und am besten Kopfhörer.</p></div></details>
+      <details class="qa"><summary>Wie viele Sitzungen brauche ich?</summary><div class="qa-a"><p>Das ist ganz individuell. Manche Themen entwickeln sich schon nach einer Sitzung, andere brauchen mehrere Termine. Einen bestimmten Erfolg kann und werde ich nicht versprechen – aber ich gebe dir mein Bestes und Werkzeuge wie die Selbsthypnose mit, damit du auch zwischen den Sitzungen weiterarbeiten kannst.</p></div></details>
+      <details class="qa"><summary>Was ist Selbsthypnose?</summary><div class="qa-a"><p>Bei der Selbsthypnose lernst du, dich selbst in einen entspannten, fokussierten Zustand zu bringen. So kannst du Ruhe, Kraft oder einen inneren Anker jederzeit selbst abrufen – im Alltag, vor wichtigen Terminen oder am Abend zum Abschalten.</p></div></details>
+      <details class="qa"><summary>Gibt es Nebenwirkungen?</summary><div class="qa-a"><p>Die meisten Menschen erleben Hypnose als angenehm. Nach einer Sitzung kannst du dich müde, besonders entspannt oder auch bewegt fühlen, weil Gefühle in Fluss kommen. Gönn dir danach am besten etwas Ruhe. In manchen Situationen ist Hypnose nicht das Richtige – mehr dazu in den Hinweisen unten.</p></div></details>
+      <details class="qa"><summary>Was passiert im kostenlosen Erstgespräch?</summary><div class="qa-a"><p>Wir lernen uns kennen, du erzählst mir von deinem Anliegen, und ich beantworte alle deine Fragen rund um Hypnose. Gemeinsam schauen wir, ob eine Zusammenarbeit für dich passt. Das Gespräch ist unverbindlich und kostenlos.</p></div></details>
+    </div>
+    <div class="note-box" id="hinweise">
+      <h2>Wichtige Hinweise</h2>
+      <p>Mir ist wichtig, dass du gut informiert bist und dich sicher fühlst.</p>
+      <h3>Kein Ersatz für ärztliche oder psychotherapeutische Behandlung</h3>
+      <p>Meine Hypnose- und Coaching-Angebote dienen der Entspannung, der mentalen Stärkung und der persönlichen Entwicklung. Sie ersetzen keine ärztliche, psychotherapeutische oder heilpraktische Untersuchung, Diagnose oder Behandlung. Ich stelle keine Diagnosen, behandle keine Krankheiten und gebe keine Heilversprechen.</p>
+      <h3>Laufende Behandlungen und Medikamente</h3>
+      <p>Bitte setze laufende Behandlungen fort und setze Medikamente niemals eigenmächtig ab oder verändere sie. Sprich Änderungen immer mit deiner Ärztin oder deinem Arzt ab.</p>
+      <h3>Wann wir vorher sprechen sollten</h3>
+      <p>Bitte erzähl mir im Erstgespräch, wenn einer dieser Punkte auf dich zutrifft. Dann klären wir gemeinsam, ob Hypnose gerade das Richtige für dich ist – manchmal ist zuerst eine ärztliche oder psychotherapeutische Abklärung sinnvoll:</p>
+      <ul>
+        <li>Du bist in ärztlicher oder psychotherapeutischer Behandlung oder nimmst Medikamente, die auf die Psyche wirken.</li>
+        <li>Du hast eine Psychose, eine schwere psychische Erkrankung oder steckst in einer akuten seelischen Krise.</li>
+        <li>Du hast Epilepsie oder eine andere neurologische Erkrankung.</li>
+        <li>Du hast eine schwere Herz-Kreislauf-Erkrankung oder bist schwanger.</li>
+        <li>Du stehst unter dem Einfluss von Alkohol oder Drogen – dann findet keine Sitzung statt.</li>
+      </ul>
+      <h3>Jeder Mensch ist anders</h3>
+      <p>Wie Hypnose wirkt, ist individuell. Ein bestimmter Erfolg kann nicht garantiert werden. Erfahrungsberichte auf dieser Seite geben persönliche Erlebnisse wieder.</p>
+      <h3>Kosten</h3>
+      <p>Hypnose-Coaching ist eine Selbstzahler-Leistung und wird in der Regel nicht von den Krankenkassen übernommen.</p>
+      <p class="help"><strong>Du bist in einer akuten Krise?</strong> Dann wende dich bitte sofort an den Notruf <strong>112</strong> oder an die TelefonSeelsorge – kostenlos und rund um die Uhr unter <strong>0800 111 0 111</strong> oder <strong>0800 111 0 222</strong>.</p>
+    </div>
+    <div class="faq-cta"><p>Deine Frage war nicht dabei? Schreib mir einfach – im kostenlosen Erstgespräch nehme ich mir Zeit für alles, was dich beschäftigt.</p><a class="gold-btn" href="index.html#kontakt">Ich habe noch eine Frage →</a></div>
+  </section>
+
+</main>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><img class="footer-logo" src="assets/img/logo-ginkgos.png" alt="" width="256" height="162" aria-hidden="true"><span class="brand-text">be<span>·</span>reichert</span></a><div class="footer-links"><a href="index.html">Zur Startseite</a><a href="hypnose-fragen.html">Fragen zur Hypnose</a><a href="https://www.be-reichert.de/impressum">Impressum</a><a href="https://www.be-reichert.de/datenschutz">Datenschutz</a></div></div></footer>
+<script>
+  (() => {
+    // Ginkgo-Menü: öffnet beim Darüberfahren (per CSS) und beim Antippen/Klicken
+    const wrap=document.querySelector('.brand-wrap'),logoBtn=wrap.querySelector('.logo-btn');
+    const setG=open=>{wrap.classList.toggle('open',open);logoBtn.setAttribute('aria-expanded',String(open));logoBtn.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')};
+    logoBtn.addEventListener('click',e=>{e.stopPropagation();setG(!wrap.classList.contains('open'))});
+    document.addEventListener('click',e=>{if(!wrap.contains(e.target))setG(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')setG(false)});
+    wrap.querySelectorAll('.ginkgo-menu a').forEach(a=>a.addEventListener('click',()=>setG(false)));
+  })();
+</script>
+<script src="veranstaltungen.js"></script>
+<script>(function(){var t=new Date();t.setHours(0,0,0,0);var l=typeof VERANSTALTUNGEN!=='undefined'?VERANSTALTUNGEN:[];if(l.some(function(e){return e&&e.datum&&new Date(e.datum+'T23:59')>=t}))document.querySelectorAll('.nav-events').forEach(function(a){a.style.display=''});})();</script>
+</body>
+</html>
