@@ -402,6 +402,13 @@
     html body .lo-pull{top:0;height:calc(min(260px,58vw)*.36 + min(190px,44vw))}
     html body .lo-pull svg.lo-knobsvg{position:absolute;left:0;bottom:0;width:34px;height:35px}
     .lo-cordline{position:absolute;left:50%;top:0;bottom:30px;width:1.2px;margin-left:-.6px;background:rgba(230,211,168,.6)}
+      /* Sätze 2 und 3 nach außen, bündig mit den Kästen – mehr Licht in der Mitte */
+    @media(min-width:761px){
+      html body .hero-duo .duo-intro{max-width:1128px!important;width:100%}
+      html body .hero-duo .duo-intro .duo-text{max-width:340px;justify-self:start;text-align:left}
+      html body .hero-duo .duo-intro .duo-text2{justify-self:end;text-align:right}
+    }
+    @media(min-width:761px) and (max-width:1100px){html body .hero-duo .duo-intro .duo-text{max-width:300px}}
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
