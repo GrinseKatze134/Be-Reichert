@@ -177,6 +177,7 @@
     .nl-panel .ev-check{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;color:#d8ded5}.nl-panel .ev-check input{width:auto;margin-top:3px}
     .nl-panel .group-btn{background:#c9a96a;color:#1f2a22}.nl-panel .group-btn:hover{background:#f3dfa6}
     @media(prefers-reduced-motion:reduce){.nl-icon::before,.nl-icon::after{animation:none;opacity:.5}}
+    @media(max-width:760px){#kontakt .contact-grid{gap:44px}.nl.nl-after{margin-top:-8px}}
   </style>
 </head>
 <body>
@@ -392,5 +393,8 @@
 </script>
 <script>document.getElementById('retreatForm').addEventListener('submit',function(ev){ev.preventDefault();var d=new FormData(ev.target);location.href='mailto:magdalena@be-reichert.de?subject='+encodeURIComponent('Interesse: Retreat in Thailand')+'&body='+encodeURIComponent('Ich habe Interesse am Retreat in Thailand.\n\nName: '+d.get('name')+'\nE-Mail: '+d.get('email')+'\nWunschzeitraum: '+d.get('zeit')+'\n\nÜber mich:\n'+d.get('ueber'));});</script>
 <script>{const b=document.querySelector('.nl-btn'),pn=document.getElementById('nlPanel');b.addEventListener('click',()=>{const o=pn.hidden;pn.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o)pn.querySelector('input').focus()});if(location.hash==='#newsletter'){pn.hidden=false;b.setAttribute('aria-expanded','true')}}</script>
+<script>(function(){var n=document.getElementById('newsletter'),f=document.getElementById('contactForm');if(!n||!f)return;var home=n.parentNode,next=n.nextSibling,mq=matchMedia('(max-width:760px)');
+function place(){if(mq.matches){f.parentNode.insertBefore(n,f.nextSibling);n.classList.add('nl-after');}else{home.insertBefore(n,next);n.classList.remove('nl-after');}}
+place();mq.addEventListener('change',place);})();</script>
 </body>
 </html>
