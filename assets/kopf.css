@@ -160,6 +160,13 @@ header .navlinks{z-index:1}
   body.has-m-cta .float-badge{bottom:78px}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){.m-cta-dot{animation:none}}
+/* Handy: leuchtender Punkt rechts neben „Jetzt anfragen“, etwa in der Mitte des Balkens (gut für den Daumen) */
+@media(max-width:760px){
+  .m-cta{padding-left:20px}
+  .m-cta > span:not(.m-cta-dot){order:1}
+  .m-cta .m-cta-dot{order:2;margin-left:clamp(18px,10vw,48px);width:13px;height:13px}
+  .m-cta i{order:3}
+}
 @media(max-width:760px){body.m-end-zone .float-badge{opacity:0!important;pointer-events:none!important}}
 
 /* Handy: grüner Balken etwas größer und besser lesbar, „Jetzt anfragen“ größer */
@@ -173,3 +180,42 @@ header .navlinks{z-index:1}
   .m-cta i{font-size:1.4rem}
   .m-cta-dot{width:12px;height:12px}
 }
+
+/* Ginkgo-Menü: öffnet nur noch per Klick (und am Computer beim Darüberfahren mit kurzer Nachlaufzeit) – kein Flackern mehr */
+.site-header .brand-wrap .ginkgo-menu{display:none!important}
+.site-header .brand-wrap.open .ginkgo-menu,.site-header .brand-wrap.hov .ginkgo-menu{display:block!important}
+.site-header .brand-wrap{z-index:30}
+.site-header .logo-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* Handy: Leuchtpunkt rechts neben „Jetzt anfragen“, etwas links der Balkenmitte */
+@media(max-width:760px){
+  .m-cta .m-cta-dot{position:absolute;left:max(45%,168px);top:20px;margin:0!important}
+}
+
+/* Handy (Startseite): kleine Gesichter + 5 Sterne rechts im Balken „Jetzt anfragen“, vor dem Pfeil */
+.m-cta-proof{display:none}
+@media(max-width:760px){
+  .m-cta .m-cta-proof{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-left:auto;flex:none;order:2}
+  .m-cta .m-cta-proof ~ i{margin-left:12px;order:3}
+  .mp-faces{display:flex}
+  .mp-faces img{width:18px;height:18px;border-radius:50%;object-fit:cover;border:1.5px solid #354238;box-shadow:0 0 0 1px rgba(230,211,168,.7);margin-left:-6px}
+  .mp-faces img:first-child{margin-left:0}
+  .mp-stars{font-size:.58rem;letter-spacing:1px;line-height:1;color:#e6c983}
+}
+
+/* Handy: Schriftzug „Hypnose be·reichert“ oben mindestens so groß wie „Jetzt anfragen“ */
+@media(max-width:760px){
+  html body .site-header .brand-pre,html body .site-header .brand-text,html body .site-header .brand-text span{font-size:min(1.34rem,6.1vw)!important;letter-spacing:.01em!important}
+  html body .site-header .brand-wrap{gap:8px!important;grid-template-columns:auto auto auto!important;justify-content:center;width:100%!important}
+  /* „Jetzt anfragen“-Balken: Text bleibt einzeilig, damit der Balken durch Gesichter/Sterne nicht höher wird */
+  html body .m-cta > span:first-of-type:not(.m-cta-dot),html body .m-cta strong,html body .m-cta small{white-space:nowrap}
+  html body .m-cta .mp-faces img{width:16px;height:16px;margin-left:-5px}
+  html body .m-cta .mp-faces img:first-child{margin-left:0}
+  html body .m-cta .m-cta-proof{gap:2px}
+}
+@media(max-width:379px){html body .m-cta .m-cta-proof{display:none}}
+/* Handy: Anfragen-Balken links und rechts bündig mit den Kästen darüber */
+@media(max-width:760px){html body .m-cta{left:17px;right:17px}}
+
+/* Handy: alle Schriften ein klein wenig größer */
+@media(max-width:760px){html{font-size:111%}}

@@ -468,6 +468,50 @@
     .lo-rays::before{background:repeating-conic-gradient(from 8deg,rgba(255,238,190,.26) 0deg 1.6deg,rgba(255,238,190,0) 1.6deg 30deg)!important;-webkit-mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.45) 18%,transparent 42%)!important;mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.45) 18%,transparent 42%)!important}
     .lo-rays::after{background:radial-gradient(circle,rgba(255,246,214,.7) 0%,rgba(255,220,140,.32) 14%,rgba(255,200,120,.08) 34%,rgba(255,200,120,0) 52%)!important}
     @keyframes loRays{0%{opacity:0;transform:scale(.15) rotate(0)}20%{opacity:.85}60%{opacity:.45}100%{opacity:0;transform:scale(1.05) rotate(6deg)}}
+      /* 12.12.: Lampe schwingt sanft, Zugschnur hängt an der Lampe, beim Ziehen gibt die Lampe auf dieser Seite nach */
+    .lo-swing{position:absolute;z-index:1;top:0;left:50%;width:min(260px,58vw);transform:translateX(-50%);transform-origin:50% 0;animation:loLampSway 5.5s ease-in-out infinite}
+    @keyframes loLampSway{0%,100%{transform:translateX(-50%) rotate(1.8deg)}50%{transform:translateX(-50%) rotate(-1.8deg)}}
+    .lo-tilt{position:relative;transform-origin:50% calc(min(260px,58vw)*.35)}
+    .lo-swing .lo-lamp{position:relative;z-index:1;top:auto;left:auto;width:100%;height:auto;transform:none;display:block;pointer-events:none}
+    .lo-swing .lo-pull{z-index:0}
+    html body .lo-swing .lo-pull{top:calc(min(260px,58vw)*.665);left:calc(50% - 17px);height:min(135px,32vw);animation:loCordSway 3.2s ease-in-out infinite}
+    @keyframes loCordSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+    html body .lights-off.pulled .lo-swing .lo-pull{animation:none}
+    .lo-swing .lo-cordline{transform-origin:50% 0}
+    .lights-off.pulled .lo-swing .lo-cordline{animation:loCordStretch .55s cubic-bezier(.3,.6,.3,1) forwards}
+    .lights-off.pulled .lo-swing .lo-knobsvg{animation:loKnobPull .55s cubic-bezier(.3,.6,.3,1) forwards}
+    @keyframes loCordStretch{0%,100%{transform:scaleY(1)}45%{transform:scaleY(1.32)}}
+    @keyframes loKnobPull{0%,100%{transform:translateY(0)}45%{transform:translateY(32px)}}
+    .lights-off.pulled .lo-tilt{animation:loSag .9s cubic-bezier(.3,.7,.3,1) forwards}
+    @keyframes loSag{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(10px) rotate(2.5deg)}65%{transform:translateY(5px) rotate(1deg)}100%{transform:translateY(6px) rotate(1.5deg)}}
+    @media(prefers-reduced-motion:reduce){.lo-swing,html body .lo-swing .lo-pull,.lights-off.pulled .lo-tilt{animation:none}}
+      /* 12.12.: Beim Darüberfahren rutscht unter dem Balken ein grüner Vorhang herunter, die Stichpunkte stehen darauf; oben bleibt das Bild */
+    @media(hover:hover) and (min-width:761px){
+      .hero-duo .duo-side .duo-list{width:100%;max-width:340px;margin-top:-18px;padding:0 22px;background:linear-gradient(180deg,rgba(40,56,45,.66) 0%,rgba(40,56,45,.52) 100%);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);border:1.5px solid #e6d3a8;border-top:0;box-shadow:0 18px 36px rgba(10,18,12,.35);transform:none;max-height:0;opacity:0;transition:max-height .6s cubic-bezier(.3,.7,.3,1),padding .6s cubic-bezier(.3,.7,.3,1),opacity .2s ease}
+      .hero-duo .duo-side:hover .duo-list,.hero-duo .duo-side:focus-within .duo-list{max-height:340px;padding:16px 22px 18px;opacity:1}
+      .hero-duo .duo-side .duo-list li{opacity:1;color:#fbf4e6;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+      .hero-duo .duo-side:hover .hero-cta::before,.hero-duo .duo-side:focus-within .hero-cta::before{opacity:1;transform:scale(1)}
+      .hero-duo .duo-side:hover .hero-cta::after,.hero-duo .duo-side:focus-within .hero-cta::after{opacity:1}
+      .hero-duo .duo-side:hover .hero-cta strong,.hero-duo .duo-side:hover .hero-cta>span,.hero-duo .duo-side:hover .hero-cta i{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+    }
+    .lo-mob{display:none}
+    @media(hover:none),(max-width:760px){.lo-desk{display:none}.lo-mob{display:inline}}
+      /* 12.12.: Klang-Punkt an der Couch – spielt einen kurzen Ausschnitt einer Hypnose */
+    .hs-snd .hs-card{left:-10px;transform:translateY(8px)}
+    .hs-snd:hover .hs-card,.hs-snd:focus .hs-card{transform:none}
+    .hs-card .hs-hint{display:block;margin-top:8px;font:600 .7rem var(--sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#a8894f}
+    .hs-snd.is-playing .hs-dot{background:#f3dfa6;box-shadow:0 0 0 7px rgba(243,223,166,.45),0 0 28px rgba(243,223,166,.95)}
+    .hs-snd.is-playing .hs-dot::after{animation-duration:1s}
+    /* Kleine weiße Noten neben dem Klang-Punkt: zeigen, dass hier Ton kommt */
+    .hs-notes{position:absolute;left:14px;bottom:10px;width:34px;height:30px;pointer-events:none}
+    .hs-notes span{position:absolute;color:#fff;font-size:1.05rem;line-height:1;text-shadow:0 1px 6px rgba(0,0,0,.55);animation:hsNote 2.8s ease-in-out infinite}
+    .hs-notes span:first-child{left:2px;bottom:0}
+    .hs-notes span:last-child{left:16px;bottom:10px;font-size:1.2rem;animation-delay:-1.4s}
+    @keyframes hsNote{0%,100%{transform:translateY(0) rotate(-6deg);opacity:.85}50%{transform:translateY(-5px) rotate(6deg);opacity:1}}
+    .hs-snd.is-playing .hs-notes span{animation-duration:1.2s}
+    .hs-notes span:only-child{left:2px;bottom:0;font-size:1.05rem;animation-delay:0s}
+    @media(prefers-reduced-motion:reduce){.hs-notes span{animation:none}}
+    @media(max-width:760px){html body .hs-l{left:17%!important;top:77%!important}html body .hs-snd{left:21%!important;top:55%!important}}
     @keyframes heroGlow{0%{filter:brightness(1.3) saturate(1.3)}100%{filter:brightness(1) saturate(1)}}
     /* Handy: aufgeklappte Unterpunkte liegen im dunkelgrünen Kasten, der Balken fährt nach unten auf */
     @media(max-width:760px){
@@ -479,6 +523,20 @@
       html body .hero-duo .m-ctas .m-go{color:#f3e2b8}
     }
     /* Handy: beide Eingangs-Kästen gleich breit und gleich hoch */
+    /* Handy: Bilder in beiden Eingangs-Kästen immer sichtbar; aufgeklappte Stichpunkte grün und leicht durchscheinend */
+    @media(max-width:760px){
+      html body .hero-duo .m-ctas .duo-side .hero-cta::before{opacity:0!important;transform:none!important;transition:opacity .5s ease}
+      html body .hero-duo .m-ctas .duo-side.m-open .hero-cta::before{opacity:1!important}
+      html body .hero-duo .m-ctas .hero-cta strong{font-size:1.2rem!important;line-height:1.12}
+      html body .hero-duo .m-ctas .hero-cta strong.day1{flex-wrap:wrap;column-gap:8px;row-gap:0}
+      html body .hero-duo .m-ctas .hero-cta{padding-left:11px!important;padding-right:22px!important}
+      html body .hero-duo .m-ctas .hero-cta>span{font-size:.62rem!important}
+      html body .hero-duo .m-ctas .duo-left .hero-cta::before{background-size:auto 100%!important;background-position:74% 50%!important}
+      html body .hero-duo .m-ctas .duo-side .hero-cta::after{opacity:0!important;transition:opacity .5s ease}
+      html body .hero-duo .m-ctas .duo-side.m-open .hero-cta::after{opacity:1!important;background:linear-gradient(90deg,rgba(22,32,25,.72) 0%,rgba(22,32,25,.45) 55%,rgba(22,32,25,.15) 100%)!important}
+      html body .hero-duo .m-ctas .duo-side .hero-cta strong,html body .hero-duo .m-ctas .duo-side .hero-cta>span,html body .hero-duo .m-ctas .duo-side .hero-cta i{text-shadow:0 1px 10px rgba(0,0,0,.6)!important}
+      html body .hero-duo .m-ctas .duo-side .duo-list{background:rgba(30,44,34,.62)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+    }
     /* Ginkgos in der Mitte: beim Darüberfahren nicht größer, nur das Licht dahinter erscheint */
     html body .hero-duo .duo-stage .leaf{transform:none!important}
     /* Erfahrungsberichte-Hinweis nur mit 3 Gesichtern und 5 Sternen, ohne Text */
@@ -526,7 +584,8 @@
 
 <section class="hero hero-duo">
   <div class="lights-off" id="lightsOff" aria-hidden="false">
-    <div class="lo-text"><p class="lo-title">Hypnose bringt Licht ins Dunkle.</p><p class="lo-sub">Zieh am Lichtschalter</p></div>
+    <div class="lo-text"><p class="lo-title">Hypnose bringt Licht ins Dunkle.</p><p class="lo-sub"><span class="lo-desk">Zieh am Lichtschalter</span><span class="lo-mob">Tippe auf den Lichtschalter</span></p></div>
+    <div class="lo-swing"><div class="lo-tilt">
     <svg class="lo-lamp" viewBox="0 0 200 330" aria-hidden="true">
       <defs>
         <radialGradient id="loGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c8" stop-opacity=".95"/><stop offset=".35" stop-color="#f3d58e" stop-opacity=".55"/><stop offset="1" stop-color="#f3d58e" stop-opacity="0"/></radialGradient>
@@ -538,11 +597,13 @@
       <path d="M100 84 C 70 86, 52 104, 44 122 L 156 122 C 148 104, 130 86, 100 84 Z" fill="url(#loShade)" class="lo-line"/>
       <path d="M44 122 L156 122" class="lo-line"/>
       <ellipse class="lo-bulb" cx="100" cy="130" rx="13" ry="11"/>
+      <path d="M97.6 140.6 q2.4 4.4 4.8 0" class="lo-line"/>
       <path d="M94 128 q3 -5 6 0 q3 5 6 0" class="lo-filament"/>
     </svg>
     <button class="lo-pull" type="button" aria-label="Am Lichtschalter ziehen – Licht anmachen"><span class="lo-beacon" aria-hidden="true"></span>
       <span class="lo-cordline" aria-hidden="true"></span><svg class="lo-knobsvg" viewBox="0 183 30 31" aria-hidden="true"><path d="M15 186 c-6 0 -8 6 -8 12 c0 8 4 14 8 14 s8 -6 8 -14 c0 -6 -2 -12 -8 -12z" class="lo-knob"/></svg>
     </button>
+    </div></div>
   </div><div class="wrap duo">
     <h1 class="duo-lead">Manchmal liegt das, was dich be·reichert, unter dem, was du als Erstes siehst.<span class="lead-3">Hypnose bringt <span class="licht">Licht</span> ins Dunkle.</span></h1>
   <div class="duo-intro">
@@ -677,7 +738,8 @@
   <div class="gx2-title"><span class="gx2-line" aria-hidden="true"></span><h2>Gruppenhypnose &amp; Gruppencoaching</h2><span class="gx2-line" aria-hidden="true"></span></div>
   <div class="gx2-stage">
     <div class="gx2-img"><picture class="gx2-bg"><source srcset="assets/img/gruppe-pool-weit.webp" type="image/webp"><img src="assets/img/gruppe-pool-weit.jpg" alt="Retreat-Ort in Thailand: Lounge, langer Pool und Haus mit großen Glasfronten vor grünen Bergen" width="1920" height="1080" loading="lazy"></picture>
-      <button type="button" class="hs hs-l" style="left:15%;top:66%" aria-label="Entspannung &amp; Networking"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Entspannung &amp; Networking</strong><span>Auf der Lounge ankommen, durchatmen und ganz entspannt miteinander ins Gespräch kommen.</span></span></button>
+      <button type="button" class="hs hs-snd" style="left:21%;top:55%" aria-label="Sounderlebnis – kurz in eine Hypnose hineinhören"><span class="hs-dot" aria-hidden="true"></span><span class="hs-notes" aria-hidden="true"><span>♪</span></span><span class="hs-card"><strong>Sounderlebnis</strong><span>mit einzigartigen Hypnosen</span><em class="hs-hint">♪ Hör kurz rein</em></span></button>
+      <button type="button" class="hs hs-l" style="left:17%;top:77%" aria-label="Entspannung &amp; Networking"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Entspannung &amp; Networking</strong><span>Auf der Lounge ankommen, durchatmen und ganz entspannt miteinander ins Gespräch kommen.</span></span></button>
       <button type="button" class="hs hs-m" style="left:54.6%;top:74%" aria-label="Planschen erlaubt"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Planschen erlaubt</strong><span>Die Quietscheente ist schon da – fehlt nur noch ihr. Gemeinsam spielen, planschen, lachen: Entspannung für den Körper über mehrere Sinne.</span></span></button>
       <button type="button" class="hs hs-n" style="left:63%;top:55%" aria-label="Raus in die Natur"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Raus in die Natur</strong><span>Gemeinsame Ausflüge in die Natur – durchatmen, den Blick in die Weite schweifen lassen und die Seele baumeln lassen.</span></span></button>
       <button type="button" class="hs hs-s" style="left:43.6%;top:57%" aria-label="Zeit für dich: Reflexion &amp; Learnings"><span class="hs-dot" aria-hidden="true"></span><span class="hs-card"><strong>Zeit für dich: Reflexion &amp; Learnings</strong><span>Im Sessel ganz bei dir ankommen: deine eigenen Themenfelder erarbeiten, in Ruhe reflektieren und deine Learnings festhalten, die du mit nach Hause nimmst.</span></span></button>
@@ -869,7 +931,7 @@ tr.addEventListener('scroll',function(){requestAnimationFrame(upd)});window.addE
 function place(){if(base===null)base=parseFloat(getComputedStyle(b).bottom)||0;var over=innerHeight-f.getBoundingClientRect().top;b.style.bottom=(over>0?base+over:base)+'px'}
 addEventListener('scroll',place,{passive:true});addEventListener('resize',function(){base=null;b.style.bottom='';place()});place();})();</script>
 <script>(function(){var o=document.getElementById('lightsOff');if(!o)return;var b=o.querySelector('.lo-pull'),done=false;
-function on(){if(done)return;done=true;var bu=o.querySelector('.lo-bulb'),orc=o.getBoundingClientRect(),br=bu?bu.getBoundingClientRect():orc;o.style.setProperty('--bx',Math.round(br.left+br.width/2-orc.left)+'px');o.style.setProperty('--by',Math.round(br.top+br.height/2-orc.top)+'px');var hero=o.parentElement,rays=document.createElement('div');rays.className='lo-rays';rays.style.left=Math.round(br.left+br.width/2-orc.left)+'px';rays.style.top=Math.round(br.top+br.height/2-orc.top)+'px';o.parentElement.appendChild(rays);o.classList.add('pulled');setTimeout(function(){o.classList.add('lit')},230);setTimeout(function(){o.classList.add('burst');rays.classList.add('go');hero.classList.add('glow-in')},330);setTimeout(function(){o.setAttribute('aria-hidden','true');o.style.display='none'},1350);setTimeout(function(){rays.remove();hero.classList.remove('glow-in')},2300)}
+function on(){if(done)return;done=true;var bu=o.querySelector('.lo-bulb'),orc=o.getBoundingClientRect(),br=bu?bu.getBoundingClientRect():orc;o.style.setProperty('--bx',Math.round(br.left+br.width/2-orc.left)+'px');o.style.setProperty('--by',Math.round(br.top+br.height/2-orc.top)+'px');var hero=o.parentElement,rays=document.createElement('div');rays.className='lo-rays';rays.style.left=Math.round(br.left+br.width/2-orc.left)+'px';rays.style.top=Math.round(br.top+br.height/2-orc.top)+'px';o.parentElement.appendChild(rays);o.classList.add('pulled');setTimeout(function(){o.classList.add('lit')},420);setTimeout(function(){o.classList.add('burst');rays.classList.add('go');hero.classList.add('glow-in')},560);setTimeout(function(){o.setAttribute('aria-hidden','true');o.style.display='none'},1600);setTimeout(function(){rays.remove();hero.classList.remove('glow-in')},2300)}
 b.addEventListener('click',on);b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)on()});
 o.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')on()});})();</script>
 <script>(function(){var h=document.querySelector('.hero-duo'),w=h&&h.querySelector('.duo-lead .licht');if(!w)return;var IW=1920,IH=1280,SX=.369,SY=.329;
@@ -879,6 +941,10 @@ var sw=IW*s,sh=IH*s;px=Math.min(0,Math.max(hw-sw,px));py=Math.min(0,Math.max(hh-
 h.style.setProperty('background-size',Math.round(sw)+'px '+Math.round(sh)+'px','important');var lr=h.querySelector('.duo-lead').getBoundingClientRect();h.querySelector('.duo-lead').style.setProperty('--lx',Math.round((wr.left+wr.width/2-lr.left)/lr.width*100)+'%');h.style.setProperty('background-position',Math.round(px)+'px '+Math.round(py)+'px','important')}
 fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);})();</script>
 <script>(function(){var o=document.getElementById('lightsOff');if(!o)return;var K='br-licht-an';try{if(sessionStorage.getItem(K)==='1'){o.style.display='none';o.setAttribute('aria-hidden','true');return}}catch(e){}var b=o.querySelector('.lo-pull');if(!b)return;function mark(){try{sessionStorage.setItem(K,'1')}catch(e){}}function fire(){mark();if(!o.classList.contains('pulled'))b.click()}b.addEventListener('pointerdown',fire);b.addEventListener('touchstart',fire,{passive:true});b.addEventListener('click',mark);})();</script>
+<script>(function(){var b=document.querySelector('.hs-snd');if(!b)return;var a=new Audio('assets/audio/hypnose-klang-2.mp3');a.preload='auto';var hint=b.querySelector('.hs-hint');
+function play(){if(!a.paused)return;a.currentTime=0;b.classList.add('is-playing');var p=a.play();if(p&&p.catch)p.catch(function(){b.classList.remove('is-playing');if(hint)hint.textContent='Klick zum Anhören ♪'})}
+a.addEventListener('ended',function(){b.classList.remove('is-playing')});a.addEventListener('pause',function(){b.classList.remove('is-playing')});
+if(matchMedia('(hover:hover)').matches)b.addEventListener('mouseenter',play);b.addEventListener('click',play);})();</script>
 <script src="assets/suche.js"></script>
 <script src="assets/suche-ui.js"></script>
 <script src="assets/mobil.js"></script>
