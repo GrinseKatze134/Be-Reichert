@@ -23,7 +23,7 @@
   var a = document.createElement('a');
   a.className = 'm-cta';
   a.href = onHome ? '#kontakt' : 'index.html#kontakt';
-  a.innerHTML = '<span class="m-cta-dot" aria-hidden="true"></span><span><strong>Jetzt anfragen</strong><small>Kostenloses Erstgespräch</small></span>' + (onHome ? '<span class="m-cta-proof" aria-hidden="true"><span class="mp-faces"><img src="assets/img/benjamin-welker.jpg" alt=""><img src="assets/img/uwe-hippmann.jpg" alt=""><img src="assets/img/nicolai-gruber.jpg" alt=""></span><span class="mp-stars">★★★★★</span></span>' : '') + '<i aria-hidden="true">→</i>';
+  a.innerHTML = '<span class="m-cta-dot" aria-hidden="true"></span><span><strong>Jetzt anfragen</strong><small>Kostenloses Erstgespräch</small></span>' + '<span class="m-cta-proof" aria-hidden="true"><span class="mp-faces"><img src="assets/img/benjamin-welker.jpg" alt=""><img src="assets/img/uwe-hippmann.jpg" alt=""><img src="assets/img/nicolai-gruber.jpg" alt=""></span><span class="mp-stars">★★★★★</span></span>' + '<i aria-hidden="true">→</i>';
   document.body.appendChild(a);
   document.body.classList.add('has-m-cta');
   window.dispatchEvent(new Event('resize'));

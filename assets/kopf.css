@@ -219,3 +219,17 @@ header .navlinks{z-index:1}
 
 /* Handy: alle Schriften ein klein wenig größer */
 @media(max-width:760px){html{font-size:111%}}
+
+/* Handy: Sterne + 3 Gesichter im Anfragen-Balken immer sichtbar (ganz klein), Pfeil ganz rechts – Balkengröße unverändert */
+@media(max-width:760px){
+  html body .m-cta{padding-right:14px}
+  html body .m-cta .m-cta-proof{display:flex!important;margin-left:auto;gap:2px}
+  html body .m-cta .mp-faces img{width:14px;height:14px;margin-left:-4px;border-width:1px}
+  html body .m-cta .mp-faces img:first-child{margin-left:0}
+  html body .m-cta .mp-stars{font-size:.5rem;letter-spacing:.5px}
+  html body .m-cta .m-cta-proof ~ i{margin-left:10px}
+}
+@media(max-width:420px){
+  html body .m-cta{gap:10px;padding-left:12px}
+  html body .m-cta small{letter-spacing:.06em!important}
+}
