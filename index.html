@@ -583,9 +583,12 @@
     }
       /* 18.12. Computer: Bild bei „Was dich wirklich lenkt …“ etwas größer */
     @media(min-width:1000px){
-      html body .mind .mind-grid{grid-template-columns:minmax(0,1fr) minmax(0,500px)}
-      html body .mind .mind-photo{max-width:500px;width:100%}
+      html body .mind .mind-grid{grid-template-columns:minmax(0,1fr) minmax(0,min(440px,38vw));gap:56px}
+      html body .mind .mind-photo{max-width:440px;width:100%;justify-self:end}
+      html body .mind .mind-title{font-size:min(3.35rem,4.6vw)!important;white-space:nowrap}
     }
+    /* Bild etwas nach rechts versetzt, wenn rechts genug Platz ist */
+    @media(min-width:1360px){html body .mind .mind-photo{transform:translateX(min(70px,calc((100vw - 1200px)/4)))}}
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
