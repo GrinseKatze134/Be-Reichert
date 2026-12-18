@@ -1,20 +1,35 @@
-/* Ginkgo-Menü: am Computer beim Darüberfahren öffnen, mit kurzer Nachlaufzeit, damit man in Ruhe ins Menü fahren kann */
+/* Kopfzeile: Ginkgos führen zurück nach oben zur Startseite; Menü öffnet sich über den Knopf „Menü“ rechts */
 (function () {
-  var w = document.querySelector('.site-header .brand-wrap');
-  if (!w) return;
-  var btn = w.querySelector('.logo-btn'), m = w.querySelector('.ginkgo-menu');
-  if (!btn || !m) return;
-  var t;
-  function show() { clearTimeout(t); w.classList.add('hov'); }
-  function hide() { clearTimeout(t); t = setTimeout(function () { w.classList.remove('hov'); }, 350); }
-  if (matchMedia('(hover:hover)').matches) {
-    [btn, m].forEach(function (el) { el.addEventListener('mouseenter', show); el.addEventListener('mouseleave', hide); });
+  var head = document.querySelector('.site-header'), nav = head && head.querySelector('.nav');
+  if (!nav) return;
+  var btn = head.querySelector('.logo-btn'), m = head.querySelector('.ginkgo-menu');
+  if (btn) {
+    btn.setAttribute('aria-label', 'Zur Startseite');
+    btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls');
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (document.getElementById('kontakt')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      } else { location.href = 'index.html'; }
+    });
   }
-  m.addEventListener('click', function (e) { if (e.target.closest('a')) { clearTimeout(t); w.classList.remove('hov'); } });
-  // Handy: Antippen selbst auswerten (iPhone löst sonst erst „Darüberfahren“ statt Klick aus)
-  function setOpen(o) { w.classList.toggle('open', o); w.classList.remove('hov'); btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); }
-  btn.addEventListener('touchend', function (e) { e.preventDefault(); e.stopPropagation(); setOpen(!w.classList.contains('open')); }, { passive: false });
-  document.addEventListener('touchstart', function (e) { if (w.classList.contains('open') && !w.contains(e.target)) setOpen(false); }, { passive: true });
+  if (!m) return;
+  nav.appendChild(m);
+  var mb = document.createElement('button');
+  mb.type = 'button'; mb.className = 'menu-btn';
+  mb.setAttribute('aria-label', 'Menü öffnen'); mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-controls', m.id || 'gmenu');
+  mb.innerHTML = '<span class="mb-lines" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-text">Menü</span>';
+  nav.appendChild(mb);
+  function setOpen(o) {
+    head.classList.toggle('menu-open', o);
+    mb.setAttribute('aria-expanded', String(o));
+    mb.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen');
+  }
+  mb.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!head.classList.contains('menu-open')); });
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', function (e) { if (head.classList.contains('menu-open') && !m.contains(e.target) && !mb.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && head.classList.contains('menu-open')) { setOpen(false); mb.focus(); } });
 })();
 
 /* Handy: fester Balken „Jetzt anfragen“ unten – verschwindet beim Kontaktformular und in der Fußzeile */

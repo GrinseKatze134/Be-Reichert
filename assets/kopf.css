@@ -233,3 +233,32 @@ header .navlinks{z-index:1}
   html body .m-cta{gap:10px;padding-left:12px}
   html body .m-cta small{letter-spacing:.06em!important}
 }
+
+/* 18.12.: Ginkgos oben = zurück zur Startseite. Beim Darüberfahren nur aufleuchten und etwas größer werden, nicht drehen */
+html body .site-header .logo-btn,html body .site-header .logo-btn[aria-expanded]{transform:none!important;transition:transform .35s ease}
+html body .site-header .logo-btn .logo{transition:opacity .35s ease,filter .35s ease}
+@media(hover:hover){
+  html body .site-header .logo-btn:hover{transform:scale(1.12)!important}
+  html body .site-header .logo-btn:hover .logo{opacity:.95!important;filter:invert(1) sepia(.4) drop-shadow(0 0 6px rgba(255,236,196,.95)) drop-shadow(0 0 16px rgba(255,228,170,.6))!important}
+}
+html body .site-header .logo-btn:focus-visible{transform:scale(1.12)!important}
+
+/* 18.12.: Knopf „Menü“ rechts in der hellen Zeile (Computer und Handy), Lupe links daneben */
+.site-header .menu-btn{position:absolute;right:max(14px,calc(50% - 50vw + 14px));bottom:0;height:calc(.66rem*1.5 + 12px);min-height:26px;display:flex;align-items:center;gap:8px;padding:0 2px;border:0;background:none;color:var(--deep,#354238);font:600 .66rem/1 var(--sans,inherit);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;z-index:7;-webkit-tap-highlight-color:transparent}
+.site-header .menu-btn .mb-lines{display:grid;gap:3.5px;width:18px}
+.site-header .menu-btn .mb-lines i{display:block;height:1.6px;background:currentColor;border-radius:1px;transition:transform .3s ease,opacity .2s ease}
+.site-header.menu-open .menu-btn .mb-lines i:nth-child(1){transform:translateY(5.1px) rotate(45deg)}
+.site-header.menu-open .menu-btn .mb-lines i:nth-child(2){opacity:0}
+.site-header.menu-open .menu-btn .mb-lines i:nth-child(3){transform:translateY(-5.1px) rotate(-45deg)}
+.site-header .menu-btn:hover,.site-header.menu-open .menu-btn{color:#a8894f}
+.site-header .menu-btn:focus-visible{outline:2px solid #c9a96a;outline-offset:2px;border-radius:4px}
+html body .site-header .search-btn{right:max(100px,calc(50% - 50vw + 100px))}
+html body .site-header .nav > .ginkgo-menu{display:none!important;position:absolute;top:100%;left:auto;right:max(8px,calc(50% - 50vw + 8px));transform:none;padding-top:0;min-width:260px;max-height:calc(100vh - 140px);overflow:auto;z-index:40}
+html body .site-header.menu-open .nav > .ginkgo-menu{display:block!important}
+@media(max-width:760px){
+  .site-header .menu-btn{right:0;bottom:5px;height:calc(.6rem*1.65 + 12px);min-height:0;padding:0 14px 0 10px;background:#ebe2d2;gap:0}
+  .site-header .menu-btn .mb-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .site-header .menu-btn .mb-lines{width:20px}
+  html body .site-header .search-btn{right:44px}
+  html body .site-header .nav > .ginkgo-menu{right:8px;min-width:0;width:min(300px,calc(100vw - 16px))}
+}
