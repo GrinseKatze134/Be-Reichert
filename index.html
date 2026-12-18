@@ -581,6 +581,11 @@
       html body .hero-duo .duo-side:has(.duo-list:hover) .hf-a{animation:inJumpA 1.7s cubic-bezier(.3,.7,.3,1) var(--d) both!important}
       html body .hero-duo .duo-side:has(.duo-list:hover) .hf-b{animation:inJumpB 1.7s cubic-bezier(.3,.7,.3,1) var(--d) both!important}
     }
+      /* 18.12. Computer: Bild bei „Was dich wirklich lenkt …“ etwas größer */
+    @media(min-width:1000px){
+      html body .mind .mind-grid{grid-template-columns:minmax(0,1fr) minmax(0,500px)}
+      html body .mind .mind-photo{max-width:500px;width:100%}
+    }
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
