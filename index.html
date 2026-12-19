@@ -589,10 +589,10 @@
     }
     /* Bild etwas nach rechts versetzt, wenn rechts genug Platz ist */
     @media(min-width:1360px){html body .mind .mind-photo{transform:translateX(min(70px,calc((100vw - 1200px)/4)))}}
-      /* 18.12.: Ginkgos in der Mitte nur als Umriss – Bild dahinter bleibt sichtbar */
+      /* 19.12.: Ginkgos in der Mitte im Stil der Kopfzeilen-Blätter: helle Zeichnung, leicht durchsichtig */
     html body .hero-duo .duo-logo::before{opacity:.32}
-    html body .hero-duo .duo-logo .leaf img{filter:none}
-    html body .hero-duo .duo-stage:has(.leaf-l:hover,.leaf-l:focus-visible) .leaf-l img,html body .hero-duo .duo-stage:has(.leaf-r:hover,.leaf-r:focus-visible) .leaf-r img{filter:saturate(1.4) brightness(1.75)}
+    html body .hero-duo .duo-logo .leaf img{filter:grayscale(1) invert(1) sepia(.4);opacity:.7;transition:opacity .4s ease,filter .4s ease}
+    html body .hero-duo .duo-stage:has(.leaf-l:hover,.leaf-l:focus-visible) .leaf-l img,html body .hero-duo .duo-stage:has(.leaf-r:hover,.leaf-r:focus-visible) .leaf-r img{filter:grayscale(1) invert(1) sepia(.6) saturate(1.6) brightness(1.15);opacity:.95}
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
@@ -646,8 +646,8 @@
     <div class="duo-logo">
       <span class="duo-glow glow-l" aria-hidden="true"></span><span class="duo-glow glow-r" aria-hidden="true"></span>
       <span class="duo-hint">Lass dich bereichern</span>
-      <a class="leaf leaf-l" href="goodies.html" aria-label="Linkes Ginkgo-Blatt: Für dich – kostenlose Goodies"><img src="assets/img/logo-ginkgos-umriss.png" alt="" width="718" height="455"></a>
-      <a class="leaf leaf-r" href="hypnose-fragen.html" aria-label="Rechtes Ginkgo-Blatt: Ich habe noch Fragen zur Hypnose"><img src="assets/img/logo-ginkgos-umriss.png" alt="" width="718" height="455"></a>
+      <a class="leaf leaf-l" href="goodies.html" aria-label="Linkes Ginkgo-Blatt: Für dich – kostenlose Goodies"><img src="assets/img/logo-ginkgos-gold.png" alt="" width="718" height="455"></a>
+      <a class="leaf leaf-r" href="hypnose-fragen.html" aria-label="Rechtes Ginkgo-Blatt: Ich habe noch Fragen zur Hypnose"><img src="assets/img/logo-ginkgos-gold.png" alt="" width="718" height="455"></a>
       <span class="duo-label lab-l"><span class="fd">Für dich<svg class="gift" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11.5" rx="1"/><rect x="2.5" y="6.5" width="19" height="3.5" rx="1"/><path d="M12 6.5v14"/><path d="M12 6.5c-1.6-3.6-6.2-3.9-6.2-1.3 0 1.6 3.1 1.3 6.2 1.3zM12 6.5c1.6-3.6 6.2-3.9 6.2-1.3 0 1.6-3.1 1.3-6.2 1.3z"/></svg></span></span><span class="duo-label lab-r">Ich habe noch Fragen</span>
     </div>
 
