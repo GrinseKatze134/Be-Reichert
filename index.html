@@ -575,7 +575,7 @@
       html body .hero-duo .duo-stage .duo-side .duo-list{position:absolute;top:100%;left:0;right:0;margin:0 auto!important;z-index:6}
       html body .hero-duo .duo-stage .duo-left .duo-list{left:auto;right:0;margin:0!important}
       html body .hero-duo .duo-stage .duo-right .duo-list{left:0;right:auto;margin:0!important}
-      html body .hero-duo{padding-bottom:122px;min-height:calc(100vh - var(--kopf-h,120px) - var(--trust-h,131px));box-sizing:border-box}
+      html body .hero-duo{padding-bottom:154px;min-height:calc(100vh - var(--kopf-h,120px) - var(--trust-h,131px));box-sizing:border-box}
       /* Männchen hüpfen weiter, solange die Maus auf dem Kasten oder auf der aufgeklappten Liste ist */
       html body .hero-duo .duo-side:has(.duo-list:hover) .stick{animation:inJump 1.7s cubic-bezier(.3,.7,.3,1) var(--d) both!important}
       html body .hero-duo .duo-side:has(.duo-list:hover) .hf-a{animation:inJumpA 1.7s cubic-bezier(.3,.7,.3,1) var(--d) both!important}
@@ -593,6 +593,19 @@
     html body .hero-duo .duo-logo::before{opacity:.32}
     html body .hero-duo .duo-logo .leaf img{filter:grayscale(1) invert(1) sepia(.4);opacity:.7;transition:opacity .4s ease,filter .4s ease}
     html body .hero-duo .duo-stage:has(.leaf-l:hover,.leaf-l:focus-visible) .leaf-l img,html body .hero-duo .duo-stage:has(.leaf-r:hover,.leaf-r:focus-visible) .leaf-r img{filter:grayscale(1) invert(1) sepia(.6) saturate(1.6) brightness(1.15);opacity:.95}
+      /* 19.12. Computer: Klick auf „One Day“ / „Hypnotisiere uns“ hält die Liste offen (statt sofort zum Kontakt zu springen); „Jetzt anfragen →“ erscheint in der Liste */
+    @media(hover:hover) and (min-width:761px){
+      html body .hero-duo .duo-side.pinned .duo-list{max-height:340px;padding:16px 22px 18px;opacity:1;transform:none}
+      html body .hero-duo .duo-side.pinned .m-go-li{display:block!important;margin-top:4px}
+      html body .hero-duo .duo-side.pinned .m-go{color:#f3dfae;font-weight:600;letter-spacing:.04em;text-decoration:none}
+      html body .hero-duo .duo-side.pinned .m-go:hover{color:#fff}
+      html body .hero-duo .duo-side.pinned .stick{animation:inJump 1.7s cubic-bezier(.3,.7,.3,1) var(--d) both!important}
+      html body .hero-duo .duo-side.pinned .hf-a{animation:inJumpA 1.7s cubic-bezier(.3,.7,.3,1) var(--d) both!important}
+      html body .hero-duo .duo-side.pinned .hf-b{animation:inJumpB 1.7s cubic-bezier(.3,.7,.3,1) var(--d) both!important}
+    }
+      /* 19.12.: Geöffnetes Lesefenster im Gruppenbild liegt immer ganz vorne */
+    html body .gx2 .hs:hover,html body .gx2 .hs:focus,html body .gx2 .hs:focus-visible,html body .gx2 .hs:focus-within,html body .gx2 .hs.is-open{z-index:80!important}
+    html body .gx2 .hs .hs-card{z-index:80}
   </style>
 <link rel="stylesheet" href="assets/kopf.css">
 </head>
@@ -975,8 +988,8 @@ if(matchMedia('(hover:hover)').matches)b.addEventListener('mouseenter',play);b.a
 <script>(function(){var mq=matchMedia('(max-width:760px)');var intro=document.querySelector('.hero-duo .duo-intro'),t1=intro&&intro.querySelector('.duo-text:not(.duo-text2)');var L=document.querySelector('.hero-duo .duo-left'),R=document.querySelector('.hero-duo .duo-right'),logo=document.querySelector('.hero-duo .duo-logo');if(!intro||!t1||!L||!R||!logo)return;var box=document.createElement('div');box.className='m-ctas';
 function place(){if(mq.matches){t1.parentNode.insertBefore(box,t1.nextSibling);box.appendChild(L);box.appendChild(R);}else{logo.parentNode.insertBefore(L,logo);logo.parentNode.insertBefore(R,logo.nextSibling);if(box.parentNode)box.parentNode.removeChild(box);L.classList.remove('m-open');R.classList.remove('m-open');}}
 place();mq.addEventListener('change',place);
-[L,R].forEach(function(s){var a=s.querySelector('.hero-cta');if(!a)return;a.addEventListener('click',function(e){if(!mq.matches)return;if(!s.classList.contains('m-open')){e.preventDefault();[L,R].forEach(function(x){x.classList.toggle('m-open',x===s)});}});});
-document.addEventListener('click',function(e){if(!mq.matches)return;[L,R].forEach(function(x){if(!x.contains(e.target))x.classList.remove('m-open')});});document.querySelectorAll('.m-go[data-topic]').forEach(function(a){a.addEventListener('click',function(){var t=document.getElementById('topic');if(t)t.value=a.dataset.topic;});});})();</script>
+[L,R].forEach(function(s){var a=s.querySelector('.hero-cta');if(!a)return;a.addEventListener('click',function(e){e.preventDefault();var c=mq.matches?'m-open':'pinned';var o=!s.classList.contains(c);[L,R].forEach(function(x){x.classList.toggle(c,o&&x===s)});if(!o&&!mq.matches)a.blur();});});
+document.addEventListener('click',function(e){[L,R].forEach(function(x){if(!x.contains(e.target)){x.classList.remove('m-open');x.classList.remove('pinned')}else if(e.target.closest('.m-go')){x.classList.remove('m-open');x.classList.remove('pinned')}});});document.querySelectorAll('.m-go[data-topic]').forEach(function(a){a.addEventListener('click',function(){var t=document.getElementById('topic');if(t)t.value=a.dataset.topic;});});})();</script>
 <script>/* 18.12.: Höhe von Kopfzeile und grünem Block messen, damit der grüne Block am Computer unten am Bildschirm sitzt */
 (function(){var r=document.documentElement;function m(){var h=document.querySelector('.site-header'),t=document.querySelector('.trust');if(h)r.style.setProperty('--kopf-h',h.offsetHeight+'px');if(t)r.style.setProperty('--trust-h',t.offsetHeight+'px')}m();addEventListener('resize',m);addEventListener('load',m)})();</script>
 </body>
